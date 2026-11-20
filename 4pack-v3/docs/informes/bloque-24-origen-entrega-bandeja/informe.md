@@ -123,7 +123,7 @@ Instalación **actualización -r**, usuario12, paquete com.yoshuachavez.fourpack
 | APK3.0.7 | descarga pública y hash coincidente, instalado en emulador | https://github.com/Yoshua95/seminario-final/releases/download/v3.0.7-candidata-origen-entrega-b24/4PACK-3.0.7-Candidata-Origen-Entrega.apk |
 | Código web | checkpoint funcional publicado | https://github.com/Yoshua95/seminario-final/commit/bce40e8a9cc83daf8866d6cb910e1af05a0e8500 |
 | Código APK | checkpoint nativo publicado | https://github.com/Yoshua95/seminario-final/commit/1874a64d7139430c5a3e995dee7fb516fe367d6c |
-| Informe/capturas | carpeta actual con manifest SHA256 por evidencia | https://github.com/Yoshua95/seminario-final/blob/codex/mvp-defense-close/4pack-v3/docs/informes/bloque-24-origen-entrega-bandeja/informe.md |
+| Informe/capturas | 36 capturas y resultados locales, 66 archivos de evidencia con SHA256 comprobado contra los blobs Git | PENDIENTE DE PUBLICACIÓN: no se verificó todavía una URL pública de este informe |
 
 APK local: apps/mobile/android/app/build/outputs/apk/release/app-release.apk. Tamaño60.858.024bytes. SHA-256 **2f658465cb9aec16e5bd82ba0be5b2625147760e2dbe65fc72c590f32c9a4e70**.
 
@@ -134,3 +134,7 @@ Capturas: [origen mixto](evidencia/agent-origen.png), [cantidades obligatorias](
 Work debe preparar en la candidata las credenciales del vendedor de prueba, comprador distinto y retorno HTTPS según el procedimiento de pagos ya existente; verificar la función desplegada y autorizar una ventana controlada con ambos flags. Reutilizar una de estas ofertas, sin volver a publicar ni cotizar. Completar pago de prueba con verificación backend, comprobar precio total y no duplicación, dirección copiable acordada, despacho, recepción China y entrega final Argentina/Capacity. Apagar flags al terminar. Solo ese ensayo habilita declarar listo el MVP; este informe no lo declara.
 
 Cambios ajenos preservados: apps/web/tsconfig.json, informe del bloque18 y supabase/.temp/. No se incorporan secretos, cuentas.json, sesiones, APK binario ni artefactos locales a Git. El APK se publica como asset candidato separado; la defensa se conserva.
+
+## Publicación documental pendiente
+
+El checkpoint documental fd26003 quedó local. La revisión automática rechazó el push porque la autorización visible no cubría explícitamente publicar este paquete de capturas y JSON en el repositorio público. Se solicitó autorización específica; no se reintentó por otra vía. La cuenta exacta de capturas es 36 (la pregunta de autorización indicó 34 por error); son datos ficticios y no hay credenciales ni sesiones. Web bce40e8 y APK1874a64 ya estaban publicados y verificados. Informe y evidencias quedan disponibles localmente hasta la aprobación.
