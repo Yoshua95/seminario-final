@@ -1,0 +1,55 @@
+
+> 4pack-platform@3.0.0 test:payments
+> node --test tests/mercado-pago-test.test.mjs tests/mercado-pago-database.test.mjs tests/mercado-pago-http.test.mjs tests/payment-return-access.test.mjs
+
+✔ migration preserves historical operation modes and USD reserve (1446.4385ms)
+✔ amount and reference come from accepted offer; repeated claims do not duplicate (29.3837ms)
+✔ client cannot record payment, write ledger or bypass by simulating guarantee (15.2327ms)
+✔ invalid, live, foreign or altered amounts cannot confirm guarantee (18.3971ms)
+✔ rejected then approved persists with one guarantee, one payment per ID and monotonic timestamps (19.4453ms)
+✔ cannot change payment mode or directly confirm the guarantee (12.9645ms)
+✔ new USD operation retains the legacy guarantee flow (20.7706ms)
+✔ verified ledger survives database closure and reload (836.6391ms)
+✔ new storage URL migration rejects deceptive URLs and recovers existing claim idempotently (62.504ms)
+✔ recovery allowlist cannot enable checkout or sync another operation (24.1316ms)
+✔ entry point refuses disabled integration before contacting clients (0.3085ms)
+✔ pinned sync bridge forwards only reconciliation while checkout stays disabled (1.3037ms)
+✔ entry point requires real Auth validation (0.3871ms)
+✔ client amount, status or payment ID cannot enter the verification contract (1.8315ms)
+✔ GET and oversized JSON cannot mutate payment state (0.7488ms)
+✔ actual Android payment adapter accepts both sandboxes and rejects unsafe checkout URLs (11.5367ms)
+✔ read-only inspection gets exactly the pinned payment and preserves is_test types (23.7176ms)
+✔ unverified is_test cannot admit live_mode=true: absent (0.5324ms)
+✔ unverified is_test cannot admit live_mode=true: falseBoolean (0.103ms)
+✔ unverified is_test cannot admit live_mode=true: textTrue (0.0895ms)
+✔ sync diagnostics identify search, detail, contract and storage errors without unsafe payloads (2.6032ms)
+✔ sync-only recovery requires an existing ready preference (0.1438ms)
+✔ observed Argentina sandbox preference is saved once and reused without recreating (0.6719ms)
+✔ backend URL guard preserves sandbox formats and rejects production and deceptive URLs (0.196ms)
+✔ backend accepts only a test seller from Argentina (0.399ms)
+✔ diagnostics distinguish request, response validation and storage without leaking payloads (2.0528ms)
+✔ diagnostic logger allowlists errors and observer failure cannot affect payment behavior (0.2916ms)
+✔ preference uses only the server amount and sandbox URL (0.4641ms)
+✔ reject provider mismatch live (0.1126ms)
+✔ reject provider mismatch amount (0.0395ms)
+✔ reject provider mismatch currency (0.0949ms)
+✔ reject provider mismatch seller (0.7966ms)
+✔ reject provider mismatch reference (0.11ms)
+✔ reject provider mismatch missingReference (0.033ms)
+✔ approved and rejected are provider observations, not return parameters (0.1042ms)
+✔ reject production and deceptive checkout URLs (0.0967ms)
+✔ reconciliation searches then fetches payment from backend (0.3931ms)
+✔ authorization precedes all provider requests (0.1546ms)
+✔ retry reuses a stored preference; uncertain creation is never repeated (0.2095ms)
+✔ sync ignores forged return status and persists only verified provider data (0.1581ms)
+✔ public return works without configuration, cookies or auth calls (3.3219ms)
+✔ preview return is not redirected into the demo (0.4773ms)
+✔ admin and similar child path remain protected without a session (0.8203ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2602.9529

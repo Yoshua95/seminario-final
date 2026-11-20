@@ -1,0 +1,16 @@
+
+> 4pack-platform@3.0.0 test:mobile:importer
+> tsc -p tests/tsconfig.json && node --test tests/mobile-importer.test.mjs
+
+✔ importador mobile: comparacion no equipara moneda ni alcance distintos (0.8438ms)
+✔ importador mobile: evaluacion limita puntaje y longitud (0.2544ms)
+✔ importador mobile: propaga error RPC sin avanzar silenciosamente (0.2627ms)
+✔ adaptador mobile y operador SQL comparten IDs: adjudicacion, garantia, cierre y Capacity (1678.981ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2044.8481

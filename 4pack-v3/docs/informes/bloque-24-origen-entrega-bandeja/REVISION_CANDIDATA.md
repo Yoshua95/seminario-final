@@ -1,13 +1,5 @@
-# Alcance de la aplicación candidata
+# Estado de migración · bloque24
 
-Proyecto único: khtfjogqvtjuxhmzkmue. No aplicar a umiracgmhjglqoftoljn.
+Aplicada una vez en khtfjogqvtjuxhmzkmue: 20261120223102_origin_receiving_argentina_delivery.sql. SHA256 6171d1dd1b70e65ce1703b5490160cb59fc5500508f1c996e2011ea2e13e5e0a. No reaplicar ni reparar historial. El conector asignó esa versión y se alineó el nombre local; no se cambió la versión histórica de bloque23.
 
-La migración nueva agrega cuatro tablas con RLS y lecturas por dueño/participación, RPC de depósito de Argentina y bandeja, reglas de publicación v2, desglose y modalidad de ofertas, aceptación explícita y snapshot de entrega. Cambia la recepción v2 a un hito que conserva los valores declarados. No reescribe registros históricos ni importes, no activa pagos y no despliega funciones Edge.
-
-Antes/después: comparar conteos y fingerprints de las cargas/ofertas, cuentas existentes, roles y banderas. Registrar la versión que asigne el conector y alinear únicamente el nombre local; no modificar el historial remoto ni reejecutar DDL.
-
-Coordinar con web/APK nuevos: el APK anterior no puede publicar solicitudes nuevas v2 y mostrará una actualización requerida. Las lecturas históricas quedan disponibles.
-
-Verificar permisos efectivos, invariantes del total, aceptación de la condición de solo retiro, rechazo de retiro en origen y peso/volumen ausentes, elegibilidad por operador y exclusión de la propia oferta sin afectar a otro operador.
-
-Mercado Pago permanece deshabilitado. No usar la habilitación ficticia del fixture local como evidencia de proveedor.
+Sin aplicación a umiracgmhjglqoftoljn. Cuatro tablas nuevas con RLS, sin escritura directa authenticated ni SELECT anon. Antes/después inmediato:6cargas/5ofertas/0operaciones/4Auth sin alteración de fingerprints. Ensayo posterior añade3cargas/3ofertas autorizadas; cerooperaciones por bloqueo previo a adjudicar. MP permanece apagado, sin nuevas funciones Edge. Detalles y pruebas en informe.md.

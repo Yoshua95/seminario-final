@@ -1,0 +1,24 @@
+{
+  "kind": "store",
+  "title": "B24 Tienda solo retiro AR",
+  "originAddress": "深圳市南山区科技路12号",
+  "requestedDelivery": "home",
+  "metro": false,
+  "unicodeInput": "PASS",
+  "decimalInput": "PASS",
+  "result": "PUBLISHED",
+  "visible": [
+    "",
+    "OFERTAS PRIVADAS",
+    "Elegí tu propuesta",
+    "B24 Tienda solo retiro AR · Shenzhen, Guangdong, China → Buenos Aires, CABA, Argentina",
+    "Todavía no recibiste ofertas. Volvé a actualizar en unos minutos.",
+    "Ver datos de mi carga",
+    "",
+    "Aceptar oferta y pagar",
+    "",
+    "La decisión es tuya. Al aceptar se crea una operación y se abre el checkout de prueba. La aprobación se confirma únicamente desde el backend.",
+    "4PACK · Tu logística, en un solo lugar"
+  ],
+  "unicodeCopy": "PASS"
+}

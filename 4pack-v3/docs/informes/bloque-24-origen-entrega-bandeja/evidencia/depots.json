@@ -1,0 +1,12 @@
+[
+  {
+    "role": "operator",
+    "id": "34d24945-1509-4c62-a705-3bcdc18df463",
+    "result": "PASS"
+  },
+  {
+    "role": "delivery_operator",
+    "id": "c6df0c84-bfab-40e5-aaca-f458e3ec8d9a",
+    "result": "PASS"
+  }
+]

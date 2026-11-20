@@ -1,0 +1,26 @@
+{
+  "kind": "supplier",
+  "base": "https://4pack-candidata-mvp.vercel.app",
+  "title": "B24 Proveedor domicilio AR",
+  "role": "delivery_operator",
+  "other": "operator",
+  "fee": "120000",
+  "delivery": "15000",
+  "days": "9",
+  "home": true,
+  "before": 7,
+  "otherBefore": 1,
+  "cargoId": "0c52c582-9c14-4642-8e33-ded6e3339059",
+  "homeOption": true,
+  "myOffer": "Shenzhen, Guangdong, China → Buenos Aires, CABA, Argentina#LC-10016 · B24 Proveedor domicilio ARARS $ 135.000,009 díasPresentadaVer detalleDetalle de oferta · LC-10016Cerrar ✕Sellada el 20 de nov de 2026, 19:54 · Revisión 1Entrega en ArgentinaEnvío a domicilioImportación: $ 120.000,00 · Envío a domicilio: $ 15.000,00 · Total: $ 135.000,00Precio totalARS $ 135.000,00Plazo estimado9 díasVigente hasta23 de nov de 2026, 18:00Alcance y serviciosTransporte internacional y entrega nacional en la dirección de CABA indicada.Transporte internacionalEntrega nacionalIncluyeTransporte internacionalEntrega nacionalNo incluyeServicios no seleccionadosCondiciones y documentaciónPagoPago de prueba o garantía según la operación; sin liberación por hitos.SeguroSin seguro incluidoResponsabilidadesOperador: servicios cotizados. Importador: datos y documentación de la carga.Documentos requeridosPacking list · Factura comercialExcepciones y observacionesSin excepciones adicionales.Retirar ofertaReemplazar con nueva revisiónRecepción en ChinaProveedor B24 DEMO · Shenzhen · 25.5 kg / 0.65 m³ declaradosDepósito receptorElegí un depósito activoB24 china delivery_operator · ShenzhenCondiciones de recepciónEl importador verá el resumen y las condiciones. La dirección completa se habilita al adjudicar.ModalidadElegí una modalidad habilitadaMarítimoAéreoConsolidadoPlazo estimado (días)Servicios incluidosSe precargan los servicios solicitados para los que tu empresa está habilitada. Las otras opciones requieren habilitación en Perfil empresarial.Buscar serviciosTransporte internacionalManipulación en origen · Sin habilitaciónCoordinación aduanera · Sin habilitaciónManipulación en destino · Sin habilitaciónEntrega nacionalAlmacenamiento · Sin habilitaciónSeguro · Sin habilitaciónServicio integral · Sin habilitaciónOtro · Sin habilitación2 seleccionados: Transporte internacional · Entrega nacionalEntrega en ArgentinaSolicitada: Envío a domicilio · CABA, Buenos AiresDirección de entrega: Domicilio ficticio B24 456Depósito de retiro en ArgentinaElegí un depósito activoB24 argentina delivery_operator · Buenos Aires, CABAModalidad que ofrecésSolo retiro en el depósito del operadorEnvío a domicilio Confirmo que presto entrega para esta dirección y coberturaTarifa de importación (ARS)Envío a domicilio en Argentina (ARS)Total de la oferta (ARS)Moneda contractualAlcance del servicioTransporte internacional y entrega nacional en la dirección de CABA indicada.Partimos de tus servicios. Ajustá el alcance a esta carga.Vigencia24 horas3 días7 díasSeguro / coberturaSin seguro incluidoSeguro incluido: detallar cobertura en alcanceOtra coberturaDocumentación requeridaPacking list\nFactura comercial+ Packing list+ Factura comercial+ MSDSExclusiones y condicionesIncluyeTransporte internacional\nEntrega nacionalNo incluyeServicios no seleccionadosCondiciones de pagoPago de prueba o garantía según la operación; sin liberación por hitos.ResponsabilidadesOperador: servicios cotizados. Importador: datos y documentación de la carga.Excepciones y observacionesSin excepciones adicionales.La oferta queda sellada al enviar. La coordinación aduanera no equivale a actuar como despachante habilitado.Guardar borradorRevisar ofertaEsto recibirá el importadorPrecio final $ 0,00. Revisá alcance y condiciones antes de enviar.Entrega acordada en ArgentinaImportación: $ 120.000,00Envío a domicilio: $ 15.000,00Envío a domicilioRecepción en China · Volver a editarEnviar oferta",
+  "after": 6,
+  "otherAfter": 1,
+  "offer": {
+    "id": "f24bac2a-4b8a-4e17-93bd-6cbd065904b3",
+    "total_usd": 135000,
+    "payment_currency": "ARS",
+    "estimated_days": 9
+  },
+  "retry": "PASS",
+  "result": "PASS"
+}

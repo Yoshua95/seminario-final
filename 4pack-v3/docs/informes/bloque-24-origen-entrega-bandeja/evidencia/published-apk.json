@@ -1,0 +1,13 @@
+{
+  "tag": "v3.0.7-candidata-origen-entrega-b24",
+  "commit": "1874a64d7139430c5a3e995dee7fb516fe367d6c",
+  "release": "https://github.com/Yoshua95/seminario-final/releases/tag/v3.0.7-candidata-origen-entrega-b24",
+  "apk": "https://github.com/Yoshua95/seminario-final/releases/download/v3.0.7-candidata-origen-entrega-b24/4PACK-3.0.7-Candidata-Origen-Entrega.apk",
+  "sha256": "2f658465cb9aec16e5bd82ba0be5b2625147760e2dbe65fc72c590f32c9a4e70",
+  "publicDownloadVerified": true,
+  "size": 60858024,
+  "abis": [
+    "arm64-v8a",
+    "x86_64"
+  ]
+}

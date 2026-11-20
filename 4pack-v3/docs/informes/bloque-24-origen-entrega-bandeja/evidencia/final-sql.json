@@ -1,0 +1,48 @@
+[
+  {
+    "result": {
+      "cargos": 9,
+      "offers": 8,
+      "auth_users": 4,
+      "operations": 0,
+      "new_table_rls": [
+        {
+          "rls": true,
+          "name": "offer_destination_acceptances",
+          "anon_select": false,
+          "auth_delete": false,
+          "auth_insert": false,
+          "auth_update": false
+        },
+        {
+          "rls": true,
+          "name": "offer_destination_terms",
+          "anon_select": false,
+          "auth_delete": false,
+          "auth_insert": false,
+          "auth_update": false
+        },
+        {
+          "rls": true,
+          "name": "operation_destination_terms",
+          "anon_select": false,
+          "auth_delete": false,
+          "auth_insert": false,
+          "auth_update": false
+        },
+        {
+          "rls": true,
+          "name": "operator_argentina_depots",
+          "anon_select": false,
+          "auth_delete": false,
+          "auth_insert": false,
+          "auth_update": false
+        }
+      ],
+      "checkout_enabled": false,
+      "partial_consents": 0,
+      "anonymous_definers": 0,
+      "partial_agreements": 0
+    }
+  }
+]

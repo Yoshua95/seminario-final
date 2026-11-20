@@ -1,0 +1,25 @@
+{
+  "kind": "agent",
+  "title": "B24 Agente retiro AR",
+  "originAddress": "深圳市 Futian · Depósito Ñandú, José 12",
+  "requestedDelivery": "pickup",
+  "metro": false,
+  "unicodeInput": "PASS",
+  "missingQuantitiesBlocked": "PASS",
+  "decimalInput": "PASS",
+  "result": "PUBLISHED",
+  "visible": [
+    "",
+    "OFERTAS PRIVADAS",
+    "Elegí tu propuesta",
+    "B24 Agente retiro AR · SHENZENG, Guangdong, China → Buenos Aires, CABA, Argentina",
+    "Todavía no recibiste ofertas. Volvé a actualizar en unos minutos.",
+    "Ver datos de mi carga",
+    "",
+    "Aceptar oferta y pagar",
+    "",
+    "La decisión es tuya. Al aceptar se crea una operación y se abre el checkout de prueba. La aprobación se confirma únicamente desde el backend.",
+    "4PACK · Tu logística, en un solo lugar"
+  ],
+  "unicodeCopy": "PASS"
+}

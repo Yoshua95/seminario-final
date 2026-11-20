@@ -1,0 +1,25 @@
+
+> 4pack-platform@3.0.0 test:hazmat
+> tsc -p tests/tsconfig.json && node --test tests/hazmat.test.mjs tests/mobile-publication.test.mjs
+
+✔ PDF valido vinculado permite publicar; prepare/upload/publish repetidos no duplican (1414.2873ms)
+✔ ausencia y PDF invalido no publican; no se pueden falsear flags ni insertar open (7.5046ms)
+✔ fallo de subida conserva borrador; reintento recupera la misma carga y documento (9.5926ms)
+✔ otro importador u operador no puede publicar ni vincular documentos ajenos (7.142ms)
+✔ adjudicacion rechaza MSDS rechazado, aun para una carga abierta anteriormente (18.7909ms)
+✔ adjudicacion sin objeto vinculado no crea operacion, garantia ni reserva (14.4029ms)
+✔ documento no MSDS, otra carga y MIME incorrecto no satisfacen el requisito (9.0522ms)
+✔ carga estandar publica sin documento; titulo y categoria tambien detectan HAZMAT (8.2383ms)
+✔ mobile: MSDS ausente, MIME, extension y tamano invalidos impiden preparar (0.8565ms)
+✔ mobile: PDF usa gateway autenticado y descriptor URI; publica solo despues de subir (0.9253ms)
+✔ mobile: fallo de subida no publica; reintento conserva claves, carga y documento (0.2103ms)
+✔ mobile: respuesta de publicacion perdida permite reintentar la misma carga (0.1642ms)
+✔ mobile: carga estandar no usa gateway y HAZMAT en categoria tambien exige PDF (0.1591ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1637.8312

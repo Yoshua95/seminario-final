@@ -1,0 +1,16 @@
+✔ volumen por bulto y 23 provincias mas CABA; estimado no es cero ni desconocido (1528.3767ms)
+✔ proxima accion distingue despacho, retiro, recepcion y revision; origen no es entrega final (0.3438ms)
+✔ backend asigna CN-AR, calcula volumen y rechaza corredor/provincia/medidas falsos (13.2593ms)
+✔ SHENZENG, Shenzhen y SHENZHEN son igualmente elegibles sin analizar la ciudad (22.9317ms)
+✔ retiro requiere habilitacion especifica y condiciones; modalidad incompatible excluida (29.3422ms)
+✔ caso A: ficha privada hasta adjudicar, direccion congelada, despacho y recepcion idempotentes sin liberar (40.2228ms)
+✔ caso B: proveedor estimado, recepcion real, anexo aceptado conserva ambas versiones y no altera pago (24.8964ms)
+✔ retiro contratado: solo el operador registra el retiro y llega a recepcion sin cierre financiero (17.3302ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1815.604

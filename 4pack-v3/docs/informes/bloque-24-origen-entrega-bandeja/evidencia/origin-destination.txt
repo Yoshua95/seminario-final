@@ -1,0 +1,21 @@
+
+> 4pack-platform@3.0.0 test:origin-delivery
+> node --test tests/origin-destination.test.mjs
+
+✔ cantidades positivas obligatorias, coma o punto; plan nuevo sin medidas estimadas ni retiro (1626.9371ms)
+✔ agente, proveedor particular, tienda y otro: guarda Unicode exacto y cantidades declaradas (23.8039ms)
+✔ ausencia, cero y negativos no crean carga; retiro en origen y domicilio sin direccion se rechazan (11.5977ms)
+✔ bandeja excluye solamente al que cotizo y su reintento no duplica; otro operador sigue viendo (30.1586ms)
+✔ domicilio exige servicio, cobertura y confirmacion; total manipulado, USD y retiro de origen se rechazan (9.2347ms)
+✔ oferta de solo retiro requiere aceptacion expresa y conserva direccion de Argentina adjudicada (26.4636ms)
+✔ domicilio adjudicado mantiene desglose y checkout toma exactamente el total servidor (18.2266ms)
+✔ recepcion solo registra hito, usa declarados y no libera ni completa; permisos y reintentos (30.903ms)
+✔ historial B23 sigue legible sin reescribir su plan, oferta ni operacion (2.9791ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1930.9533

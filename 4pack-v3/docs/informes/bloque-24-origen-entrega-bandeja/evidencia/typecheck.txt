@@ -1,0 +1,15 @@
+
+> 4pack-platform@3.0.0 typecheck
+> npm run typecheck --workspaces --if-present
+
+
+> @4pack/mobile@3.0.7 typecheck
+> tsc --noEmit
+
+
+> @4pack/web@3.0.0 typecheck
+> tsc --noEmit
+
+
+> @4pack/domain@3.0.0 typecheck
+> tsc --noEmit

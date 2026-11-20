@@ -1,0 +1,128 @@
+{
+  "projectRef": "khtfjogqvtjuxhmzkmue",
+  "cases": [
+    {
+      "title": "B24 Agente retiro AR",
+      "id": "9c66a250-8e91-47ac-bcf3-2fc63667a8ac",
+      "publicCode": "LC-10014",
+      "offer": {
+        "id": "5275843e-4af2-43ae-98a3-bba1548e4db8",
+        "total_usd": 110000,
+        "payment_currency": "ARS",
+        "estimated_days": 7
+      },
+      "unicode": "PASS",
+      "declared": {
+        "weight": 20.5,
+        "volume": 0.45,
+        "fobUSD": 1100
+      },
+      "destination": {
+        "total": 110000,
+        "currency": "ARS",
+        "condition": "Retiro en el deposito del operador en Argentina",
+        "import_fee": 110000,
+        "agreed_mode": "pickup",
+        "delivery_fee": 0,
+        "pickup_summary": {
+          "city": "Buenos Aires",
+          "alias": "B24 argentina operator",
+          "province": "CABA"
+        },
+        "acceptance_required": false
+      },
+      "award": {
+        "status": "BLOCKED",
+        "code": "P0001",
+        "message": "Pago de prueba no disponible; la oferta no fue adjudicada"
+      }
+    },
+    {
+      "title": "B24 Proveedor domicilio AR",
+      "id": "0c52c582-9c14-4642-8e33-ded6e3339059",
+      "publicCode": "LC-10016",
+      "offer": {
+        "id": "f24bac2a-4b8a-4e17-93bd-6cbd065904b3",
+        "total_usd": 135000,
+        "payment_currency": "ARS",
+        "estimated_days": 9
+      },
+      "unicode": "PASS",
+      "declared": {
+        "weight": 25.5,
+        "volume": 0.65,
+        "fobUSD": 1100
+      },
+      "destination": {
+        "total": 135000,
+        "currency": "ARS",
+        "condition": "Envio a domicilio en Argentina para la direccion declarada",
+        "import_fee": 120000,
+        "agreed_mode": "home",
+        "delivery_fee": 15000,
+        "pickup_summary": {
+          "city": "Buenos Aires",
+          "alias": "B24 argentina delivery_operator",
+          "province": "CABA"
+        },
+        "acceptance_required": false
+      },
+      "award": {
+        "status": "BLOCKED",
+        "code": "P0001",
+        "message": "Pago de prueba no disponible; la oferta no fue adjudicada"
+      }
+    },
+    {
+      "title": "B24 Tienda solo retiro AR",
+      "id": "2902ed77-a288-4f33-b0fa-b2fc7dd82f8a",
+      "publicCode": "LC-10018",
+      "offer": {
+        "id": "864afb35-04bd-4ef0-a812-915bd8b7e801",
+        "total_usd": 115000,
+        "payment_currency": "ARS",
+        "estimated_days": 8
+      },
+      "unicode": "PASS",
+      "declared": {
+        "weight": 30,
+        "volume": 0.75,
+        "fobUSD": 1100
+      },
+      "destination": {
+        "total": 115000,
+        "currency": "ARS",
+        "condition": "Solo retiro en el deposito del operador. No realiza envios dentro de Argentina",
+        "import_fee": 115000,
+        "agreed_mode": "pickup",
+        "delivery_fee": 0,
+        "pickup_summary": {
+          "city": "Buenos Aires",
+          "alias": "B24 argentina operator",
+          "province": "CABA"
+        },
+        "acceptance_required": true
+      },
+      "acceptanceGuard": {
+        "code": "P0001",
+        "message": "Acepta expresamente Solo retiro en el deposito del operador; No realiza envios dentro de Argentina"
+      },
+      "award": {
+        "status": "BLOCKED",
+        "code": "P0001",
+        "message": "Pago de prueba no disponible; la oferta no fue adjudicada"
+      }
+    }
+  ],
+  "directWrite": {
+    "code": "P0001",
+    "message": "Los datos declarados se gestionan por el flujo autorizado"
+  },
+  "originPickupRejected": {
+    "code": "P0001",
+    "message": "El operador solo recibe en China; no se permite solicitar retiro en origen"
+  },
+  "operationCount": 0,
+  "inboxAndPrivacy": "PASS",
+  "result": "PASS"
+}
