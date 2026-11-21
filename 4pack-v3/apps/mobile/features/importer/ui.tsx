@@ -11,9 +11,13 @@ import {
   TextInput,
   ActivityIndicator,
   RefreshControl,
+  Animated,
+  Pressable,
 } from "react-native";
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
+import { useReducedMotion } from "./motion";
+import { createPressTask } from "../../lib/press-task.mjs";
 export const colors = {
   bg: "#0C0C0E",
   card: "#17181B",
@@ -22,9 +26,10 @@ export const colors = {
   text: "#F2F2EF",
   muted: "#A9ABB2",
   brand: "#F2F2EF",
-  green: "#34d399",
-  yellow: "#fbbf24",
-  red: "#fb7185",
+  green: "#57CA98",
+  yellow: "#F0A65A",
+  red: "#EF7D87",
+  blue: "#88B5F3",
 };
 export function Copy({
   children,
@@ -62,10 +67,10 @@ export function Card({ children }: { children: ReactNode }) {
 }
 export function Tag({
   children,
-  tone = "green",
+  tone = "brand",
 }: {
   children: ReactNode;
-  tone?: "green" | "yellow" | "brand";
+  tone?: "green" | "yellow" | "brand" | "red" | "blue" | "muted";
 }) {
   return (
     <View
@@ -77,6 +82,19 @@ export function Tag({
         },
       ]}
     >
+      <Ionicons
+        name={
+          tone === "green"
+            ? "checkmark-circle"
+            : tone === "yellow"
+              ? "arrow-forward-circle"
+              : tone === "red"
+                ? "alert-circle"
+                : "information-circle"
+        }
+        size={14}
+        color={colors[tone]}
+      />
       <Text style={[s.tagText, { color: colors[tone] }]}>{children}</Text>
     </View>
   );
@@ -87,34 +105,169 @@ export function Action({
   secondary = false,
   disabled = false,
   icon = "arrow-forward",
+  loading = false,
+  loadingLabel = "Cargando…",
+  error,
+  retrySafe = false,
+  link = false,
+  onTouchStart,
+  surfaceOverlay,
 }: {
   label: string;
-  onPress: () => void;
+  onPress: () => unknown;
   secondary?: boolean;
   disabled?: boolean;
   icon?: keyof typeof Ionicons.glyphMap;
+  loading?: boolean;
+  loadingLabel?: string;
+  error?: string;
+  retrySafe?: boolean;
+  link?: boolean;
+  onTouchStart?: () => void;
+  surfaceOverlay?: ReactNode;
 }) {
+  const reduced = useReducedMotion(),
+    scale = useRef(new Animated.Value(1)).current,
+    gate = useRef(createPressTask()).current;
+  const [pending, setPending] = useState(false),
+    [localError, setLocalError] = useState("");
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  useEffect(() => {
+    if (reduced) scale.setValue(1);
+  }, [reduced, scale]);
+  const waiting = loading || pending,
+    blocked = disabled || waiting;
+  function animate(value: number) {
+    if (reduced) {
+      scale.setValue(1);
+      return;
+    }
+    Animated.timing(scale, {
+      toValue: value,
+      duration: value === 1 ? 130 : 85,
+      useNativeDriver: true,
+    }).start();
+  }
+  function press() {
+    if (blocked) return;
+    setLocalError("");
+    void gate
+      .run(onPress, (v) => {
+        if (mounted.current) setPending(v);
+      })
+      .catch((e) => {
+        if (mounted.current)
+          setLocalError(
+            e instanceof Error ? e.message : "No se pudo completar la acción.",
+          );
+      });
+  }
   return (
-    <TouchableOpacity
-      accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={[
-        s.action,
-        secondary && s.actionSecondary,
-        disabled && { opacity: 0.45 },
-      ]}
-    >
-      <Text style={[s.actionText, secondary && { color: colors.text }]}>
-        {label}
-      </Text>
-      <Ionicons
-        name={icon}
-        size={19}
-        color={secondary ? colors.text : colors.bg}
-      />
-    </TouchableOpacity>
+    <View style={{ gap: 9 }}>
+      <Animated.View style={{ transform: [{ scale }] }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={waiting ? loadingLabel : label}
+          accessibilityState={{ disabled: blocked, busy: waiting }}
+          disabled={blocked}
+          onPress={press}
+          onPressIn={() => {animate(0.975);onTouchStart?.();}}
+          onPressOut={() => animate(1)}
+          style={[
+            surfaceOverlay ? {overflow:'hidden'} : undefined,
+            link ? s.link : s.action,
+            secondary && s.actionSecondary,
+            disabled && !waiting && { opacity: 0.45 },
+          ]}
+        >
+          {surfaceOverlay}
+          <Text
+            importantForAccessibility="no"
+            style={[
+              s.actionText,
+              (secondary || link) && { color: colors.text },
+              waiting && { opacity: 0 },
+            ]}
+          >
+            {label}
+          </Text>
+          <Ionicons
+            name={icon}
+            size={19}
+            color={secondary || link ? colors.text : colors.bg}
+            style={waiting ? { opacity: 0 } : undefined}
+          />
+          {waiting && (
+            <View
+              pointerEvents="none"
+              style={{
+                position: "absolute",
+                left: 15,
+                right: 15,
+                top: 0,
+                bottom: 0,
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 10,
+              }}
+            >
+              <ActivityIndicator
+                color={secondary || link ? colors.text : colors.bg}
+              />
+              <Text
+                numberOfLines={1}
+                style={[
+                  s.actionText,
+                  {
+                    color: secondary || link ? colors.text : colors.bg,
+                    flexShrink: 1,
+                  },
+                ]}
+              >
+                {loadingLabel}
+              </Text>
+            </View>
+          )}
+        </Pressable>
+      </Animated.View>
+      {!!(error || localError) && (
+        <View
+          accessibilityRole="alert"
+          style={{
+            gap: 7,
+            padding: 12,
+            borderRadius: 12,
+            backgroundColor: "#EF7D8710",
+            borderWidth: 1,
+            borderColor: "#EF7D8740",
+          }}
+        >
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            <Ionicons name="alert-circle" color={colors.red} size={17} />
+            <Copy style={{ color: colors.red, flex: 1 }}>
+              {error || localError}
+            </Copy>
+          </View>
+          {retrySafe && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Reintentar"
+              onPress={press}
+              disabled={blocked}
+            >
+              <Copy style={{ fontWeight: "700" }}>Reintentar</Copy>
+            </Pressable>
+          )}
+        </View>
+      )}
+    </View>
   );
 }
 export function LinkAction({
@@ -122,18 +275,9 @@ export function LinkAction({
   onPress,
 }: {
   label: string;
-  onPress: () => void;
+  onPress: () => unknown;
 }) {
-  return (
-    <TouchableOpacity
-      accessibilityRole="button"
-      onPress={onPress}
-      style={s.link}
-    >
-      <Copy style={{ color: colors.brand }}>{label}</Copy>
-      <Ionicons name="chevron-forward" size={16} color={colors.brand} />
-    </TouchableOpacity>
-  );
+  return <Action label={label} onPress={onPress} icon="chevron-forward" link />;
 }
 export function Field({
   label,
@@ -204,6 +348,7 @@ export function Page({
   back,
   onRefresh,
   centered = false,
+  refreshing,
 }: {
   children: ReactNode;
   title: string;
@@ -214,6 +359,7 @@ export function Page({
   back?: () => void;
   onRefresh?: () => void;
   centered?: boolean;
+  refreshing?: boolean;
 }) {
   return (
     <SafeAreaView style={s.safe} edges={["top", "left", "right", "bottom"]}>
@@ -224,7 +370,7 @@ export function Page({
         refreshControl={
           onRefresh ? (
             <RefreshControl
-              refreshing={Boolean(loading)}
+              refreshing={Boolean(refreshing ?? loading)}
               onRefresh={onRefresh}
               tintColor={colors.brand}
             />
@@ -232,7 +378,7 @@ export function Page({
         }
       >
         <View style={s.header}>
-          <BrandMark/>
+          <BrandMark />
           {back && (
             <TouchableOpacity
               accessibilityRole="button"
@@ -270,7 +416,7 @@ export function Page({
 }
 export const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
-  page: { padding: 22, paddingBottom: 32, gap: 18, flexGrow: 1 },
+  page: { padding: 22, paddingBottom: 118, gap: 18, flexGrow: 1 },
   header: {
     flexDirection: "row",
     alignItems: "center",
@@ -322,6 +468,9 @@ export const s = StyleSheet.create({
     gap: 13,
   },
   tag: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
     alignSelf: "flex-start",
     paddingHorizontal: 10,
     paddingVertical: 5,

@@ -1,72 +1,17 @@
-import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
-import { loadOpenCargos, type MobileCargo } from "../../lib/dashboard";
-import { Page, Card, Copy, Action, Tag, s } from "../../features/importer/ui";
-export default function OpportunitiesScreen() {
-  const [cargos, setCargos] = useState<MobileCargo[]>([]),
-    [loading, setLoading] = useState(true),
-    [error, setError] = useState("");
-  const refresh = useCallback(() => {
-    setLoading(true);
-    setError("");
-    void loadOpenCargos()
-      .then(setCargos)
-      .catch(() =>
-        setError(
-          "No pudimos cargar tus solicitudes. Deslizá hacia abajo para reintentar.",
-        ),
-      )
-      .finally(() => setLoading(false));
-  }, []);
-  useFocusEffect(
-    useCallback(() => {
-      refresh();
-    }, [refresh]),
-  );
-  return (
-    <Page
-      title="Cargas abiertas"
-      kicker="TUS SOLICITUDES"
-      subtitle="Todo lo que publicaste y todavía podés comparar."
-      loading={loading}
-      error={error}
-      onRefresh={refresh}
-    >
-      <Action
-        label="Publicar carga"
-        icon="add"
-        onPress={() => router.push("/cargo/new")}
-      />
-      {cargos.map((c) => (
-        <Card key={c.id}>
-          <Tag tone={c.hazmatReviewRequired ? "yellow" : "brand"}>
-            {c.hazmatReviewRequired
-              ? "HAZMAT · MSDS vinculado"
-              : "Licitación abierta"}
-          </Tag>
-          <Copy style={s.section}>{c.title}</Copy>
-          <Copy muted>{c.route}</Copy>
-          <Copy muted style={{ fontSize: 12 }}>
-            {c.weightKg} kg ·{" "}
-            {c.volumeM3 === null ? "Volumen desconocido" : `${c.volumeM3} m³`} ·{" "}
-            {c.offerCount ?? 0} ofertas
-          </Copy>
-          <Action
-            secondary
-            label="Ver ofertas"
-            onPress={() => router.push(`/cargo/${c.id}`)}
-          />
-        </Card>
-      ))}
-      {!loading && !cargos.length && (
-        <Card>
-          <Copy style={s.section}>Tu primera carga empieza acá</Copy>
-          <Copy muted>
-            Publicá una solicitud para recibir propuestas privadas de
-            operadores.
-          </Copy>
-        </Card>
-      )}
-    </Page>
-  );
+import {router,useFocusEffect}from'expo-router';
+import{useCallback,useRef,useState}from'react';
+import{loadOpenCargos,type MobileCargo}from'../../lib/dashboard';
+import{OpenCargosView}from'../../features/importer/open-cargos-view';
+import{offerNoticeAccount,readOfferNotices}from'../../lib/offer-notices';
+export default function OpportunitiesScreen(){
+ const[cargos,setCargos]=useState<MobileCargo[]>([]),[notices,setNotices]=useState<Record<string,number>>({}),[loading,setLoading]=useState(true),[error,setError]=useState('');const request=useRef(0);
+ const refresh=useCallback(async()=>{
+  const current=++request.current;setLoading(true);setError('');
+  try{const account=await offerNoticeAccount(),data=await loadOpenCargos();if(current!==request.current)return;setCargos(data);
+   try{const next=await readOfferNotices(data,account);if(current===request.current)setNotices(next);}catch{if(current===request.current)setError('No pudimos leer los avisos locales. Las ofertas siguen disponibles; reintentá actualizar.');}
+  }catch{if(current===request.current)setError('No pudimos cargar tus solicitudes. Deslizá hacia abajo para reintentar.');}
+  finally{if(current===request.current)setLoading(false);}
+ },[]);
+ useFocusEffect(useCallback(()=>{void refresh();return()=>{++request.current;};},[refresh]));
+ return <OpenCargosView cargos={cargos} notices={notices} loading={loading} error={error} onRefresh={refresh} onNew={()=>router.push('/cargo/new')} onOffers={id=>router.push('/cargo/'+id)}/>;
 }

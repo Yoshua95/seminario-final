@@ -1,3 +1,5 @@
+import{loadOfferVisit}from"../../lib/offer-seen.mjs";
+import{offerNoticeAccount,acknowledgeOfferNotice}from"../../lib/offer-notices";
 import { OffersView } from "../../features/importer/views";
 import {
   acceptOfferAndPay,
@@ -5,17 +7,9 @@ import {
 } from "../../lib/accept-and-pay";
 import { testPayment } from "../../lib/test-payments";
 import { Stack, router, useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ActivityIndicator,
   Alert,
-  SafeAreaView,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  RefreshControl,
 } from "react-native";
 import {
   loadCargoDetail,
@@ -26,7 +20,6 @@ import {
   type MobileCargoDetail,
 } from "../../lib/dashboard";
 import {
-  compareImporterOffers,
   type ImporterOffer,
 } from "../../lib/importer-flow";
 export default function CargoDetailScreen() {
@@ -37,29 +30,34 @@ export default function CargoDetailScreen() {
     [loading, setLoading] = useState(true),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
-  const [details, setDetails] = useState<string | null>(null);
+  const visit=useRef(0);
   const refresh = useCallback(async () => {
+    const current=++visit.current;
     setLoading(true);
     setError("");
     try {
-      const [c, o, op] = await Promise.all([
+      const account=await offerNoticeAccount();
+      const [c, o, op] = await loadOfferVisit(()=>Promise.all([
         loadCargoDetail(cargoId),
         loadImporterOffers(cargoId),
         loadCargoOperation(cargoId),
-      ]);
+      ]),async ([,offers])=>{if(current===visit.current)await acknowledgeOfferNotice(account,cargoId,offers.map(offer=>offer.id));});
+      if(current!==visit.current)return;
       setCargo(c);
       setOffers(o);
       setOperation(op);
     } catch (e) {
+      if(current!==visit.current)return;
       setError(
         e instanceof Error ? e.message : "No se pudo cargar la licitacion.",
       );
     } finally {
-      setLoading(false);
+      if(current===visit.current)setLoading(false);
     }
   }, [cargoId]);
   useEffect(() => {
     void refresh();
+    return()=>{++visit.current;};
   }, [refresh]);
   async function award(id: string,acceptPickupOnly:boolean) {
     setBusy(true);
@@ -99,7 +97,7 @@ export default function CargoDetailScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <OffersView
         cargo={cargo}
-        onRefresh={() => void refresh()}
+        onRefresh={() => refresh()}
         title={cargo?.title ?? "Mi carga"}
         route={cargo?.route ?? ""}
         offers={offers}

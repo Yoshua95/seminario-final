@@ -32,7 +32,7 @@ export default function LoginScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.container}>
-        <View><BrandMark/><Text style={styles.kicker}>ACCESO SEGURO</Text><Text style={styles.title}>Tu operación empieza acá.</Text><Text style={styles.subtitle}>Acceso exclusivo para importadores. Operador y administracion usan la web.</Text></View>
+        <View><BrandMark/><Text style={styles.kicker}>ACCESO SEGURO</Text><Text style={styles.title}>Tu operación empieza acá.</Text><Text style={styles.subtitle}>Acceso exclusivo para importadores. Agente de carga y administracion usan la web.</Text></View>
         <View style={styles.card}>
           <Text style={styles.label}>Correo electrónico</Text>
           <TextInput autoCapitalize="none" autoComplete="email" keyboardType="email-address" onChangeText={setEmail} placeholder="nombre@empresa.com" placeholderTextColor="#656873" style={styles.input} value={email} />

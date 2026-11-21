@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  AccessibilityInfo,
   Animated,
   Easing,
   StyleSheet,
@@ -8,6 +7,7 @@ import {
 } from "react-native";
 import { resolvePlace, resolveRoute } from "../../lib/journey";
 import { Copy, colors } from "./ui";
+import {useReducedMotion}from'./motion';
 const continents = [
   [
     [-168, 70],
@@ -72,11 +72,22 @@ export function JourneyMap({
   lastMilestone?: { title: string; location: string | null } | null;
 }) {
   const [width, setWidth] = useState(320),
-    progress = useRef(new Animated.Value(0)).current;
+    progress = useRef(new Animated.Value(0)).current,
+    glow = useRef(new Animated.Value(0)).current;
+  const reduced=useReducedMotion(),markerPosition=useRef(new Animated.ValueXY()).current,prior=useRef<string|null>(null);
   const resolved = resolveRoute(route),
     milestone = lastMilestone ? resolvePlace(lastMilestone.location) : null;
   const height = 230,
     pad = 16;
+  const hasRoute=Boolean(resolved);
+  useEffect(()=>{
+    glow.setValue(0);
+    if(reduced||!hasRoute)return;
+    const loop=Animated.loop(Animated.sequence([
+      Animated.timing(glow,{toValue:1,duration:3400,easing:Easing.linear,useNativeDriver:true}),
+      Animated.delay(2100),
+    ]));loop.start();return()=>loop.stop();
+  },[route,width,reduced,hasRoute,glow]);
   const point = (lon: number, lat: number) => ({
     x: pad + ((lon + 180) / 360) * (width - 2 * pad),
     y: 18 + ((80 - lat) / 150) * (height - 42),
@@ -84,13 +95,13 @@ export function JourneyMap({
   useEffect(() => {
     let disposed = false;
     progress.setValue(0);
-    void AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
+    void Promise.resolve(reduced).then((reduce) => {
       if (disposed) return;
       if (reduce) progress.setValue(1);
       else
         Animated.timing(progress, {
           toValue: 1,
-          duration: 1200,
+          duration: 620,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
         }).start();
@@ -99,7 +110,9 @@ export function JourneyMap({
       disposed = true;
       progress.stopAnimation();
     };
-  }, [route, progress]);
+  }, [route, progress,reduced]);
+  const mx=milestone?point(milestone.lon,milestone.lat).x:0,my=milestone?point(milestone.lon,milestone.lat).y:0;
+  useEffect(()=>{if(!milestone){prior.current=null;return;}const target={x:mx,y:my};if(reduced||prior.current===null||prior.current===milestone.name)markerPosition.setValue(target);else Animated.timing(markerPosition,{toValue:target,duration:430,easing:Easing.inOut(Easing.ease),useNativeDriver:true}).start();prior.current=milestone.name;return()=>markerPosition.stopAnimation();},[milestone?.name,mx,my,reduced,markerPosition]);
   const stroke = (
     a: { x: number; y: number },
     b: { x: number; y: number },
@@ -222,19 +235,21 @@ export function JourneyMap({
                 </Copy>
               </View>
             ))}
+            {!reduced&&<Animated.View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{position:'absolute',left:-4,top:-4,width:8,height:8,borderRadius:4,backgroundColor:'#F2F2EF',shadowColor:'#F2F2EF',shadowOpacity:.8,shadowRadius:7,opacity:glow.interpolate({inputRange:[0,.05,.9,1],outputRange:[0,.8,.8,0]}),transform:[{translateX:glow.interpolate({inputRange:Array.from({length:37},(_,i)=>i/36),outputRange:Array.from({length:37},(_,i)=>curve(i/36).x)})},{translateY:glow.interpolate({inputRange:Array.from({length:37},(_,i)=>i/36),outputRange:Array.from({length:37},(_,i)=>curve(i/36).y)})}]}}/>}
             {milestone && (
-              <View
+              <Animated.View
                 accessibilityLabel={`Último hito: ${lastMilestone!.title}, ${lastMilestone!.location}`}
                 style={{
                   position: "absolute",
-                  left: point(milestone.lon, milestone.lat).x - 11,
-                  top: point(milestone.lon, milestone.lat).y - 11,
+                  left: -11,
+                  top: -11,
                   width: 22,
                   height: 22,
                   borderRadius: 11,
                   borderColor: colors.green,
                   borderWidth: 2,
                   backgroundColor: "#34D39925",
+                  transform:markerPosition.getTranslateTransform(),
                 }}
               />
             )}
@@ -268,12 +283,13 @@ export function JourneyMap({
       >
         <Copy muted style={{ fontSize: 10, letterSpacing: 1 }}>
           {resolved
-            ? "RUTA APROXIMADA · NO ES EL ITINERARIO REAL"
+            ? `RUTA ESTIMADA · UBICACIÓN APROXIMADA POR ${resolved.destination.level==='country'?'PAÍS':'CIUDAD'}`
             : "SIN RUTA DISPONIBLE · PODÉS CONTINUAR"}
         </Copy>
+        {resolved&&<Copy muted style={{fontSize:10}}>Animación ilustrativa · sin ubicación en vivo</Copy>}
         {milestone && (
           <Copy style={{ fontSize: 12, color: colors.green }}>
-            Último hito registrado: {lastMilestone!.title} ·{" "}
+            Última ubicación registrada: {lastMilestone!.title} ·{" "}
             {lastMilestone!.location}
           </Copy>
         )}

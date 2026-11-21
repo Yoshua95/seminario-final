@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { signOutCurrentSession } from "@4pack/domain";
+import{Page,Card,Copy,Action}from'../../features/importer/ui';
 import { useEffect, useState } from "react";
-import { SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { supabase } from "../../lib/supabase";
 
 type Profile = {
@@ -11,7 +11,7 @@ type Profile = {
 
 const roleLabels: Record<Profile["role"], string> = {
   importer: "Importador",
-  operator: "Operador verificado",
+  operator: "Agente de carga verificado",
   admin: "Administrador"
 };
 
@@ -43,30 +43,9 @@ export default function ProfileScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <View style={styles.container}>
-        <Text style={styles.kicker}>CUENTA 4PACK</Text>
-        <Text style={styles.title}>{profile?.full_name ?? "Perfil"}</Text>
-        <View style={styles.card}>
-          <Text style={styles.label}>ROL</Text>
-          <Text style={styles.value}>{profile ? roleLabels[profile.role] : "Cargando…"}</Text>
-          <Text style={styles.label}>CORREO</Text>
-          <Text style={styles.value}>{email}</Text>
-        </View>
-        <TouchableOpacity onPress={signOut} style={styles.button}><Text style={styles.buttonText}>Cerrar sesión</Text></TouchableOpacity>
-      </View>
-    </SafeAreaView>
+    <Page title={profile?.full_name??'Perfil'} kicker="CUENTA 4PACK">
+      <Card><Copy muted>ROL</Copy><Copy>{profile?roleLabels[profile.role]:'Cargando…'}</Copy><Copy muted>CORREO</Copy><Copy>{email}</Copy></Card>
+      <Action label="Cerrar sesión" onPress={signOut} secondary loadingLabel="Cerrando sesión…"/>
+    </Page>
   );
 }
-
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#0C0C0E" },
-  container: { flex: 1, padding: 24, paddingTop: 48 },
-  kicker: { color: "#F2F2EF", fontSize: 10, fontWeight: "900", letterSpacing: 1.8 },
-  title: { color: "#F2F2EF", fontSize: 32, fontWeight: "900", marginTop: 10, marginBottom: 28 },
-  card: { backgroundColor: "#17181B", borderColor: "#1F2029", borderWidth: 1, borderRadius: 18, padding: 20 },
-  label: { color: "#777A84", fontSize: 9, fontWeight: "900", letterSpacing: 1.3, marginBottom: 7, marginTop: 8 },
-  value: { color: "#F2F2F4", fontSize: 15, fontWeight: "700", marginBottom: 18 },
-  button: { borderColor: "#343641", borderWidth: 1, borderRadius: 12, alignItems: "center", padding: 15, marginTop: 18 },
-  buttonText: { color: "#F2F2EF", fontSize: 13, fontWeight: "900" }
-});

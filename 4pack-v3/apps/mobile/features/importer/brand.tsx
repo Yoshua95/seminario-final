@@ -1,2 +1,4 @@
 import { Image,View } from "react-native";
 export function BrandMark(){return <View accessibilityLabel="4PACK" style={{width:180,height:44,overflow:"hidden"}}><Image source={require("../../assets/branding/4pack-logo.png")} style={{width:180,height:68,position:"absolute",top:0,left:0}} resizeMode="contain"/></View>;}
+// Crop only the approved symbol from the existing mark; no new brand asset.
+export function BrandSymbol({size=25,active=true}:{size?:number;active?:boolean}){return <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{width:size,height:size,overflow:'hidden',opacity:active?1:0.55}}><Image source={require('../../assets/branding/4pack-logo.png')} accessible={false} style={{width:size*3.5,height:size*1.3,position:'absolute',top:size*.08,left:0}} resizeMode="contain"/></View>;}

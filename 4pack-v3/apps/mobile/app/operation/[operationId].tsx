@@ -1,25 +1,11 @@
 import { TrackingView } from "../../features/importer/views";
 import { testPayment } from '../../lib/test-payments';
-import { phaseLabels } from "@4pack/domain";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState, useRef } from "react";
 import * as DocumentPicker from "expo-document-picker";
 import {randomUUID} from "expo-crypto";
 import type {NativeMsds} from "../../lib/cargo-publication";
-import {
-  ActivityIndicator,
-  AppState,
-  Alert,
-  Linking,
-  RefreshControl,
-  SafeAreaView,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import {AppState,Alert,Linking}from"react-native";
 import {
   loadOwnRating,
   rateCompletedOperator,
@@ -33,15 +19,6 @@ import {
   openOperationClaim,
 } from "../../lib/dashboard";
 
-const guaranteeLabels = {
-  pending: "Pendiente de confirmación",
-  proof_uploaded: "Comprobante cargado",
-  verified: "Verificada",
-  held_simulated: "Confirmada · simulación académica",
-  released_simulated: "Liberada · simulación académica",
-  rejected: "Rechazada",
-};
-
 export default function OperationDetailScreen() {
   const params = useLocalSearchParams<{ operationId: string }>();
   const operationId = Array.isArray(params.operationId)
@@ -50,14 +27,13 @@ export default function OperationDetailScreen() {
   const [operation, setOperation] = useState<MobileOperationDetail | null>(
     null,
   );
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
   const [error, setError] = useState("");
   const [rating, setRating] = useState<{ id: string } | null>(null);
   const [score, setScore] = useState(5),
     [comment, setComment] = useState("");
-  const [showMessages, setShowMessages] = useState(false);
   const pendingUpload=useRef<{file:NativeMsds;key:string;type:string}|null>(null);
   const claimKey=useRef(randomUUID());
   async function attachDocument(type:string){
@@ -202,11 +178,12 @@ export default function OperationDetailScreen() {
         onScore={setScore}
         onComment={setComment}
         busy={actionLoading}
+        refreshing={refreshing}
         error={error}
-        onGuarantee={() => void runGuarantee()}
-        onPaymentSync={() => void syncPayment()}
-        onDocument={(type)=>void attachDocument(type)}
-        onClaim={(subject,body)=>void reportClaim(subject,body)}
+        onGuarantee={() => runGuarantee()}
+        onPaymentSync={() => syncPayment()}
+        onDocument={(type)=>attachDocument(type)}
+        onClaim={(subject,body)=>reportClaim(subject,body)}
         onComplete={() =>
           Alert.alert(
             "Confirmar entrega",
@@ -220,13 +197,14 @@ export default function OperationDetailScreen() {
             ],
           )
         }
-        onRate={() => void sendRating()}
-        onEvidence={(id) => void openEvidence(id)}
+        onRate={() => sendRating()}
+        onEvidence={(id) => openEvidence(id)}
         message={message}
         onMessage={setMessage}
-        onSend={() => void sendMessage()}
-        onRefresh={() => void refresh(true)}
+        onSend={() => sendMessage()}
+        onRefresh={() => refresh(true)}
         onBack={() => router.back()}
+        onHome={() => router.navigate("/(tabs)")}
       />
     </>
   );

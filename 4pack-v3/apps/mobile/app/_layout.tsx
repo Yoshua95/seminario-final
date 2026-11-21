@@ -22,7 +22,7 @@ export default function Layout() {
   }, [visual]);
   if (!fontsLoaded && !fontError) return <View style={{ flex: 1, backgroundColor: "#07070a" }} />;
   if (visual) {
-    const VisualPreview = require("../dev/visual-preview").default;
+    const VisualPreview = require("../dev/importer-second-preview").default;
     return <VisualPreview />;
   }
   if (access.status === "checking") return <View style={{ flex: 1, justifyContent: "center", padding: 32 }}><Text>Verificando cuenta…</Text></View>;
@@ -35,7 +35,7 @@ export default function Layout() {
   );
   if (access.status === "blocked") return (
     <View style={{ flex: 1, justifyContent: "center", padding: 32 }}>
-      <Text>La aplicación móvil está destinada al importador. Gestioná tu cuenta de operador o administración desde la web.</Text>
+      <Text>La aplicación móvil está destinada al importador. Gestioná tu cuenta de agente de carga o administración desde la web.</Text>
       <Button title="Cerrar sesión" onPress={() => void guard.current?.signOut()} />
     </View>
   );

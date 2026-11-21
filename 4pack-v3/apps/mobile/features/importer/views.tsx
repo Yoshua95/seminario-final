@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { View, TouchableOpacity } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { phaseLabels, deriveOperationTask, operationDeliveryPresentation, type TransportMode } from "@4pack/domain";
+import { phaseLabels, type TransportMode } from "@4pack/domain";
 import type {
   MobileOperation,
-  MobileOperationDetail,
   MobileCargoDetail,
   MobileCargo,
 } from "../../lib/dashboard";
@@ -24,11 +23,11 @@ import {
   s,
 } from "./ui";
 import { JourneyMap } from "./journey-map";
-import {ChinaOperationCard} from "./china-operation";
-import {ArgentinaDeliveryCard} from "./argentina-delivery";
 import {AddressCopy} from "./address-copy";
 import {OfferDeliveryRequestCard} from "./offer-delivery-request";
-import { homeAction, categories } from "../../lib/journey";
+import { homeAction, categories,preAwardRoute } from "../../lib/journey";
+import {deliveryPresentation,phasePresentation,importerRouteLabel}from'../../lib/importer-presentation.mjs';
+import {PublishCargoButton}from'./publish-cargo-button';
 export function HomeView({
   operation,
   loading,
@@ -38,6 +37,7 @@ export function HomeView({
   cargo = null,
   onOffers,
   lastMilestone,
+  onRetry,
 }: {
   operation: MobileOperation | null;
   loading?: boolean;
@@ -47,20 +47,19 @@ export function HomeView({
   cargo?: MobileCargo | null;
   onOffers?: () => void;
   lastMilestone?: { title: string; location: string | null } | null;
+  onRetry?:()=>void|Promise<unknown>;
 }) {
   const action = homeAction(operation, cargo);
   const current = action.kind === "offers" ? cargo : operation;
+  const route=action.kind==='offers'?preAwardRoute(current?.route):deliveryPresentation(operation?.route,operation?.destinationAgreement).route;
   return (
     <Page
       title="Tu carga, en movimiento."
       subtitle="Una vista clara de lo que sigue."
       error={error}
-      loading={loading}
     >
-      <JourneyMap
-        route={current?.route}
-        lastMilestone={action.kind === "tracking" ? lastMilestone : null}
-      />
+      <PublishCargoButton onPress={onNew}/>
+      <JourneyMap route={route||"China → Argentina"} lastMilestone={action.kind==='tracking'?lastMilestone:null}/>
       <Card>
         <Copy muted style={{ fontSize: 10, letterSpacing: 1.4 }}>
           TU PRÓXIMO PASO
@@ -68,7 +67,7 @@ export function HomeView({
         {current ? (
           <>
             <Copy style={s.section}>{current.title}</Copy>
-            <Copy muted>{current.route}</Copy>
+            <Copy muted>{route}</Copy>
           </>
         ) : (
           <>
@@ -80,29 +79,28 @@ export function HomeView({
           </>
         )}
         {action.kind === "tracking" && operation && (
-          <Tag>{phaseLabels[operation.phase]}</Tag>
+            <Tag tone={phasePresentation(operation.phase,operation.phase === "awaiting_delivery_confirmation").tone}>{phaseLabels[operation.phase]}</Tag>
         )}
         {action.kind === "offers" && cargo && (
-          <Copy muted>
-            {cargo.offerCount ?? 0} propuestas ·{" "}
+            <Tag tone="yellow">
+            {cargo.offerCount ?? 0} {(cargo.offerCount ?? 0) === 1 ? "propuesta" : "propuestas"} ·{" "}
             {cargo.volumeM3 === null
               ? "Volumen por confirmar"
               : "Listo para comparar"}
-          </Copy>
+          </Tag>
         )}
-        <Action
+        {action.kind!=="publish"&&<Action
           label={action.label}
-          icon={action.kind === "publish" ? "add" : "arrow-forward"}
+          icon="arrow-forward"
           onPress={
-            action.kind === "publish"
-              ? onNew
-              : action.kind === "offers"
+            action.kind === "offers"
                 ? (onOffers ?? onNew)
                 : onTrack
           }
-        />
+        />}
       </Card>
-      {current && <LinkAction label="Publicar otra carga" onPress={onNew} />}
+      {loading&&<Copy muted>Actualizando recorrido…</Copy>}
+      {!!error&&onRetry&&<Action label="Reintentar" secondary onPress={onRetry} loading={loading} loadingLabel="Actualizando Inicio…"/>}
     </Page>
   );
 }
@@ -253,7 +251,7 @@ export function CargoFormView({
               input("volume", "Volumen (m³)", true)
             ) : (
               <Copy muted>
-                Se guarda como desconocido. El operador propone el volumen y vos
+                Se guarda como desconocido. El agente de carga propone el volumen y vos
                 lo confirmás antes de contratar.
               </Copy>
             )}
@@ -276,12 +274,12 @@ export function CargoFormView({
                   [
                     "air",
                     "Aéreo",
-                    "Para priorizar rapidez. Ejemplo orientativo: 7 días, sujeto a ruta y operador.",
+                    "Para priorizar rapidez. Ejemplo orientativo: 7 días, sujeto a ruta y agente de carga.",
                   ],
                   [
                     "sea",
                     "Marítimo",
-                    "Para mayor volumen y menor urgencia. Ejemplo orientativo: 30 días, sujeto a ruta y operador.",
+                    "Para mayor volumen y menor urgencia. Ejemplo orientativo: 30 días, sujeto a ruta y agente de carga.",
                   ],
                   [
                     "consolidated",
@@ -356,16 +354,18 @@ export function CargoFormView({
               </Copy>
             )}
             <Copy muted>
-              Los operadores aprobados podrán cotizar durante siete días.
+              Los agentes de carga aprobados podrán cotizar durante siete días.
             </Copy>
           </>
         )}
       </Card>
       <Action
         label={
-          loading ? "Publicando…" : step === 2 ? "Publicar carga" : "Continuar"
+          step === 2 ? "Publicar carga" : "Continuar"
         }
         onPress={step === 2 ? onPublish : next}
+        loading={loading}
+        loadingLabel="Publicando…"
         disabled={loading || (step === 2 && requiresMsds && !fileName)}
       />
     </Page>
@@ -455,7 +455,7 @@ export function OffersView({
       title="Elegí tu propuesta"
       onRefresh={onRefresh}
       kicker="OFERTAS PRIVADAS"
-      subtitle={`${title} · ${route}`}
+        subtitle={`${title} · ${importerRouteLabel(route)}`}
       loading={loading}
       error={error}
       back={onBack}
@@ -464,7 +464,7 @@ export function OffersView({
         <Card>
           <Tag tone="yellow">Volumen por confirmar</Tag>
           <Copy>
-            El operador propone el volumen. Confirmalo antes de elegir una
+            El agente de carga propone el volumen. Confirmalo antes de elegir una
             oferta. La medición confirmada se conserva en la operación.
           </Copy>
           {cargo.volumeProposals
@@ -477,7 +477,7 @@ export function OffersView({
               />
             ))}
           {!cargo.volumeProposals?.some((p) => p.status === "proposed") && (
-            <Copy muted>Esperando una propuesta de volumen del operador.</Copy>
+            <Copy muted>Esperando una propuesta de volumen del agente de carga.</Copy>
           )}
         </Card>
       )}
@@ -526,7 +526,7 @@ export function OffersView({
                 {o.currency} {o.amount.toLocaleString("es-AR")}
               </Copy>
               <Copy>{o.days} días estimados</Copy>
-              {o.chinaReceipt?.destination&&<><Copy>Tarifa de importación: ARS {Number(o.chinaReceipt.destination.import_fee).toLocaleString("es-AR")}</Copy>{o.chinaReceipt.destination.agreed_mode==="home"?<Copy>Envío a domicilio en Argentina: ARS {Number(o.chinaReceipt.destination.delivery_fee).toLocaleString("es-AR")}</Copy>:<><Copy>Retiro en el depósito del operador</Copy><Copy>Depósito argentino: {o.chinaReceipt.destination.pickup_summary?.city}, {o.chinaReceipt.destination.pickup_summary?.province}</Copy></>}{o.chinaReceipt.destination.acceptance_required&&<Copy style={{color:colors.yellow}}>No realiza envíos dentro de Argentina</Copy>}</>}
+              {o.chinaReceipt?.destination&&<><Copy>Tarifa de importación: ARS {Number(o.chinaReceipt.destination.import_fee).toLocaleString("es-AR")}</Copy>{o.chinaReceipt.destination.agreed_mode==="home"?<Copy>Envío a domicilio en Argentina: ARS {Number(o.chinaReceipt.destination.delivery_fee).toLocaleString("es-AR")}</Copy>:<><Copy>Retiro en el punto del agente de carga</Copy><Copy>Depósito argentino: {o.chinaReceipt.destination.pickup_summary?.city}, {o.chinaReceipt.destination.pickup_summary?.province}</Copy></>}{o.chinaReceipt.destination.acceptance_required&&<Copy style={{color:colors.yellow}}>No realiza envíos dentro de Argentina</Copy>}</>}
               {o.chinaReceipt&&<><Copy>Recepción en China · {o.chinaReceipt.warehouse.alias} · {o.chinaReceipt.warehouse.city}, {o.chinaReceipt.warehouse.province}</Copy><Copy>{o.chinaReceipt.receiving_conditions}</Copy>{o.chinaReceipt.pickup_included&&<Copy>Retiro incluido: {o.chinaReceipt.pickup_conditions}</Copy>}<Copy muted>Dirección completa disponible después de adjudicar.</Copy></>}
               <Copy muted>
                 {o.quote?.scope ?? "Consultá los términos de esta propuesta."}
@@ -593,13 +593,13 @@ export function OffersView({
                   : `${cargo.volumeM3} m³`}
               </Copy>
               <Copy>FOB USD {cargo.fobUsd.toLocaleString("es-AR")}</Copy>
-              {cargo.originPlan&&<><Copy>Dirección de origen: {cargo.originPlan.origin.address}</Copy><AddressCopy address={cargo.originPlan.origin.address??""} label="Copiar dirección de origen"/>{cargo.originPlan.version===2&&<><Copy>Remitente: {cargo.originPlan.sender_name}</Copy><Copy>{cargo.originPlan.destination.delivery_mode==="home"?"Envío a domicilio solicitado: "+cargo.originPlan.destination.address:"Retiro en el depósito del operador en Argentina"}</Copy></>}</>}
+              {cargo.originPlan&&<><Copy>Dirección de origen: {cargo.originPlan.origin.address}</Copy><AddressCopy address={cargo.originPlan.origin.address??""} label="Copiar dirección de origen"/>{cargo.originPlan.version===2&&<><Copy>Remitente: {cargo.originPlan.sender_name}</Copy><Copy>{cargo.originPlan.destination.delivery_mode==="home"?"Envío a domicilio solicitado: "+cargo.originPlan.destination.address:"Retiro en el punto del agente de carga en Argentina"}</Copy></>}</>}
               {cargo.msdsRequired && <Tag tone="yellow">MSDS requerido</Tag>}
             </Card>
           )}
         </>
       )}
-      {!operationId&&selectedDestination?.acceptance_required&&<Card><Copy>Solicitaste domicilio. Esta propuesta es solo retiro en el depósito del operador.</Copy><Copy>No realiza envíos dentro de Argentina.</Copy><Action label={acceptPickupOnly?"Condición de solo retiro aceptada":"Acepto expresamente retirar en el depósito del operador"} secondary icon={acceptPickupOnly?"checkbox":"square-outline"} onPress={()=>setAcceptPickupOnly(!acceptPickupOnly)}/></Card>}
+      {!operationId&&selectedDestination?.acceptance_required&&<Card><Copy>Solicitaste domicilio. Esta propuesta es solo retiro en el punto del agente de carga.</Copy><Copy>No realiza envíos dentro de Argentina.</Copy><Action label={acceptPickupOnly?"Condición de solo retiro aceptada":"Acepto expresamente retirar en el punto del agente de carga"} secondary icon={acceptPickupOnly?"checkbox":"square-outline"} onPress={()=>setAcceptPickupOnly(!acceptPickupOnly)}/></Card>}
       {operationId ? (
         <Action label="Ir al seguimiento" onPress={onTrack} />
       ) : cargo?.volumeM3 === null ? (
@@ -615,7 +615,9 @@ export function OffersView({
         />
       ) : (
         <Action
-          label={busy ? "Preparando pago…" : "Aceptar oferta y pagar"}
+          label="Aceptar oferta y pagar"
+          loading={busy}
+          loadingLabel="Preparando pago…"
           disabled={
             !selected ||
             busy ||
@@ -635,304 +637,4 @@ export function OffersView({
     </Page>
   );
 }
-export function TrackingView({
-  operation,
-  rating,
-  score,
-  comment,
-  onScore,
-  onComment,
-  busy,
-  error,
-  onGuarantee,
-  onPaymentSync,
-  onComplete,
-  onRate,
-  onEvidence,
-  message,
-  onMessage,
-  onSend,
-  onRefresh,
-  onBack,
-  onDocument,
-  onClaim,
-}: {
-  operation: MobileOperationDetail | null;
-  onDocument?: (type:string)=>void;
-  onClaim?: (subject:string,body:string)=>void;
-  rating: { id: string } | null;
-  score: number;
-  comment: string;
-  onScore: (n: number) => void;
-  onComment: (s: string) => void;
-  busy: boolean;
-  error: string;
-  onGuarantee: () => void;
-  onPaymentSync?: () => void;
-  onComplete: () => void;
-  onRate: () => void;
-  onEvidence: (id: string) => void;
-  message: string;
-  onMessage: (s: string) => void;
-  onSend: () => void;
-  onRefresh: () => void;
-  onBack: () => void;
-}) {
-  const [tab, setTab] = useState("Hitos");
-  const [claimBody,setClaimBody]=useState("");
-  const o = operation;
-  const task=o?.workflowVersion==="mvp_delivery_v1"?deriveOperationTask({chinaOrigin:o.chinaCoordination?{state:o.chinaCoordination.state,handoff:o.chinaCoordination.origin_plan.handoff,revisionPending:o.chinaRevisions?.some(r=>r.status==="proposed"),economicAdjustment:Number(o.chinaRevisions?.find(r=>r.status==="accepted")?.amount_ars??o.totalUsd)!==o.totalUsd}:undefined,role:"importer",phase:o.phase,paymentMode:o.paymentMode,paymentApproved:o.paymentStatus==="approved",openClaims:o.openClaims,deliveryProof:o.deliveryProof,deliveryConfirmed:o.deliveryConfirmed,requiredDocuments:o.requiredDocuments,documents:o.documents,protectionState:o.protection?.state}):null;
-  const next = task?.label ?? (!o
-    ? "Cargando operación"
-    : o.guaranteeStatus === "pending"
-      ? o.paymentMode === "mercado_pago_test"
-        ? "Completá el checkout de prueba y verificá el resultado con Mercado Pago."
-        : "Confirmá la garantía simulada para iniciar el servicio."
-      : o.phase === "awaiting_delivery_confirmation"
-        ? "Tu carga está lista. Confirmá que la recibiste."
-        : o.phase === "completed"
-          ? rating
-            ? "Tu operación está cerrada y evaluada."
-            : "La entrega está confirmada. Contanos cómo fue el servicio."
-          : o.phase === "disputed"
-            ? "Hay una controversia en revisión. Consultá los mensajes de la operación."
-            : "El operador registra el avance. Acá vas a encontrar cada actualización.");
-  return (
-    <Page
-      title="Seguimiento"
-      onRefresh={onRefresh}
-      subtitle={[o?.title,operationDeliveryPresentation(o?.route,o?.destinationAgreement).modeLabel].filter(Boolean).join(' · ')}
-      kicker="MI OPERACIÓN"
-      error={error}
-      back={onBack}
-    >
-      {!o ? (
-        <Copy muted>Cargando seguimiento…</Copy>
-      ) : (
-        <>
-          {o.chinaCoordination&&<ChinaOperationCard coord={o.chinaCoordination} revisions={o.chinaRevisions??[]} refresh={onRefresh}/>}
-          {o.destinationAgreement&&<ArgentinaDeliveryCard agreement={o.destinationAgreement} operationId={o.id}/>}
-          <Card>
-            <Tag tone={o.phase === "disputed" ? "yellow" : "green"}>
-              {phaseLabels[o.phase]}
-            </Tag>
-            <Copy style={s.section}>Tu próximo paso</Copy>
-            <Copy>{next}</Copy>
-            <Copy muted>{o.route}</Copy>
-            {o.paymentMode === "mercado_pago_test" && (
-              <Copy muted>
-                Operación: {o.id} · {o.currency}{" "}
-                {o.totalUsd.toLocaleString("es-AR")}
-              </Copy>
-            )}
-            {o.paymentMode === "mercado_pago_test" && (
-              <>
-                <Tag tone={o.paymentStatus === "approved" ? "green" : "yellow"}>
-                  Mercado Pago · PRUEBA ·{" "}
-                  {o.paymentStatus === "approved"
-                    ? "Pago de prueba aprobado"
-                    : o.paymentStatus === "rejected"
-                      ? "Rechazado"
-                      : (o.paymentStatus ?? "Pendiente")}
-                </Tag>
-                <Copy muted>
-                  Pago de prueba. El retorno del checkout no confirma el pago.
-                  La liberación por entrega se registra en el libro de prueba; no es un retiro bancario.
-                </Copy>
-                <LinkAction
-                  label="Verificar pago con Mercado Pago"
-                  onPress={onPaymentSync ?? onRefresh}
-                />
-              </>
-            )}
-            {task?.action==="upload_document" ? <Action label={task.label} disabled={busy} onPress={()=>onDocument?.(task.documentType??"Packing list")} /> : o.guaranteeStatus === "pending" && o.role === "importer" ? (
-              <>
-                <Tag tone="yellow">Garantía pendiente</Tag>
-                <Copy muted>
-                  {o.currency} {o.guaranteeAmountUsd.toLocaleString("es-AR")} ·
-                  Simulación académica, sin fondos reales.
-                </Copy>
-                <Action
-                  label={
-                    o.paymentMode === "mercado_pago_test"
-                      ? "Continuar pago"
-                      : "Confirmar garantía simulada"
-                  }
-                  disabled={busy}
-                  onPress={onGuarantee}
-                />
-              </>
-            ) : (task?.action==="confirm_delivery" || (!task && o.phase === "awaiting_delivery_confirmation")) &&
-              o.role === "importer" ? (
-              <Action
-                label="Confirmar entrega"
-                disabled={busy || o.guaranteeStatus !== "held_simulated"}
-                onPress={onComplete}
-              />
-            ) : (
-              o.phase !== "completed" && (
-                <Action
-                  secondary={tab !== "Hitos"}
-                  label="Actualizar seguimiento"
-                  onPress={onRefresh}
-                />
-              )
-            )}
-          </Card>
-          {o.protection && <Card><Copy style={s.section}>Protección del pago · prueba</Copy><Tag tone={o.protection.state==="released_test"?"green":"yellow"}>{({pending_payment:"Esperando pago",pending_delivery:"Pendiente de entrega confirmada",in_review:"En revisión",released_test:"Liberado en prueba",refunded_test:"Reintegro registrado en prueba"} as Record<string,string>)[o.protection.state]??"Por verificar"}</Tag><Copy muted>Pago {o.protection.provider_payment_id??"pendiente"} · {o.protection.currency} {Number(o.protection.amount).toLocaleString("es-AR")}</Copy></Card>}
-          {o.workflowVersion==="mvp_delivery_v1" && !["completed","cancelled","failed"].includes(o.phase) && <Card><Copy style={s.section}>Reclamo de esta operación</Copy><Copy muted>{o.openClaims ? "Administración está revisando el reclamo. La liberación de prueba permanece en revisión." : "Si hay una diferencia con el servicio, registrá el motivo y Administración revisará la liberación."}</Copy>{!o.openClaims && <><Field label="Motivo y detalle" value={claimBody} onChange={setClaimBody} multiline /><LinkAction label="Presentar reclamo" onPress={()=>onClaim?.("Reclamo de entrega",claimBody)} /></>}</Card>}
-          {o.phase === "completed" && !rating && (
-            <Card>
-              <Copy style={s.section}>Evaluar al operador</Copy>
-              <View style={s.row}>
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <TouchableOpacity
-                    key={n}
-                    accessibilityRole="radio"
-                    accessibilityLabel={`${n} estrellas`}
-                    accessibilityState={{ selected: score === n }}
-                    onPress={() => onScore(n)}
-                    style={{ padding: 10 }}
-                  >
-                    <Ionicons
-                      name={n <= score ? "star" : "star-outline"}
-                      size={26}
-                      color={colors.brand}
-                    />
-                  </TouchableOpacity>
-                ))}
-              </View>
-              <Field
-                label="Comentario (opcional, hasta 500 caracteres)"
-                value={comment}
-                onChange={(text) => onComment(text.slice(0, 500))}
-                multiline
-              />
-              <Action
-                label="Enviar evaluación"
-                disabled={busy}
-                onPress={onRate}
-              />
-            </Card>
-          )}
-          <View style={s.row}>
-            {["Hitos", "Evidencia", "Mensajes"].map((t) => (
-              <TouchableOpacity
-                key={t}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: tab === t }}
-                onPress={() => setTab(t)}
-                style={{
-                  flex: 1,
-                  paddingVertical: 13,
-                  borderBottomWidth: 2,
-                  borderBottomColor: tab === t ? colors.brand : colors.line,
-                }}
-              >
-                <Copy
-                  style={{
-                    textAlign: "center",
-                    color: tab === t ? colors.brand : colors.muted,
-                  }}
-                >
-                  {t}
-                </Copy>
-              </TouchableOpacity>
-            ))}
-          </View>
-          {tab === "Hitos" ? (
-            <Card>
-              {o.events.length === 0 && (
-                <Copy muted>El operador todavía no registró hitos.</Copy>
-              )}
-              {o.events.map((e) => (
-                <View
-                  key={e.id}
-                  style={{
-                    gap: 7,
-                    borderLeftWidth: 2,
-                    borderLeftColor: colors.brand,
-                    paddingLeft: 15,
-                    paddingBottom: 16,
-                  }}
-                >
-                  <Copy style={{ fontWeight: "600" }}>{e.title}</Copy>
-                  <Copy muted>{e.description}</Copy>
-                  <Copy muted style={{ fontSize: 11 }}>
-                    {e.location} ·{" "}
-                    {new Date(e.createdAt).toLocaleString("es-AR")}
-                  </Copy>
-                  {e.attachmentId && (
-                    <LinkAction
-                      label="Abrir evidencia"
-                      onPress={() => onEvidence(e.attachmentId!)}
-                    />
-                  )}
-                </View>
-              ))}
-            </Card>
-          ) : tab === "Evidencia" ? (
-            <Card>
-              <Copy style={s.section}>Documentos del seguimiento</Copy>
-              {o.events.filter((e) => e.attachmentId).length === 0 && (
-                <Copy muted>No hay adjuntos en los hitos.</Copy>
-              )}
-              {o.events
-                .filter((e) => e.attachmentId)
-                .map((e) => (
-                  <LinkAction
-                    key={e.id}
-                    label={e.title + " · Ver adjunto"}
-                    onPress={() => onEvidence(e.attachmentId!)}
-                  />
-                ))}
-            </Card>
-          ) : (
-            <Card>
-              {o.messages.map((m) => (
-                <View key={m.id} style={{ gap: 5, paddingBottom: 12 }}>
-                  <Copy style={{ fontWeight: "600" }}>{m.senderName}</Copy>
-                  <Copy>{m.body}</Copy>
-                </View>
-              ))}
-              <Field
-                label="Mensaje de la operación"
-                value={message}
-                onChange={(text) => onMessage(text.slice(0, 2000))}
-                multiline
-              />
-              <Action
-                label="Enviar mensaje"
-                secondary
-                disabled={busy || !message.trim()}
-                onPress={onSend}
-              />
-            </Card>
-          )}
-          <Card>
-            <Copy muted>Total contratado</Copy>
-            <Copy style={s.section}>
-              {o.currency} {o.totalUsd.toLocaleString("es-AR")}
-            </Copy>
-            <Copy muted>
-              Garantía:{" "}
-              {o.guaranteeStatus === "released_simulated"
-                ? "liberada · simulación"
-                : o.guaranteeStatus === "held_simulated"
-                  ? "confirmada · simulación"
-                  : {
-                      pending: "pendiente",
-                      proof_uploaded: "comprobante cargado",
-                      verified: "verificada",
-                      rejected: "rechazada",
-                    }[o.guaranteeStatus]}
-            </Copy>
-            <Copy muted>
-              Comisión: {o.currency} {o.commissionUsd.toLocaleString("es-AR")}
-            </Copy>
-          </Card>
-        </>
-      )}
-    </Page>
-  );
-}
+export {TrackingView} from "./tracking-view";

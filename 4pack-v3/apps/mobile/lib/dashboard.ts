@@ -6,7 +6,6 @@ import {
 import { publishMobileCargo, type NativeMsds } from "./cargo-publication";
 import type { PublicationAttempt } from "@4pack/domain";
 import {
-  requiresHazmatReview,
   operationDeliveryPresentation,
   assertNewContractCurrency,
   type OperationPhase,
@@ -33,10 +32,12 @@ export type MobileCargo = {
   status?: string;
   createdAt?: string;
   offerCount?: number;
+  offerIds?: string[];
   hazmatReviewRequired: boolean;
 };
 
 export type MobileOperation = {
+  destinationAgreement?:import('@4pack/domain').DestinationAgreement|null;
   phase: OperationPhase;
   currency: "USD" | "ARS";
   id: string;
@@ -64,6 +65,7 @@ export type MobileCargoDetail = MobileCargo & {
 };
 
 export type MobileOperationDetail = MobileOperation & {
+  deliveryConfirmedAt?:string|null;
   destinationAgreement?:import("@4pack/domain").DestinationAgreement|null;
   chinaCoordination?: import("@4pack/domain").ChinaCoordination|null;
   chinaRevisions?: import("@4pack/domain").ChinaRevision[];
@@ -109,7 +111,7 @@ type CargoRow = {
   volume_m3: number | null;
   status: string;
   created_at: string;
-  offers?: Array<{ count: number }>;
+  offers?: Array<{ count?: number; id?:string }>;
   hazmat_review_required: boolean;
 };
 
@@ -162,7 +164,7 @@ export async function loadOpenCargos(): Promise<MobileCargo[]> {
   const { data, error } = await supabase
     .from("cargo_requests")
     .select(
-      "id, title, origin, destination, weight_kg, volume_m3, hazmat_review_required, status, created_at, offers(count)",
+      "id, title, origin, destination, weight_kg, volume_m3, hazmat_review_required, status, created_at, offers(id)",
     )
     .eq("importer_id", profile.id)
     .eq("status", "open")
@@ -178,7 +180,8 @@ export async function loadOpenCargos(): Promise<MobileCargo[]> {
     volumeM3: cargo.volume_m3,
     status: cargo.status,
     createdAt: cargo.created_at,
-    offerCount: cargo.offers?.[0]?.count ?? 0,
+    offerCount: cargo.offers?.length ?? 0,
+    offerIds: (cargo.offers??[]).flatMap(o=>o.id?[o.id]:[]),
     hazmatReviewRequired: cargo.hazmat_review_required,
   }));
 }
@@ -203,6 +206,7 @@ export async function loadOperations(): Promise<MobileOperation[]> {
       ? operation.cargo_requests[0]
       : operation.cargo_requests;
     return {
+      destinationAgreement:agreements.data?.find(a=>a.operation_id===operation.id)?.content,
       id: operation.id,
       title: cargo?.title ?? "Carga sin título",
       route: operationDeliveryPresentation(cargo
@@ -352,10 +356,9 @@ export async function loadLastMilestone(operationId: string): Promise<{title:str
     .select("title,location")
     .eq("operation_id", operationId)
     .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
+    .limit(50);
   if (r.error) throw r.error;
-  return r.data;
+  return r.data?.find(e=>typeof e.location==='string'&&e.location.trim())??null;
 }
 
 export async function submitOffer(
@@ -453,11 +456,11 @@ export async function loadOperationDetail(
       supabase.from("documents").select("id,document_type,validation_status").eq("operation_id",operation.id),
       supabase.from("operation_contract_snapshots").select("content").eq("operation_id",operation.id).maybeSingle(),
       supabase.from("support_tickets").select("id,status").eq("operation_id",operation.id),
-      supabase.from("operation_delivery_confirmations").select("operation_id").eq("operation_id",operation.id).maybeSingle()]);
+      supabase.from("operation_delivery_confirmations").select("operation_id,confirmed_at").eq("operation_id",operation.id).maybeSingle()]);
     if(protection.error||docs.error||contract.error||claims.error||delivery.error)throw Error("No pudimos consultar los pendientes de la operación. Reintentá.");
     extra={...extra,workflowVersion:operation.workflow_version,protection:protection.data,requiredDocuments:contract.data?.content?.quote?.required_documents??null,
       documents:(docs.data??[]).map(d=>({id:d.id,type:d.document_type,status:d.validation_status})),openClaims:(claims.data??[]).filter(c=>!["closed","resolved"].includes(c.status)).length,
-      deliveryConfirmed:!!delivery.data,deliveryProof:(eventsResult.data??[]).some(e=>e.title==="Entregada"&&!!e.attachment_id)};
+      deliveryConfirmed:!!delivery.data,deliveryConfirmedAt:delivery.data?.confirmed_at??null,deliveryProof:(eventsResult.data??[]).some(e=>e.title==="Entregada"&&!!e.attachment_id)};
   }
   if (operation.payment_mode === "mercado_pago_test") {
     const payment = await supabase
