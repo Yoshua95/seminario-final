@@ -30,8 +30,12 @@
   },
   "evidence": [
     {
+      "path": "evidencia/.gitattributes",
+      "sha256": "fdd701284e9a7a4111cf6f21fae8eb3de58c67c32c35903a72df6281f9fe24f9"
+    },
+    {
       "path": "evidencia/android-final.json",
-      "sha256": "6e23986eb18f405e98d831193cc9a32f1cdd431697f8d4b24e10b104933fea7b"
+      "sha256": "eab02f1a3875aa85dea7c4a724a3ac0e1f7a060b40a8e0302b8c33ebd23fefe8"
     },
     {
       "path": "evidencia/android-read-LC-10026.png",
@@ -39,11 +43,11 @@
     },
     {
       "path": "evidencia/android-read.json",
-      "sha256": "a359cd527ba7487824a07b7dde6dd4e45f026c1b451e198fd1ccfbca49c11fae"
+      "sha256": "7ceaa3e96b9d63e4ae2daacd79f6928239570300ce2d0efac6b691508091b65f"
     },
     {
       "path": "evidencia/android-verification.json",
-      "sha256": "9fb32bc0f11aa78d9480d97ef111a81376b77108fc5a184e439b0c4e3dca7971"
+      "sha256": "e62f8979b6cdf2b4123b033ccaf5b9d7ea9cc74faa14d70cb0a9c6644bb04afc"
     },
     {
       "path": "evidencia/approved-home-delivery.png",
@@ -51,15 +55,15 @@
     },
     {
       "path": "evidencia/assemble.txt",
-      "sha256": "d15c86ae678c3264c10915a3b36130866e95884c1ee577f540860d0db881a7c7"
+      "sha256": "32ef6acdcc91793b84d761b986fd9fb144c9fafa1c765a18e9d141f158cf81a1"
     },
     {
       "path": "evidencia/bundle.txt",
-      "sha256": "331a432392fc9ad8eebb59a6fdd3dd33bbb9846b6fffefea7b0ebbc84adde0e6"
+      "sha256": "a69116ff63a1a9b9dd714e3c95e7e90b3abd47ef4ef61ce469448e69132f9106"
     },
     {
       "path": "evidencia/completion-retry.json",
-      "sha256": "d2ba539880c737e1b6a7665a757c1243c3532b4a66d4a384fc412e675d936074"
+      "sha256": "1a77a2a149c19af42f5d539656679c2f3a6d70738e57a08a350d5a4fd60f0407"
     },
     {
       "path": "evidencia/delivery-confirmation-dialog.png",
@@ -71,7 +75,7 @@
     },
     {
       "path": "evidencia/deployments.json",
-      "sha256": "a78934710be4901376eb70dad60eb1010b4ecf82a9a1dc4d3e641cc38e494c04"
+      "sha256": "0ed9a00e22a609c8bb707338b24ef5370bc5b3d13c735d4901b2fb5d7234111b"
     },
     {
       "path": "evidencia/home-after-back.png",
@@ -79,11 +83,11 @@
     },
     {
       "path": "evidencia/invariants.json",
-      "sha256": "c219f393bfea7ba35ac973cf956b1dc927ab8797baddc08b1f76911d0e2a6dde"
+      "sha256": "52e1f373aa681581cb2947a8d6d9d9d1a2ad58eb7e87f42388760ee2d21d0344"
     },
     {
       "path": "evidencia/journey.txt",
-      "sha256": "e5e69106c438ee44ad80a5ba4a07155e58ed895422cd08c03b1ce1a715fa1b20"
+      "sha256": "e973b3052c515e393d6a1800cadeb37c172cd8688f3c62b2915d968d375a8152"
     },
     {
       "path": "evidencia/ledger-verified.json",
@@ -91,7 +95,7 @@
     },
     {
       "path": "evidencia/lint.txt",
-      "sha256": "24de728ed2d6db9cb01a15fe6ee58230ec6e700b9be670675b3131b02b256314"
+      "sha256": "07cfac946460fcf27a7ec95e588830f4044528d661fc17fb44ee99ce5bd76122"
     },
     {
       "path": "evidencia/milestone-rejected-before-ready.png",
@@ -99,23 +103,23 @@
     },
     {
       "path": "evidencia/mvp.txt",
-      "sha256": "8954c9800b59be545c36feee804e4188d69feee5c9a78bf70999c25dcda16cec"
+      "sha256": "023206b5d30c7bb09d7447d78c22de335f52b9f8993430f33ac5e6f9aec937b6"
     },
     {
       "path": "evidencia/negotiation.txt",
-      "sha256": "18678be18820a379f675725bcbe0484570e2d95794ba5d0fe7028b777838e8fa"
+      "sha256": "8346b5ca9193b2f4d44af8c72710fc6fc70554cf1e1fec26837c486b07075a31"
     },
     {
       "path": "evidencia/origin-delivery.txt",
-      "sha256": "75594aac9650757442308ef24d2684aee88f33d9a9f25f54c02aeb690f621085"
+      "sha256": "991ce32db2e678ace4ff6bb76c0cab47a73a66175d250e385a283ab2abb5a728"
     },
     {
       "path": "evidencia/presentation.txt",
-      "sha256": "ab5cdfb38aa8a48232304799b52a05e91dbaa0afdc941c6f2665d124de8b8080"
+      "sha256": "3720e03bcd4b85e2547be2959ccc3134f21882ffb54698933d23149adda3616a"
     },
     {
       "path": "evidencia/release-check.txt",
-      "sha256": "7285cf812682713c1ee682e112d2522a58fbab01b5db2080fa12eb06e50d2d43"
+      "sha256": "cec2bd1c2d9dd4a9a0946b109307df25e3dd5861c4ff90c1214ff3fdc4de47e8"
     },
     {
       "path": "evidencia/tracking-final-approved.png",
@@ -131,7 +135,7 @@
     },
     {
       "path": "evidencia/typecheck.txt",
-      "sha256": "d7c1fc8226fbe53bc2cccd526fe061f1f4b6b8500679c0d0df2989acef743e97"
+      "sha256": "2ac058f41ac51c52338b39dbae0d147c6e47eb1a2e793e6e29acde2f35935f7c"
     },
     {
       "path": "evidencia/web-collections.png",

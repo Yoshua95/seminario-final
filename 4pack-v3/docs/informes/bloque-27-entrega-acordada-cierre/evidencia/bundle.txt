@@ -1,33 +1,33 @@
 
 <WORKTREE>\apps\mobile\android>if "Windows_NT" == "Windows_NT" setlocal
 
-<WORKTREE>\apps\mobile\android>set DIRNAME=<WORKTREE>\apps\mobile\android\ 
+<WORKTREE>\apps\mobile\android>set DIRNAME=<WORKTREE>\apps\mobile\android\
 
-<WORKTREE>\apps\mobile\android>if "<WORKTREE>\apps\mobile\android\" == "" set DIRNAME=. 
+<WORKTREE>\apps\mobile\android>if "<WORKTREE>\apps\mobile\android\" == "" set DIRNAME=.
 
-<WORKTREE>\apps\mobile\android>set APP_BASE_NAME=gradlew 
+<WORKTREE>\apps\mobile\android>set APP_BASE_NAME=gradlew
 
-<WORKTREE>\apps\mobile\android>set APP_HOME=<WORKTREE>\apps\mobile\android\ 
+<WORKTREE>\apps\mobile\android>set APP_HOME=<WORKTREE>\apps\mobile\android\
 
-<WORKTREE>\apps\mobile\android>for %i in ("<WORKTREE>\apps\mobile\android\") do set APP_HOME=%~fi 
+<WORKTREE>\apps\mobile\android>for %i in ("<WORKTREE>\apps\mobile\android\") do set APP_HOME=%~fi
 
-<WORKTREE>\apps\mobile\android>set APP_HOME=<WORKTREE>\apps\mobile\android\ 
+<WORKTREE>\apps\mobile\android>set APP_HOME=<WORKTREE>\apps\mobile\android\
 
-<WORKTREE>\apps\mobile\android>set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m" 
+<WORKTREE>\apps\mobile\android>set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m"
 
-<WORKTREE>\apps\mobile\android>if defined JAVA_HOME goto findJavaFromJavaHome 
+<WORKTREE>\apps\mobile\android>if defined JAVA_HOME goto findJavaFromJavaHome
 
-<WORKTREE>\apps\mobile\android>set JAVA_HOME=C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot\ 
+<WORKTREE>\apps\mobile\android>set JAVA_HOME=C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot\
 
-<WORKTREE>\apps\mobile\android>set JAVA_EXE=C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot\/bin/java.exe 
+<WORKTREE>\apps\mobile\android>set JAVA_EXE=C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot\/bin/java.exe
 
-<WORKTREE>\apps\mobile\android>if exist "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot\/bin/java.exe" goto execute 
+<WORKTREE>\apps\mobile\android>if exist "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot\/bin/java.exe" goto execute
 
-<WORKTREE>\apps\mobile\android>set CLASSPATH= 
+<WORKTREE>\apps\mobile\android>set CLASSPATH=
 
-<WORKTREE>\apps\mobile\android>"C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot\/bin/java.exe" "-Xmx64m" "-Xms64m"   "-Dorg.gradle.appname=gradlew" -classpath "" -jar "<WORKTREE>\apps\mobile\android\\gradle\wrapper\gradle-wrapper.jar" :app:createBundleReleaseJsAndAssets --rerun-tasks --init-script ../../../scripts/android-release.init.gradle --no-daemon --max-workers=2 
+<WORKTREE>\apps\mobile\android>"C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot\/bin/java.exe" "-Xmx64m" "-Xms64m"   "-Dorg.gradle.appname=gradlew" -classpath "" -jar "<WORKTREE>\apps\mobile\android\\gradle\wrapper\gradle-wrapper.jar" :app:createBundleReleaseJsAndAssets --rerun-tasks --init-script ../../../scripts/android-release.init.gradle --no-daemon --max-workers=2
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
+Daemon will be stopped at the end of the build
 > Task :gradle-plugin:settings-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :expo-gradle-plugin:expo-autolinking-plugin-shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :gradle-plugin:shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -182,6 +182,6 @@ For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/comma
 BUILD SUCCESSFUL in 1m 8s
 33 actionable tasks: 33 executed
 
-<WORKTREE>\apps\mobile\android>if 0 EQU 0 goto mainEnd 
+<WORKTREE>\apps\mobile\android>if 0 EQU 0 goto mainEnd
 
 <WORKTREE>\apps\mobile\android>if "Windows_NT" == "Windows_NT" endlocal

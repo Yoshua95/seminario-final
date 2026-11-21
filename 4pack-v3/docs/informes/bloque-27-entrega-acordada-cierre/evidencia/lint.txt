@@ -5,4 +5,3 @@
 
 > @4pack/web@3.0.0 lint
 > eslint .
-

@@ -13,4 +13,3 @@
 
 > @4pack/domain@3.0.0 typecheck
 > tsc --noEmit
-
