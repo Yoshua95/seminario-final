@@ -78,7 +78,7 @@ export async function loadCapacityAdmin(
       )
       .eq("profiles.role", "operator")
       .order("company_name");
-    if (result.error) throw new Error("No se pudieron cargar operadores");
+    if (result.error) throw new Error("No se pudieron cargar agentes de carga");
     operators = result.data;
   } else
     operators = (

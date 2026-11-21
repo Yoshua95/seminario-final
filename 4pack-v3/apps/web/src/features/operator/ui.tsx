@@ -1,3 +1,4 @@
+import{statusTone}from"./status-tone";
 import { phaseLabels } from "@4pack/domain";
 import type { ReactNode } from "react";
 export function Icon({
@@ -177,37 +178,7 @@ export function Badge({
   status?: string;
   children?: ReactNode;
 }) {
-  const color =
-    status &&
-    [
-      "approved",
-      "awarded",
-      "accepted",
-      "completed",
-      "delivered",
-      "released_simulated",
-      "resolved",
-      "payment_secured",
-      "received_at_origin",
-      "in_transit",
-      "customs",
-      "ready_for_delivery",
-      "in_progress",
-    ].includes(status)
-      ? "green"
-      : status &&
-          ["rejected", "suspended", "disputed", "cancelled"].includes(status)
-        ? "red"
-        : status &&
-            [
-              "pending",
-              "under_review",
-              "held_simulated",
-              "payment_pending",
-              "waiting_user",
-            ].includes(status)
-          ? "amber"
-          : "";
+  const color=statusTone(status);
   return (
     <span className={`op-badge ${color}`}>
       {children ?? labels[status ?? ""] ?? status}

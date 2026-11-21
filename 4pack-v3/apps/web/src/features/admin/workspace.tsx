@@ -18,7 +18,7 @@ export type AdminSection =
   | "perfil";
 const navigation = [
   ["inicio", "Inicio"],
-  ["operadores", "Operadores"],
+  ["operadores", "Agentes de carga"],
   ["operaciones", "Operaciones"],
   ["reclamos", "Reclamos"],
   ["importadores", "Importadores"],
@@ -409,7 +409,7 @@ export async function AdminWorkspace({
                 <input name="q" defaultValue={p.q} />
               </label>
               <label>
-                Operador
+                Agente de carga
                 <select name="operator" defaultValue={p.operator ?? ""}>
                   <option value="">Todos</option>
                   {data.operators.map((o) => (
@@ -516,7 +516,7 @@ export async function AdminWorkspace({
                 <article className="op-panel" key={o.id}>
                   <h2>Ficha de operación · {o.public_code ?? o.id}</h2>
                   <p>
-                    Importador: {name(o.importer_id)} · Operador:{" "}
+                    Importador: {name(o.importer_id)} · Agente de carga:{" "}
                     {company(o.operator_id)} · Moneda: {o.contract_currency}
                   </p>
                   <h3>Documentación</h3>
@@ -590,7 +590,7 @@ export async function AdminWorkspace({
                 </select>
               </label>
               <label>
-                Operador
+                Agente de carga
                 <select name="operator" defaultValue={p.operator ?? ""}>
                   <option value="">Todos</option>
                   {data.operators.map((o) => (

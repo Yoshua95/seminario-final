@@ -44,7 +44,7 @@ export async function rehearsalAction(
         "update public.operator_profiles set verification_status=$2,verified_at=now(),verified_by=auth.uid() where user_id=$1 and exists(select 1 from public.profiles p where p.id=user_id and p.role='operator') returning user_id",
         [text("id"), status],
       );
-      if (!row.rows.length) throw new Error("Operador no disponible.");
+      if (!row.rows.length) throw new Error("Agente de carga no disponible.");
     } else if (command === "award") {
       id = (
         await query<{ id: string }>("select public.award_offer($1) id", [

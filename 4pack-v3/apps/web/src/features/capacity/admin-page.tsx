@@ -32,7 +32,7 @@ export async function CapacityAdminPage({
         </label>
         <button>Buscar</button>
       </form>
-      <nav aria-label="Operadores">
+      <nav aria-label="Agentes de carga">
         {operators.map((o) => (
           <p key={o.user_id}>
             <Link
@@ -59,7 +59,7 @@ export async function CapacityAdminPage({
           />
         </section>
       ) : (
-        <p>Sin operadores para esta busqueda.</p>
+        <p>Sin agentes de carga para esta busqueda.</p>
       )}
     </main>
   );

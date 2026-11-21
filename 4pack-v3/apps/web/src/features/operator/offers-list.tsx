@@ -1,3 +1,4 @@
+import{placeLabel}from"./role-terms";
 import Link from "next/link";
 import type { Snapshot } from "./types";
 import { code, money, offerStatus, date } from "./types";
@@ -124,7 +125,7 @@ export function OffersList({
                   ["submitted", "withdrawn"].includes(o.status) &&
                   !data.offers.some((n) => n.replaces_offer_id === o.id);
               return (
-                <tr key={o.id}>
+                <tr key={o.id} className="op-offer-row" data-offer-id={o.id}>
                   <td>
                     <strong>
                       {c?.origin} → {c?.destination}

@@ -45,7 +45,7 @@ export function OperationRow({
           <small>
             {date(work.last.occurred_at)} ·{" "}
             {work.last.created_by === op.operator_id
-              ? "Operador"
+              ? "Agente de carga"
               : work.last.created_by === op.importer_id
                 ? "Importador"
                 : "Responsable no informado"}

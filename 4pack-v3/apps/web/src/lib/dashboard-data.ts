@@ -227,7 +227,7 @@ export async function getOperatorReviews(): Promise<OperatorReview[]> {
     const relatedProfile = Array.isArray(operator.profiles) ? operator.profiles[0] : operator.profiles;
     return {
       userId: operator.user_id,
-      fullName: relatedProfile?.full_name ?? "Operador",
+      fullName: relatedProfile?.full_name ?? "Agente de carga",
       companyName: operator.company_name,
       taxId: operator.tax_id,
       description: operator.description ?? "Sin descripción",
@@ -365,7 +365,7 @@ export async function getCargoOfferComparison(cargoId: string): Promise<CargoOff
       const commercial = commercialByOffer.get(offer.id);
       return {
         id: offer.id,
-        operatorName: commercial?.trade_name ?? "Operador",
+        operatorName: commercial?.trade_name ?? "Agente de carga",
         companyName: commercial?.trade_name ?? "Perfil comercial no publicado",
         publicProfileId: commercial?.id ?? null,
         normalizedQuote: offer.normalized_quote as NormalizedQuote | null,

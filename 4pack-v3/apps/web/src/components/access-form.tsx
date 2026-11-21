@@ -49,7 +49,7 @@ export default function AccessForm({ admin = false }: { admin?: boolean }) {
       setError(
         admin
           ? "Esta cuenta no tiene acceso administrativo."
-          : "Este acceso es exclusivo del operador. El importador usa Android.",
+          : "Este acceso es exclusivo del agente de carga. El importador usa Android.",
       );
       return;
     }
@@ -65,7 +65,7 @@ export default function AccessForm({ admin = false }: { admin?: boolean }) {
         </Link>
         <div>
           <p className="eyebrow">LOGÍSTICA CHINA–ARGENTINA</p>
-          <h1>{admin ? "Acceso administrativo" : "Ingresar como operador"}</h1>
+          <h1>{admin ? "Acceso administrativo" : "Ingresar como agente de carga"}</h1>
           <p className="access-copy">
             Cada actor visualiza únicamente la información y las acciones
             correspondientes a su rol.

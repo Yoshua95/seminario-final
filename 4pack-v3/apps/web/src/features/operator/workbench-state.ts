@@ -169,7 +169,7 @@ export function operationWork(data: Snapshot, id: string) {
     });
     const owner = {
       importer: "Importador",
-      operator: "Operador",
+      operator: "Agente de carga",
       admin: "Administración",
       none: "Sin tarea pendiente",
     }[next.responsible];
@@ -207,7 +207,7 @@ export function operationWork(data: Snapshot, id: string) {
   if (["cancelled", "failed"].includes(op.phase))
     return result(
       "Consultar el cierre registrado",
-      "Operador",
+      "Agente de carga",
       "operation",
       "green",
       "Ver cierre",
@@ -286,7 +286,7 @@ export function operationWork(data: Snapshot, id: string) {
         normalize(type).includes("embarque");
       return result(
         `${doc ? "Reemplazar" : "Adjuntar"} ${type}`,
-        operator ? "Operador" : "Importador",
+        operator ? "Agente de carga" : "Importador",
         operator ? "document" : "chat",
         "orange",
         operator ? `Subir ${type}` : "Solicitar documento",
@@ -305,14 +305,14 @@ export function operationWork(data: Snapshot, id: string) {
   if (op.phase === "confirmed")
     return result(
       "Iniciar el servicio",
-      "Operador",
+      "Agente de carga",
       "operation",
       "orange",
       "Iniciar servicio",
     );
   return result(
     "Sin tareas pendientes registradas; seguir el avance",
-    "Operador",
+    "Agente de carga",
     "operation",
     "green",
     "Ver seguimiento",

@@ -11,6 +11,7 @@ for (const name of [...profile.migrations].sort())
     "utf8",
   );
 const assets = {
+  admin_compat: await readFile(new URL("supabase/demo/admin-workbench-compat.sql",root),"utf8"),
   note: "Generated exclusively from the simulated seed and versioned schema. No environment files or local database contents.",
   bootstrap: await readFile(
     new URL("supabase/demo/bootstrap.sql", root),

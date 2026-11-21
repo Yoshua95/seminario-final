@@ -65,7 +65,7 @@ export function MultiroleAccess() {
             Cuenta ficticia
             <select name="account" defaultValue="operator">
               <option value="operator">
-                Operador · {rehearsalAccounts.operator.email}
+                Agente de carga · {rehearsalAccounts.operator.email}
               </option>
               <option value="admin">
                 Administrador · {rehearsalAccounts.admin.email}
@@ -104,7 +104,7 @@ export async function RehearsalShell({
             <>
               <Link href="/demo/admin">Administración</Link>
               {" · "}
-              <Link href="/demo/admin/operadores">Verificar operadores</Link>
+              <Link href="/demo/admin/operadores">Verificar agentes de carga</Link>
               {" · "}
               <Link href="/demo/admin/capacidad">Configurar Capacity</Link>
             </>
@@ -351,7 +351,7 @@ export async function ImporterScreen({ parts }: { parts: string[] }) {
           ))}
           {op.phase === "completed" && (
             <>
-              <h2>Evaluar al operador</h2>
+              <h2>Evaluar al agente de carga</h2>
               {rating ? (
                 <p data-testid="sent-rating">
                   Evaluación enviada: {rating.score}/5 · {rating.comment}

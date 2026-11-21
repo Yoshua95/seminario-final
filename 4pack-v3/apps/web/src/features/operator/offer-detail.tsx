@@ -12,7 +12,7 @@ export function OfferDetail({ quote: q,destination }: { quote: NormalizedQuote |
     );
   return (
     <div className="op-offer-detail">
-      {destination&&<section><h3>Entrega en Argentina</h3><p>{destination.agreed_mode==="home"?"Envío a domicilio":"Solo retiro en el depósito del operador"}</p>{destination.agreed_mode==='pickup'&&pickup&&<p>Depósito argentino: {pickup.city}, {pickup.province}</p>}{destination.acceptance_required&&<p>No realiza envíos dentro de Argentina</p>}<p>Importación: {money(Number(destination.import_fee),"ARS")} · Envío a domicilio: {money(Number(destination.delivery_fee),"ARS")} · Total: {money(Number(destination.total),"ARS")}</p></section>}
+      {destination&&<section><h3>Entrega en Argentina</h3><p>{destination.agreed_mode==="home"?"Envío a domicilio":"Solo retiro en el depósito del agente de carga"}</p>{destination.agreed_mode==='pickup'&&pickup&&<p>Depósito argentino: {pickup.city}, {pickup.province}</p>}{destination.acceptance_required&&<p>No realiza envíos dentro de Argentina</p>}<p>Importación: {money(Number(destination.import_fee),"ARS")} · Envío a domicilio: {money(Number(destination.delivery_fee),"ARS")} · Total: {money(Number(destination.total),"ARS")}</p></section>}
       <div className="op-offer-hero">
         <div>
           <small>Precio total</small>

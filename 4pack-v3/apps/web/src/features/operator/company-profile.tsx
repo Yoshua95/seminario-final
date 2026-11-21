@@ -44,7 +44,7 @@ export function CompanyProfile({
         </p>
         {missing && (
           <p role="status">
-            Falta presentar o validar la credencial del operador.
+            Falta presentar o validar la credencial del agente de carga.
           </p>
         )}
         {c.rejection_reason && <p role="alert">{c.rejection_reason}</p>}
@@ -180,7 +180,7 @@ export function CompanyProfile({
             <label>
               Tipo
               <select name="document_type">
-                <option>Credencial del operador</option>
+                <option value="Credencial del operador">Credencial del agente de carga</option>
                 <option>Otro</option>
               </select>
             </label>

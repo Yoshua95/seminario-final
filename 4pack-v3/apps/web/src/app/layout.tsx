@@ -7,6 +7,7 @@ import "./operator-journey.css";
 import "./review-delivery.css";
 import "./admin-workspace.css";
 import "./capacity.css";
+import "./block31.css";
 
 export const metadata: Metadata = {
   title: "4PACK | Licitación logística",

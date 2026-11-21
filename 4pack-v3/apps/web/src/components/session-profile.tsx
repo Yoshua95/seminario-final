@@ -13,7 +13,7 @@ type Profile = {
 
 const roleLabels: Record<Profile["role"], string> = {
   importer: "Importador",
-  operator: "Operador logístico",
+  operator: "Agente de carga logístico",
   admin: "Administrador"
 };
 

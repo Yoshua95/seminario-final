@@ -28,7 +28,7 @@ export function OperatorReviewList({ operators }: { operators: OperatorReview[] 
       verified_by: authData.user?.id
     }).eq("user_id", userId);
     setBusyId("");
-    if (updateError) return setError("No pudimos actualizar la validación del operador.");
+    if (updateError) return setError("No pudimos actualizar la validación del agente de carga.");
     router.refresh();
   }
 
@@ -38,6 +38,6 @@ export function OperatorReviewList({ operators }: { operators: OperatorReview[] 
       <div><span className={`tag ${operator.verificationStatus === "pending" ? "warning" : ""}`}>{labels[operator.verificationStatus]}</span><h3>{operator.companyName}</h3><p>{operator.fullName} · {operator.taxId}</p><small>{operator.description}</small></div>
       <div className="review-actions"><button className="secondary" disabled={busyId === operator.userId} onClick={() => updateStatus(operator.userId, "rejected")}>Rechazar</button><button disabled={busyId === operator.userId} onClick={() => updateStatus(operator.userId, "approved")}>Aprobar</button></div>
     </article>)}
-    {operators.length === 0 && <div className="empty-state"><h3>No hay operadores registrados</h3><p>Las nuevas solicitudes aparecerán en esta pantalla.</p></div>}
+    {operators.length === 0 && <div className="empty-state"><h3>No hay agentes de carga registrados</h3><p>Las nuevas solicitudes aparecerán en esta pantalla.</p></div>}
   </div>;
 }

@@ -11,7 +11,7 @@ const kindLabels = {
   packing_list: "Packing list",
   msds: "MSDS",
   payment_proof: "Comprobante de pago",
-  operator_credential: "Credencial del operador",
+  operator_credential: "Credencial del agente de carga",
   other: "Otro"
 };
 

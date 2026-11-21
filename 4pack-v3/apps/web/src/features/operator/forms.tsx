@@ -1,4 +1,5 @@
 "use client";
+import{placeLabel}from"./role-terms";
 import type { CapacitySnapshot } from "../capacity/types";
 import { QuoteEditor } from "./quote-editor";
 import { proposeVolume } from "./actions";
@@ -214,7 +215,7 @@ export function OfferForm({
   return (
     <aside className="op-quote"><p className="op-caption">TU PRÓXIMO PASO</p><h2>{alreadyOffered ? "Oferta presentada" : "Prepará tu cotización"}</h2>
 <Drawer primary={!alreadyOffered} title="Cotizar esta carga" label={alreadyOffered?"Ver cotización presentada":"Cotizar"}>
-<p>{cargo.origin} → {cargo.destination} · {cargo.weight_kg} kg · {cargo.volume_m3===null?"Volumen por confirmar":`${cargo.volume_m3} m³`}</p>
+<p>{cargo.origin} → {placeLabel(cargo.destination)} · {cargo.weight_kg} kg · {cargo.volume_m3===null?"Volumen por confirmar":`${cargo.volume_m3} m³`}</p>
       {cargo.volume_m3 === null && (
         <VolumeProposalForm demo={demo} cargoId={cargo.id} />
       )}

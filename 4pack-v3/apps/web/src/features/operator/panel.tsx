@@ -1,3 +1,6 @@
+import{OperationsTable}from"./operations-table";
+import{operationListRows}from"./operation-list-model";
+import{placeLabel}from"./role-terms";
 import { OperationRow } from "./operation-row";
 import { Drawer } from "./drawer";
 import { OffersList } from "./offers-list";
@@ -102,7 +105,7 @@ function Manifest({
           {cargo.origin}
         </Fact>
         <Fact icon="pin" label="Destino">
-          {cargo.destination}
+          {placeLabel(cargo.destination)}
         </Fact>
         <Fact icon="cargo" label="Categoría Arancelaria">
           {cargo.category}
@@ -327,7 +330,7 @@ function Opportunities({
                   <span> • {c.category}</span>
                 </div>
                 <p>
-                  {c.origin} → {c.destination} · {c.title} —{" "}
+                  {c.origin} → {placeLabel(c.destination)} · {c.title} —{" "}
                   {Number(c.weight_kg).toLocaleString("es-AR")} kg /{" "}
                   {c.volume_m3 === null
                     ? "Volumen por confirmar"
@@ -356,11 +359,11 @@ function Opportunities({
             {selected.origin_plan&&<section className="op-panel"><h3>Coordinación de origen</h3>
               <dl className="profile-facts">
                 <div><dt>Quién entrega</dt><dd>{selected.origin_plan.version===2?senderLabel(selected.origin_plan.sender_type):selected.origin_plan.kind==="agent"?"Agente o depósito":"Proveedor directo"} · {selected.origin_plan.sender_name??selected.origin_plan.agent_name}</dd></div>
-                <div><dt>Acción solicitada</dt><dd>{selected.origin_plan.handoff==="pickup"?"Retiro en el agente · requiere habilitación específica":"Envío al depósito del operador"}</dd></div>
+                <div><dt>Acción solicitada</dt><dd>{selected.origin_plan.handoff==="pickup"?"Retiro en el agente · requiere habilitación específica":"Envío al depósito del agente de carga"}</dd></div>
                 <div><dt>Ubicación actual o de despacho</dt><dd>{[selected.origin_plan.origin.province,selected.origin_plan.origin.city,selected.origin_plan.origin.district,selected.origin_plan.origin.address].filter(Boolean).join(" · ")}</dd></div>
                 <div><dt>Referencia del paquete</dt><dd>{selected.origin_plan.package_reference||"No informada"}</dd></div>
                 <div><dt>Peso y volumen</dt><dd>{selected.weight_kg} kg · {selected.volume_m3} m³ · {selected.origin_plan.measurements.packages} bultos</dd></div>
-                {selected.origin_plan.version===2?<><div><dt>Entrega solicitada en Argentina</dt><dd>{selected.origin_plan.destination.delivery_mode==="home"?"Envío a domicilio":"Retiro en el depósito del operador"}</dd></div>{selected.origin_plan.destination.delivery_mode==="home"&&<div><dt>Dirección de entrega</dt><dd>{selected.origin_plan.destination.address}</dd></div>}</>:<div><dt>Medición histórica</dt><dd>{selected.origin_plan.measurements.estimated?"Medidas estimadas":"Medidas confirmadas por el importador"}</dd></div>}
+                {selected.origin_plan.version===2?<><div><dt>Entrega solicitada en Argentina</dt><dd>{selected.origin_plan.destination.delivery_mode==="home"?"Envío a domicilio":"Retiro en el depósito del agente de carga"}</dd></div>{selected.origin_plan.destination.delivery_mode==="home"&&<div><dt>Dirección de entrega</dt><dd>{selected.origin_plan.destination.address}</dd></div>}</>:<div><dt>Medición histórica</dt><dd>{selected.origin_plan.measurements.estimated?"Medidas estimadas":"Medidas confirmadas por el importador"}</dd></div>}
               </dl><p>El destino de recepción es tu depósito seleccionado en la oferta; no es la ubicación actual del paquete.</p>
             </section>}
             {data.documents.filter((d) => d.cargo_id === selected.id).length >
@@ -417,11 +420,6 @@ function Operations({
   const active = data.operations.filter(
     (o) => !["completed", "cancelled", "failed"].includes(o.phase),
   );
-  const filtered = (
-    val(search, "estado") === "completed"
-      ? data.operations.filter((o) => o.phase === "completed")
-      : active
-  ).filter((o) => !val(search, "estado") || o.phase === val(search, "estado"));
   if (!id)
     return (
       <>
@@ -447,35 +445,8 @@ function Operations({
             <p>Requieren atención</p>
           </section>
         </div>
-        <form className="op-search-bar" method="get">
-          <label>
-            Estado de operación
-            <select name="estado" defaultValue={val(search, "estado")}>
-              <option value="">Todos los estados activos</option>
-              {Object.entries(phaseLabels)
-                .filter(([key]) => !["cancelled", "failed"].includes(key))
-                .map(([key, label]) => (
-                  <option key={key} value={key}>
-                    {label}
-                  </option>
-                ))}
-            </select>
-          </label>
-          <button className="op-button secondary">Filtrar operaciones</button>
-          <Link href={`${base}/operaciones`} className="op-text-link">
-            Limpiar
-          </Link>
-        </form>
-        <div className="op-stack">
-          {filtered.map((o) => (
-            <OperationRow key={o.id} data={data} id={o.id} base={base} />
-          ))}
-          {filtered.length === 0 && (
-            <Empty title="Sin operaciones activas">
-              Tus ofertas adjudicadas aparecerán acá.
-            </Empty>
-          )}
-        </div>
+        <OperationsTable rows={operationListRows(data)} base={base} initialStatus={val(search,'estado')} initialQuery={val(search,'q')}/>
+
       </>
     );
   const operation = data.operations.find((o) => o.id === id);
@@ -870,7 +841,7 @@ function Operations({
             <p className="op-small">
               Packing list y factura: el importador aporta los datos de la
               mercadería. Podés adjuntar el archivo recibido; comprobantes del
-              servicio: operador.
+              servicio: agente de carga.
             </p>
             {[
               ...new Set([
@@ -894,7 +865,7 @@ function Operations({
                   <small>
                     Responsable:{" "}
                     {type === "Comprobante de entrega"
-                      ? "Operador"
+                      ? "Agente de carga"
                       : "Importador"}
                   </small>
                   <span>
@@ -1277,7 +1248,7 @@ function Support({
   return (
     <>
       <PageHeader
-        title="Soporte Técnico Operadores"
+        title="Soporte Técnico Agentes de carga"
         description="Mesa de ayuda directa con el equipo de control de 4PACK."
       />
       <details
@@ -1572,7 +1543,7 @@ export async function OperatorPanel({
               {data.operator.rejection_reason ??
                 (data.operator.verification_status === "suspended"
                   ? "Tu cuenta fue suspendida. El equipo 4PACK te informará el motivo por soporte si todavía no está disponible."
-                  : "Podés revisar tu perfil, presentar documentación y contactar a soporte. Las oportunidades y la presentación de ofertas se habilitan únicamente para operadores aprobados.")}
+                  : "Podés revisar tu perfil, presentar documentación y contactar a soporte. Las oportunidades y la presentación de ofertas se habilitan únicamente para agentes de carga aprobados.")}
             </p>
             {data.operator.verification_status === "suspended" && (
               <div className="op-suspension-details">

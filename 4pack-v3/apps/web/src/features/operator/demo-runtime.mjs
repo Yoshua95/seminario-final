@@ -18,7 +18,11 @@ export const demoUsers = {
 export const demoSchemaVersion = createHash("sha256")
   .update(JSON.stringify(assets.migrations))
   .update(JSON.stringify(capitalAssets))
+  .update(assets.admin_compat??"")
   .digest("hex");
+export async function ensureAdminWorkbench(db){
+ if(!(await db.query("select to_regprocedure('public.admin_workbench()') f")).rows[0].f)await db.exec(assets.admin_compat);
+}
 async function applyCapitalSchema(db, directory) {
   if (process.env.FOURPACK_CAPITAL_ADMIN !== "1") return;
   for (const [name, sql] of Object.entries(capitalAssets)) {
@@ -147,6 +151,7 @@ export async function refreshLocalSchema(db) {
   await prepareHazmatFixtures(db);
   await db.exec(assets.scenarios);
   await applyCapitalSchema(db);
+  await ensureAdminWorkbench(db);
 }
 
 export async function createLocalDatabase(directory) {
@@ -292,6 +297,7 @@ export async function createLocalDatabase(directory) {
   }
 
   await applyCapitalSchema(db, directory);
+  if(directory)await ensureAdminWorkbench(db);
   return db;
 }
 export async function asUser(db, userId, query, params = []) {

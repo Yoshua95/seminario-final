@@ -11,7 +11,7 @@ const navigation = [
     label: "Capacidad",
     adminOnly: true,
   },
-  { key: "operators", href: "/operadores", label: "Operadores" },
+  { key: "operators", href: "/operadores", label: "Agentes de carga" },
   { key: "opportunities", href: "/", label: "Oportunidades" },
   { key: "offers", href: "/ofertas", label: "Mis ofertas" },
   { key: "operations", href: "/operaciones", label: "Operaciones" },
@@ -21,7 +21,7 @@ const navigation = [
 ] as const;
 const adminNavigation = [
   { key: "admin", href: "/admin", label: "Inicio" },
-  { key: "operators", href: "/admin/operadores", label: "Operadores" },
+  { key: "operators", href: "/admin/operadores", label: "Agentes de carga" },
   { key: "operations", href: "/admin/operaciones", label: "Operaciones" },
   { key: "claims", href: "/admin/reclamos", label: "Reclamos" },
   { key: "importers", href: "/admin/importadores", label: "Importadores" },

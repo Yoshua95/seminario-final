@@ -24,7 +24,7 @@ export default function Page() {
             <strong>
               4PACK<span className="op-brand-dot">●</span>
             </strong>
-            <small>Panel del Operador</small>
+            <small>Panel del Agente de carga</small>
           </span>
         </div>
         <h1>
@@ -50,7 +50,7 @@ export default function Page() {
             Escenario de revisión
             <select name="scenario">
               <option value="operator">
-                Marítima Rivera S.A. · Operador aprobado
+                Marítima Rivera S.A. · Agente de carga aprobado
               </option>
               <option value="pending">Empresa pendiente de aprobación</option>
               <option value="suspended">Empresa suspendida</option>

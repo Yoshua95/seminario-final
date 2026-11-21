@@ -90,6 +90,8 @@ export function QuoteComposer({
     dialog = useRef<HTMLDialogElement>(null),
     send = useRef<HTMLButtonElement>(null),
     confirmed = useRef(false);
+  const sending=useRef(false);
+  useEffect(()=>{if(!pending)sending.current=false;},[pending,state]);
   const submissionInput = useRef<HTMLInputElement>(null);
   const [submissionKey,setSubmissionKey]=useState("");
   const submittedFields=useRef<Record<string,string[]>>({});
@@ -277,13 +279,13 @@ export function QuoteComposer({
         </p>
       </fieldset>
       {newDelivery&&<fieldset className="op-wide"><legend>Entrega en Argentina</legend>
-       <p>Solicitada: {deliveryRequest?'Envío a domicilio solicitado para esta oferta':chinaPlan.destination.delivery_mode==="home"?"Envío a domicilio":"Retiro en el depósito del operador en Argentina"}{chinaPlan.destination.delivery_mode==='home'&&<> · {chinaPlan.destination.province}, {chinaPlan.destination.city}</>}</p>
+       <p>Solicitada: {deliveryRequest?'Envío a domicilio solicitado para esta oferta':chinaPlan.destination.delivery_mode==="home"?"Envío a domicilio":"Retiro en el depósito del agente de carga en Argentina"}{chinaPlan.destination.delivery_mode==='home'&&<> · {chinaPlan.destination.province}, {chinaPlan.destination.city}</>}</p>
        {deliveryAddress&&<p>Dirección de entrega: {deliveryAddress.address} · {deliveryAddress.city}, {deliveryAddress.province} · CP {deliveryAddress.postal_code??'histórico sin código postal'}</p>}
        {!deliveryAddress&&chinaPlan.destination.delivery_mode==='home'&&authorization?.services.includes('domestic_delivery')&&<button type="button" className="op-button secondary" disabled={consulting} onClick={()=>void consult()}>{consulting?'Consultando…':'Consultar domicilio para cotizar envío'}</button>}
        <label>Depósito de retiro en Argentina<select name="argentina_depot_id" required value={argentinaDepotId} onChange={e=>{setArgentinaDepotId(e.target.value);setDestinationMode("pickup");setServices(current=>current.filter(s=>s!=="domestic_delivery"));}}><option value="">Elegí un depósito activo</option>{argentinaDepots.filter(d=>d.active).map(d=><option value={d.id} key={d.id}>{d.alias} · {d.city}, {d.province}</option>)}</select></label>
        {!argentinaDepots.some(d=>d.active)&&<p role="alert">Agregá un depósito de Argentina en Perfil empresarial.</p>}
-       <label>Modalidad que ofrecés<select name="destination_mode" value={home?"home":"pickup"} onChange={e=>{const mode=e.target.value as "home"|"pickup";setDestinationMode(mode);setServices(current=>mode==="home"?[...new Set([...current,"domestic_delivery" as NormalizedQuote["services"][number]])]:current.filter(s=>s!=="domestic_delivery"));}}><option value="pickup">Solo retiro en el depósito del operador</option>{canHome&&<option value="home">Envío a domicilio</option>}</select></label>
-       {home?<label><input type="checkbox" name="home_address_confirmed" required/> Confirmo que presto entrega para esta dirección y cobertura</label>:chinaPlan.destination.delivery_mode==="home"&&<p>Solo retiro en el depósito del operador. No realiza envíos dentro de Argentina. El importador deberá aceptarlo expresamente.</p>}
+       <label>Modalidad que ofrecés<select name="destination_mode" value={home?"home":"pickup"} onChange={e=>{const mode=e.target.value as "home"|"pickup";setDestinationMode(mode);setServices(current=>mode==="home"?[...new Set([...current,"domestic_delivery" as NormalizedQuote["services"][number]])]:current.filter(s=>s!=="domestic_delivery"));}}><option value="pickup">Solo retiro en el depósito del agente de carga</option>{canHome&&<option value="home">Envío a domicilio</option>}</select></label>
+       {home?<label><input type="checkbox" name="home_address_confirmed" required/> Confirmo que presto entrega para esta dirección y cobertura</label>:chinaPlan.destination.delivery_mode==="home"&&<p>Solo retiro en el depósito del agente de carga. No realiza envíos dentro de Argentina. El importador deberá aceptarlo expresamente.</p>}
        {privateAddress&&!canHome&&<p role="alert">Tu depósito no declara cobertura para {privateAddress.province}. Verificá Perfil empresarial antes de cotizar el envío.</p>}
        {chinaPlan.destination.delivery_mode==='pickup'&&!deliveryRequest&&<p>Podés cotizar retiro ahora y proponer envío como alternativa desde Mis ofertas. El adicional espera el domicilio del importador.</p>}
        <input type="hidden" name="origin_version" value="2"/>
@@ -450,7 +452,7 @@ export function QuoteComposer({
             name="responsibilities"
             defaultValue={
               initial.responsibilities ??
-              "Operador: servicios cotizados. Importador: datos y documentación de la carga."
+              "Agente de carga: servicios cotizados. Importador: datos y documentación de la carga."
             }
             maxLength={2000}
           />
@@ -490,7 +492,7 @@ export function QuoteComposer({
           value="submit"
           disabled={pending}
         >
-          Revisar oferta
+          {pending?"Enviando oferta…":"Revisar oferta"}
         </button>
       </div>
       <dialog
@@ -505,7 +507,7 @@ export function QuoteComposer({
         </p>
         {preview && <QuoteTerms quote={preview} />}
         {newDelivery&&!home&&<p>Depósito argentino de retiro: {argentinaDepots.find(d=>d.id===argentinaDepotId)?.city}, {argentinaDepots.find(d=>d.id===argentinaDepotId)?.province}</p>}
-        {newDelivery&&<section><h3>Entrega acordada en Argentina</h3><p>Importación: {money(Number(price),"ARS")}</p>{home&&<p>Envío a domicilio: {money(Number(deliveryFee),"ARS")}</p>}<p>{home?"Envío a domicilio":"Solo retiro en el depósito del operador"}</p>{!home&&chinaPlan.destination.delivery_mode==="home"&&<p>No realiza envíos dentro de Argentina. Requiere aceptación expresa del importador.</p>}</section>}
+        {newDelivery&&<section><h3>Entrega acordada en Argentina</h3><p>Importación: {money(Number(price),"ARS")}</p>{home&&<p>Envío a domicilio: {money(Number(deliveryFee),"ARS")}</p>}<p>{home?"Envío a domicilio":"Solo retiro en el depósito del agente de carga"}</p>{!home&&chinaPlan.destination.delivery_mode==="home"&&<p>No realiza envíos dentro de Argentina. Requiere aceptación expresa del importador.</p>}</section>}
         {chinaPlan&&<section><h3>Recepción en China</h3><p>{warehouses.find(w=>w.id===(form.current?.elements.namedItem("warehouse_id") as HTMLSelectElement|null)?.value)?.alias} · {warehouses.find(w=>w.id===(form.current?.elements.namedItem("warehouse_id") as HTMLSelectElement|null)?.value)?.city}</p><p>{(form.current?.elements.namedItem("receiving_conditions") as HTMLTextAreaElement|null)?.value}</p>{chinaPlan.handoff==="pickup"&&<p>Retiro incluido · {(form.current?.elements.namedItem("pickup_conditions") as HTMLTextAreaElement|null)?.value}</p>}</section>}
         <div className="op-modal-actions">
           <button
@@ -520,6 +522,8 @@ export function QuoteComposer({
             className="op-button"
             disabled={pending}
             onClick={() => {
+              if(sending.current||pending||!form.current?.reportValidity())return;
+              sending.current=true;
               confirmed.current = true;
               dialog.current?.close();
               form.current?.requestSubmit(send.current!);

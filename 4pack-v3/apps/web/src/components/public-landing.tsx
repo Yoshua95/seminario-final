@@ -18,7 +18,7 @@ export function PublicLanding() {
           mismo lugar.
         </p>
         <Link href="/acceso" className="access-submit">
-          Ingresar como operador →
+          Ingresar como agente de carga (Forwarder) →
         </Link>
         <small>
           ¿Sos importador? Tu recorrido está en la app Android de 4PACK.

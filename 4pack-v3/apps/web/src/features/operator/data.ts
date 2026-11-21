@@ -110,6 +110,20 @@ export const loadSnapshot = cache(async (demo = false): Promise<Snapshot> => {
       "select public.operator_capacity_snapshot() as data",
     );
     snapshot.capacity = capacity.rows[0].data;
+    // Local fixtures can use either the pinned historical SQL or the current
+    // MVP. Read optional tables with the same participant RLS as hosted data.
+    for (const [table,field] of [
+      ["mp_test_payments","payments"],
+      ["test_operation_protection","protection"],
+      ["operation_delivery_confirmations","deliveryConfirmations"],
+      ["operation_destination_terms","destinationAgreements"],
+    ] as const) {
+      const exists=await db.query<{present:boolean}>("select to_regclass($1) is not null present",['public.'+table]);
+      if(exists.rows[0].present){
+        const records=await asUser(db,user,`select * from public.${table}`);
+        Object.assign(snapshot,{[field]:records.rows});
+      }
+    }
     return snapshot;
   }
   const { client, user } = await operatorSession();

@@ -5,6 +5,7 @@ import { Badge, PageHeader, Empty } from "./ui";
 import { isProviderTest } from "./journey";
 import { netCollections } from "./workbench-state";
 import {agreedOperationRoute} from "./delivery-presentation";
+import { reviewedClaimOperations } from "./collection-review";
 
 export function Collections({ data, demo }: { data: Snapshot; demo: boolean }) {
   const base = demo ? "/demo/operador" : "/operador";
@@ -15,6 +16,7 @@ export function Collections({ data, demo }: { data: Snapshot; demo: boolean }) {
         ?.payment_currency === "ARS",
   );
   const amounts = netCollections(data);
+  const claimsInReview = reviewedClaimOperations(data);
   const approved = (data.payments ?? []).filter(
     (p) => p.currency === "ARS" && p.status === "approved",
   );
@@ -44,13 +46,12 @@ export function Collections({ data, demo }: { data: Snapshot; demo: boolean }) {
             en revisión.
           </p>
         </section>
-        <section className="op-panel balance-pending">
-          <span>En revisión</span>
+        <section className={`op-panel ${claimsInReview.size>0?"balance-review":"balance-neutral"}`}>
+          <span>{claimsInReview.size>0?(claimsInReview.size===amounts.reviewCount?"En revisión por reclamo":"En revisión · incluye reclamos"):amounts.reviewCount>0?"En revisión administrativa":"Sin cobros en revisión"}</span>
           <strong className="mono">{money(amounts.inReview, "ARS")}</strong>
           <small className="op-balance-source">Saldo de prueba</small>
           <p>
-            {amounts.reviewCount} operaciones con pago confirmado y reclamo
-            abierto. Administración debe resolver con motivo.
+            {claimsInReview.size} operaciones con reclamo abierto; {amounts.reviewCount} en revisión en total. Administración debe revisar la condición registrada.
           </p>
         </section>
       </div>
@@ -68,7 +69,7 @@ export function Collections({ data, demo }: { data: Snapshot; demo: boolean }) {
         </strong>
         <p>
           Verificados por backend. Es el total cobrado al comprador, no el neto
-          disponible para el operador.
+          disponible para el agente de carga.
         </p>
       </details>
       <p className="op-small">
@@ -101,7 +102,7 @@ export function Collections({ data, demo }: { data: Snapshot; demo: boolean }) {
                   : Number(offer?.total_usd ?? 0),
                 commission = g ? Number(g.commission_usd) : null;
               return (
-                <tr key={o.id} data-operation-id={o.id}>
+                <tr key={o.id} data-operation-id={o.id} className={claimsInReview.has(o.id)?"op-claim-review-row":undefined}>
                   <td>
                     <Link href={`${base}/operaciones/${o.id}`}>#{code(o)}</Link>
                     <small>
@@ -142,7 +143,7 @@ export function Collections({ data, demo }: { data: Snapshot; demo: boolean }) {
                               pending_delivery:
                                 "Pendiente de liberación: falta entrega confirmada",
                               in_review:
-                                "En revisión: hay un reclamo pendiente",
+                                claimsInReview.has(o.id)?"En revisión por reclamo":"En revisión administrativa",
                               released_test: "Liberado en prueba",
                               refunded_test: "Reintegro registrado en prueba",
                             } as Record<string, string>

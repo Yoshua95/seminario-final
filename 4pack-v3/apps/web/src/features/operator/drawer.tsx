@@ -25,10 +25,10 @@ export function Drawer({
     <>
       <button
         type="button"
-        className={`op-button ${primary ? "" : "secondary"}`}
+        className={`op-button ${primary ? "op-quote-launch" : "secondary"}`}
         onClick={() => dialog.current?.showModal()}
       >
-        {label}
+        <span>{label}</span>{primary&&<span aria-hidden="true">→</span>}
       </button>
       <dialog
         ref={dialog}

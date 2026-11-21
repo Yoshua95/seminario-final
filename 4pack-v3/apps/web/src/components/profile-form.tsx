@@ -4,8 +4,8 @@ import { FormEvent, useState } from "react";
 import type { AccountProfile } from "@/lib/dashboard-data";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
-const roleLabels = { importer: "Importador", operator: "Operador logístico", admin: "Administrador" };
-const statusLabels = { pending: "Pendiente de validación", approved: "Operador aprobado", rejected: "Validación rechazada" };
+const roleLabels = { importer: "Importador", operator: "Agente de carga logístico", admin: "Administrador" };
+const statusLabels = { pending: "Pendiente de validación", approved: "Agente de carga aprobado", rejected: "Validación rechazada" };
 
 export function ProfileForm({ profile }: { profile: AccountProfile }) {
   const [message, setMessage] = useState("");

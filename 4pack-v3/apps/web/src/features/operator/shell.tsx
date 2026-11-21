@@ -118,7 +118,7 @@ export function OperatorShell({
         <Link href={`${base}/oportunidades`} className="op-brand">
           <BrandMark />
         </Link>
-        <nav aria-label="Panel del operador">
+        <nav aria-label="Panel del agente de carga">
           <p className="op-nav-caption">PANEL</p>
           {navigation.map(([key, label, icon]) => {
             const enabled =

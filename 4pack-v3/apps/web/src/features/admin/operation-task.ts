@@ -39,7 +39,7 @@ export function operationTask(
       deliveryConfirmed:(data.delivery_confirmations??[]).some(d=>d.operation_id===op.id),protectionState:data.protection?.find(p=>p.operation_id===op.id)?.state,
       requiredDocuments:data.contracts?.find(c=>c.operation_id===op.id)?.content?.quote?.required_documents??null,
       documents:data.documents.filter(d=>d.operation_id===op.id).map(d=>({type:d.document_type,status:d.validation_status}))});
-    return {label:next.label,owner:{importer:"Importador",operator:"Operador",admin:"Administración",none:"Sin tarea pendiente"}[next.responsible]};
+    return {label:next.label,owner:{importer:"Importador",operator:"Agente de carga",admin:"Administración",none:"Sin tarea pendiente"}[next.responsible]};
   }
   if (["completed", "cancelled", "failed"].includes(op.phase))
     return {
@@ -92,7 +92,7 @@ export function operationTask(
           "Guía aérea",
           "Conocimiento de embarque",
         ].includes(type)
-          ? "Operador"
+          ? "Agente de carga"
           : "Importador",
       };
     if (d.validation_status === "pending")
@@ -116,6 +116,6 @@ export function operationTask(
       op.phase === "confirmed"
         ? "Iniciar el servicio"
         : "Registrar el próximo hito con evidencia",
-    owner: "Operador",
+    owner: "Agente de carga",
   };
 }
