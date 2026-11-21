@@ -45,14 +45,14 @@ export function QuoteComposer({
   chinaPlan?: import("@4pack/domain").ChinaPlan;
   warehouses?: import("@4pack/domain").ChinaWarehouse[];
   argentinaDepots?:import("@4pack/domain").ArgentinaDepot[];
-  initialDestination?:import("@4pack/domain").DestinationSummary;
+  initialDestination?:import("@4pack/domain").DestinationSummary&{delivery_address?:Partial<ArgentinaAddress>|null;depot_id?:string};
   deliveryRequest?:OfferDeliveryRequest;
 }) {
   const router=useRouter();
   const newDelivery=chinaPlan?.version===2;
-  const [argentinaDepotId,setArgentinaDepotId]=useState(argentinaDepots.find(d=>d.active&&d.is_default)?.id??argentinaDepots.find(d=>d.active)?.id??"");
+  const [argentinaDepotId,setArgentinaDepotId]=useState(argentinaDepots.find(d=>d.active&&d.id===initialDestination?.depot_id)?.id??argentinaDepots.find(d=>d.active&&d.is_default)?.id??argentinaDepots.find(d=>d.active)?.id??"");
   const [destinationMode,setDestinationMode]=useState<"pickup"|"home">(deliveryRequest?.status==='pending_quote'?"home":initialDestination?.agreed_mode??"pickup");
-  const [privateAddress,setPrivateAddress]=useState<ArgentinaAddress|undefined>(deliveryRequest?.address??undefined),[consulting,setConsulting]=useState(false);
+  const [privateAddress,setPrivateAddress]=useState<Partial<ArgentinaAddress>|undefined>(deliveryRequest?.address??initialDestination?.delivery_address??undefined),[consulting,setConsulting]=useState(false);
   const [deliveryFee,setDeliveryFee]=useState(String(initialDestination?.delivery_fee??""));
   const deliveryAddress=privateAddress??(chinaPlan?.destination.address?chinaPlan.destination:undefined);
   const canHome=!!deliveryAddress&&authorization?.services.includes("domestic_delivery")&&argentinaDepots.find(d=>d.id===argentinaDepotId)?.delivery_provinces.includes(deliveryAddress.province??'');
