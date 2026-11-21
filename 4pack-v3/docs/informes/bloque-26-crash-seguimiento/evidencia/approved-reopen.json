@@ -1,0 +1,27 @@
+{
+  "operationId": "03df5eb0-78d5-41f9-9617-67d3bab0f7df",
+  "paymentQueries": 0,
+  "backAfterApproved": "PASS",
+  "reopenAfterApproved": "PASS",
+  "approvedPersisted": "PASS",
+  "finalScreen": [
+    "Confirmada",
+    "Tu próximo paso",
+    "Registrar envío al depósito de China",
+    "Shenzhen, Guangdong, China → Retiro en el deposito del operador en Argentina",
+    "Operación: 03df5eb0-78d5-41f9-9617-67d3bab0f7df · ARS 125.000",
+    "Mercado Pago · PRUEBA · Pago de prueba aprobado",
+    "Pago de prueba. El retorno del checkout no confirma el pago. La liberación por entrega se registra en el libro de prueba; no es un retiro bancario.",
+    "Verificar pago con Mercado Pago",
+    "",
+    "Actualizar seguimiento",
+    "",
+    "Protección del pago · prueba",
+    "Pendiente de entrega confirmada",
+    "Pago 189754176563 · ARS 125.000",
+    "Reclamo de esta operación",
+    "Si hay una diferencia con el servicio, registrá el motivo y Administración revisará la liberación."
+  ],
+  "newCrashes": 0,
+  "result": "PASS"
+}

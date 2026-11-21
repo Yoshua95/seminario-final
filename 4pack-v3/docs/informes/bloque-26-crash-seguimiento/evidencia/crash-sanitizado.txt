@@ -1,0 +1,20 @@
+11-21 03:05:06.179  8375  8412 E AndroidRuntime: FATAL EXCEPTION: mqt_native_modules
+11-21 03:05:06.179  8375  8412 E AndroidRuntime: Process: com.yoshuachavez.fourpack.candidate, PID: 8375
+11-21 03:05:06.179  8375  8412 E AndroidRuntime: com.facebook.react.common.JavascriptException: TypeError: Cannot read property 'normalize' of null
+11-21 03:05:06.179  8375  8412 E AndroidRuntime: resolvePlace@1:1480044
+11-21 03:05:06.179  8375  8412 E AndroidRuntime: JourneyMap@1:1476868
+11-21 03:15:31.973  8597  8638 E AndroidRuntime: FATAL EXCEPTION: mqt_native_modules
+11-21 03:15:31.973  8597  8638 E AndroidRuntime: Process: com.yoshuachavez.fourpack.candidate, PID: 8597
+11-21 03:15:31.973  8597  8638 E AndroidRuntime: com.facebook.react.common.JavascriptException: TypeError: Cannot read property 'normalize' of null
+11-21 03:15:31.974  8597  8638 E AndroidRuntime: resolvePlace@1:1480044
+11-21 03:15:31.974  8597  8638 E AndroidRuntime: JourneyMap@1:1476868
+11-21 03:15:37.467  8841  8872 E AndroidRuntime: FATAL EXCEPTION: mqt_native_modules
+11-21 03:15:37.467  8841  8872 E AndroidRuntime: Process: com.yoshuachavez.fourpack.candidate, PID: 8841
+11-21 03:15:37.467  8841  8872 E AndroidRuntime: com.facebook.react.common.JavascriptException: TypeError: Cannot read property 'normalize' of null
+11-21 03:15:37.468  8841  8872 E AndroidRuntime: resolvePlace@1:1480044
+11-21 03:15:37.468  8841  8872 E AndroidRuntime: JourneyMap@1:1476868
+11-21 03:15:57.163  8917  8953 E AndroidRuntime: FATAL EXCEPTION: mqt_native_modules
+11-21 03:15:57.163  8917  8953 E AndroidRuntime: Process: com.yoshuachavez.fourpack.candidate, PID: 8917
+11-21 03:15:57.163  8917  8953 E AndroidRuntime: com.facebook.react.common.JavascriptException: TypeError: Cannot read property 'normalize' of null
+11-21 03:15:57.164  8917  8953 E AndroidRuntime: resolvePlace@1:1480044
+11-21 03:15:57.164  8917  8953 E AndroidRuntime: JourneyMap@1:1476868

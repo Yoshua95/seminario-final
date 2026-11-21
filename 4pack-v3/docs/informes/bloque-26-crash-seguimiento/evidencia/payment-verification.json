@@ -1,0 +1,10 @@
+{
+  "projectRef": "khtfjogqvtjuxhmzkmue",
+  "operationId": "03df5eb0-78d5-41f9-9617-67d3bab0f7df",
+  "action": "sync",
+  "before": {"checkoutCount":1,"paymentCount":0},
+  "after": {"checkoutCount":1,"paymentCount":1,"status":"approved","amount":125000,"currency":"ARS","providerPaymentId":"189754176563"},
+  "databaseCheckoutEnabled": false,
+  "functionCheckoutEnabled": false,
+  "newCheckoutCreated": false
+}

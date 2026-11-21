@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-21 America/Buenos_Aires",
+  "branch": "codex/mvp-defense-close",
+  "initialSha": "154abece2f55c587ab247bde72b097f5dd763253",
+  "codeSha": "31cc9bc4d66f68f1dcdd374e6af4e88713017790",
+  "projectRef": "khtfjogqvtjuxhmzkmue",
+  "operationId": "03df5eb0-78d5-41f9-9617-67d3bab0f7df",
+  "apk": {
+    "version": "3.0.9",
+    "versionCode": 10,
+    "sha256": "ff06fa52d42a7aa36c064e735642f28056895bf12cc416865054423d0c9553a9",
+    "size": 60864900,
+    "bundleBytes": 2094008,
+    "fixtureMarkers": "ABSENT",
+    "abi": [
+      "lib/arm64-v8a/libexpo-modules-core.so",
+      "lib/x86_64/libexpo-modules-core.so"
+    ]
+  },
+  "tests": {
+    "journey": 6,
+    "importer": 4,
+    "visual": 2,
+    "typecheck": "PASS",
+    "lint": "PASS"
+  },
+  "payment": {
+    "projectRef": "khtfjogqvtjuxhmzkmue",
+    "operationId": "03df5eb0-78d5-41f9-9617-67d3bab0f7df",
+    "action": "sync",
+    "before": {
+      "checkoutCount": 1,
+      "paymentCount": 0
+    },
+    "after": {
+      "checkoutCount": 1,
+      "paymentCount": 1,
+      "status": "approved",
+      "amount": 125000,
+      "currency": "ARS",
+      "providerPaymentId": "189754176563"
+    },
+    "databaseCheckoutEnabled": false,
+    "functionCheckoutEnabled": false,
+    "newCheckoutCreated": false
+  },
+  "publication": "LOCAL ONLY; no push, deploy or migrations",
+  "evidence": [
+    {
+      "path": "evidencia/.gitattributes",
+      "sha256": "fdd701284e9a7a4111cf6f21fae8eb3de58c67c32c35903a72df6281f9fe24f9"
+    },
+    {
+      "path": "evidencia/android-assemble.txt",
+      "sha256": "3784d174fb105f1ed08da703afd8770b42c6a1fe15132bde3a082a9b0bc0087a"
+    },
+    {
+      "path": "evidencia/android-bundle.txt",
+      "sha256": "9664467b1ca3204541f9e20d8c508cd2a787b4f3fa3699c295d96f177816501f"
+    },
+    {
+      "path": "evidencia/android-verification.json",
+      "sha256": "b66ac7db3cc8249f47e8c743ef35282566bf4822dd7487147088d2aa75bb0f8c"
+    },
+    {
+      "path": "evidencia/apk.json",
+      "sha256": "72f981852e7c5c11169575a27a98f6e2a903935f7417c6a4a84b473a829a115c"
+    },
+    {
+      "path": "evidencia/approved-reopen.json",
+      "sha256": "7aa6a38a864daeeb5bd6e955d3c21706344db4dc7a2c59a4c342616ca19b2170"
+    },
+    {
+      "path": "evidencia/crash-final-pid.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "evidencia/crash-pid-9307.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "evidencia/crash-pid-9680.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "evidencia/crash-sanitizado.txt",
+      "sha256": "9e609fdba10624b35b38caebcc1971523cec1f5f1e49a5639f6c5abb32f74e3d"
+    },
+    {
+      "path": "evidencia/home-after-back.png",
+      "sha256": "34484c7a4dd6c12c59b865e0a1cdcf3a1ed241ef2ebf285a0ecdfa0861470e7f"
+    },
+    {
+      "path": "evidencia/home-open.png",
+      "sha256": "aa792fede00d7fd2c698c16e8578740690e76085014b26759683d468ef255726"
+    },
+    {
+      "path": "evidencia/importer.txt",
+      "sha256": "4f98d5a7b389fff5d96bf2aa6954db895c0804040c390ae03750e712a8f17c2e"
+    },
+    {
+      "path": "evidencia/journey.txt",
+      "sha256": "b00c871e7df73bf0dae58b88a8dca79ad326f303e88d6059f2bfc8d87a500007"
+    },
+    {
+      "path": "evidencia/lint.txt",
+      "sha256": "07cfac946460fcf27a7ec95e588830f4044528d661fc17fb44ee99ce5bd76122"
+    },
+    {
+      "path": "evidencia/payment-approved-android.png",
+      "sha256": "ef3da63b003f84b46af6231828cd244f49a526f672d6d03f9817d1f9235357ae"
+    },
+    {
+      "path": "evidencia/payment-verification.json",
+      "sha256": "0b1eb8b3beb7b06a8e89f7b0449b05960da6c959c5b98d41283c03018c303c7d"
+    },
+    {
+      "path": "evidencia/tracking-after-sync.png",
+      "sha256": "29f491afb8056d3564dbe9650dceb74d8cc9026d460fc2e51996e511fd231d55"
+    },
+    {
+      "path": "evidencia/tracking-before-sync.png",
+      "sha256": "f8f31e0b3e53d93b0029a861388f419df3790989aa1d489b57deff341bf6b60c"
+    },
+    {
+      "path": "evidencia/tracking-final-approved.png",
+      "sha256": "77b4c82451bfac1e86245a7f76ecc921798d2dce6e99b34a9f11c9d60a717726"
+    },
+    {
+      "path": "evidencia/tracking-final.png",
+      "sha256": "55946d92b112be9f1b2a7ce69ae5ad314607590e38d0aac537df40438bad3eb1"
+    },
+    {
+      "path": "evidencia/typecheck.txt",
+      "sha256": "fd3b0a91a918695cd59a0ac7b0d21706efe1c5a4a7793f6ae827e724282476e4"
+    },
+    {
+      "path": "evidencia/visual.txt",
+      "sha256": "a63f3690445b9b384b893dfb4851811128aac0c210eb1aae96fbb5c74ff343ba"
+    }
+  ]
+}

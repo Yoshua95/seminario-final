@@ -1,0 +1,14 @@
+
+> 4pack-platform@3.0.0 test:mobile:visual
+> node --test tests/mobile-visual-environment.test.mjs
+
+✔ vista visual exige desarrollo y opt-in explicito (1.0199ms)
+✔ vista visual permanece bloqueada en entrega aunque exista la variable (0.172ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.9006
