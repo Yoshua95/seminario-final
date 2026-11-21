@@ -120,10 +120,14 @@ test("cierre, vencimiento y aceptación impiden modificaciones; snapshot contrac
  await assert.rejects(award(expired),/vencida/);
 });
 test("taxonomía SQL coincide con dominio y el upgrade no inventa condiciones históricas",async()=>{
- const taxonomy=JSON.parse(await readFile(new URL("../packages/domain/src/services.json",import.meta.url),"utf8"));assert.deepEqual((await db.query("select public.quote_taxonomy() t")).rows[0].t,Object.keys(taxonomy));
+ const taxonomy=JSON.parse(await readFile(new URL("../packages/domain/src/services.json",import.meta.url),"utf8"));
+ // This database deliberately exercises the stage-2 historical schema. Origin
+ // pickup was added later for legacy China plans; v2 receiving-only has its own
+ // tests. Do not rewrite the historical SQL to match a later dictionary.
+ assert.deepEqual((await db.query("select public.quote_taxonomy() t")).rows[0].t,Object.keys(taxonomy).filter(k=>k!=='origin_pickup'));
  const old=new PGlite();await old.waitReady;try{
  await old.exec(await readFile(new URL("../supabase/demo/bootstrap.sql",import.meta.url),"utf8"));
- const files=(await readdir(new URL("../supabase/migrations/",import.meta.url))).filter(f=>f.endsWith('.sql')).sort();
+ const files=(await readdir(new URL("../supabase/migrations/",import.meta.url))).filter(f=>/^00(?:0[1-9]|1[0-9]|2[0-3])_.*\.sql$/.test(f)||f==='20261117172922_client_privileges_and_cargo_policy.sql'||f==='20261119060412_unknown_cargo_volume_confirmation.sql'||f==='0024_mercado_pago_test.sql').sort();
  for(const f of files.filter(f=>f<'0017'))await old.exec((await readFile(new URL('../supabase/migrations/'+f,import.meta.url),'utf8')).replace(/create extension if not exists "pgcrypto";/i,''));
  await old.exec(await readFile(new URL('../supabase/demo/operator-seed.sql',import.meta.url),'utf8'));
  for(const f of files.filter(f=>f>='0017'))await old.exec(await readFile(new URL('../supabase/migrations/'+f,import.meta.url),'utf8'));

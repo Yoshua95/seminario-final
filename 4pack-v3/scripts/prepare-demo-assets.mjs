@@ -1,10 +1,11 @@
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 const root = new URL("../", import.meta.url);
 const migrations = {};
-for (const name of (await readdir(new URL("supabase/migrations/", root)))
-  .filter((n) => n.endsWith(".sql"))
-  .sort())
+// Preserve the historical demo profile instead of silently upgrading saved
+// demo evidence to the current candidate's payment and corridor migrations.
+const profile=JSON.parse(await readFile(new URL('supabase/demo/schema-profile.json',root),'utf8'));
+for (const name of [...profile.migrations].sort())
   migrations[name] = await readFile(
     new URL("supabase/migrations/" + name, root),
     "utf8",

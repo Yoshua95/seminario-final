@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { signOutCurrentSession } from "@4pack/domain";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
@@ -39,7 +40,7 @@ export function SessionProfile() {
 
   async function signOut() {
     const supabase = createSupabaseBrowserClient();
-    await supabase?.auth.signOut();
+    if (supabase) await signOutCurrentSession(supabase);
     router.replace("/acceso");
     router.refresh();
   }

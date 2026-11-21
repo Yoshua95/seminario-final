@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {PGlite} from '@electric-sql/pglite';
 import {asUser} from '../scripts/local-database.mjs';
-const files=(await readdir('supabase/migrations')).filter(x=>x.endsWith('.sql')).sort();
+// Block 06 adopts precisely 0001–0023 and its reviewed hardening. Later MVP
+// migrations have their own upgrade tests and intentionally change publication.
+const files=(await readdir('supabase/migrations')).filter(x=>/^00(?:0[1-9]|1[0-9]|2[0-3])_.*\.sql$/.test(x)||x==='20261117172922_client_privileges_and_cargo_policy.sql').sort();
 const sql=async f=>(await readFile('supabase/migrations/'+f,'utf8')).replace(/create extension if not exists "pgcrypto";/i,'');
 const importer='10000000-0000-4000-8000-000000000001', operator='10000000-0000-4000-8000-000000000002',admin='10000000-0000-4000-8000-000000000003';
 for(const [status,phase] of [['awarded','created'],['in_transit','in_progress'],['customs','in_progress'],['delivered','completed'],['cancelled','cancelled']]){
@@ -13,7 +15,9 @@ test(`adopcion 0008: historica ${status} conserva identidades/datos y HAZMAT vue
   await db.exec(await readFile('supabase/demo/bootstrap.sql','utf8'));
   await db.exec(`do $$ begin if not exists(select 1 from pg_roles where rolname='anon') then create role anon nologin; end if; end $$; alter default privileges in schema public grant truncate,references,trigger,maintain on tables to anon,authenticated;`);
   for(const f of files.filter(f=>f<'0009'))await db.exec(await sql(f));
-  if(status==='awarded') await db.exec(await readFile('docs/informes/bloque-06-supabase-integracion/03-dudas-y-preflight-solo-lectura.sql','utf8'));
+  // Test the preflight invariants here rather than depend on a private report
+  // attachment which is not part of a fresh checkout of this repository.
+  if(status==='awarded') assert.equal((await db.query('select count(*)::int n from auth.users')).rows[0].n,0);
   for(const [id,role] of [[importer,'importer'],[operator,'operator'],[admin,'admin']])await db.query("insert into auth.users(id,email,raw_user_meta_data) values($1,$2,$3)",[id,role+'@example.test',JSON.stringify({role,full_name:role})]);
   await db.query("update profiles set role='operator' where id=$1",[operator]);
   await db.query("update profiles set role='admin' where id=$1",[admin]);

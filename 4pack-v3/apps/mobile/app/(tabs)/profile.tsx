@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import { signOutCurrentSession } from "@4pack/domain";
 import { useEffect, useState } from "react";
 import { SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { supabase } from "../../lib/supabase";
@@ -37,7 +38,7 @@ export default function ProfileScreen() {
   }, []);
 
   async function signOut() {
-    await supabase?.auth.signOut();
+    if (supabase) await signOutCurrentSession(supabase);
     router.replace("/login");
   }
 

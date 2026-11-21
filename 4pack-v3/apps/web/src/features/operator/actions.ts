@@ -1,4 +1,5 @@
 "use server";
+import { signOutCurrentSession } from "@4pack/domain";
 import { uploadAuthorizedDocument } from "@/lib/document-upload";
 import { validateDocumentBytes } from "../../../../../supabase/functions/_shared/document-validation.mjs";
 import { cookies } from "next/headers";
@@ -82,7 +83,7 @@ export async function signOutOperator(demo: boolean) {
     redirect("/demo/acceso");
   }
   const { client } = await operatorSession();
-  const { error } = await client.auth.signOut();
+  const { error } = await signOutCurrentSession(client);
   if (error) throw new Error("No pudimos cerrar tu sesión.");
   redirect("/acceso");
 }

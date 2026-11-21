@@ -1,0 +1,32 @@
+{
+  "name": "historical-local-demo",
+  "description": "Pinned historical demo schema; current MVP candidate upgrades are tested separately. Saved demo evidence must not receive newer payment/corridor migrations implicitly.",
+  "migrations": [
+    "0001_initial_schema.sql",
+    "0002_cargo_role_policy.sql",
+    "0003_documents_and_offers.sql",
+    "0004_profile_role_security.sql",
+    "0005_award_offer_workflow.sql",
+    "0006_operation_tracking.sql",
+    "0007_message_security.sql",
+    "0008_documents_and_ratings.sql",
+    "0009_operator_verification_status.sql",
+    "0010_operator_panel_model.sql",
+    "0011_operator_security.sql",
+    "0012_operator_commands.sql",
+    "0013_operator_hardening.sql",
+    "0014_operator_polish.sql",
+    "0015_document_gateway.sql",
+    "0016_operation_contract.sql",
+    "0017_commercial_profiles.sql",
+    "0018_normalized_quotes.sql",
+    "0019_marketplace_snapshot.sql",
+    "0020_capacity_model.sql",
+    "0021_capacity_quote_contract.sql",
+    "0022_capacity_workflows.sql",
+    "0023_hazmat_publication.sql",
+    "0024_mercado_pago_test.sql",
+    "20261117172922_client_privileges_and_cargo_policy.sql",
+    "20261119060412_unknown_cargo_volume_confirmation.sql"
+  ]
+}

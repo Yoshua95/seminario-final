@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { signOutCurrentSession } from "@4pack/domain";
 import { BrandMark } from "@/components/brand-mark";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
@@ -44,7 +45,7 @@ export default function AccessForm({ admin = false }: { admin?: boolean }) {
       .eq("id", auth.user?.id ?? "")
       .single();
     if (profile?.role !== (admin ? "admin" : "operator")) {
-      await supabase.auth.signOut();
+      await signOutCurrentSession(supabase);
       setError(
         admin
           ? "Esta cuenta no tiene acceso administrativo."

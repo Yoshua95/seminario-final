@@ -34,31 +34,30 @@ test("demo sólo en desarrollo local o Vercel Preview; producción siempre bloqu
     assert.equal(isDemoEnabled(env), false, JSON.stringify(env));
   assert.equal(isVercelPreview({ VERCEL: "1", VERCEL_ENV: "preview" }), true);
 });
-test("paquete demo contiene exactamente las migraciones y semillas versionadas", async () => {
-  const names = (
-    await readdir(new URL("../supabase/migrations/", import.meta.url))
-  )
-    .filter((n) => n.endsWith(".sql"))
-    .sort();
+test("paquete demo conserva el perfil histórico y las semillas versionadas", async () => {
+  const profile=JSON.parse(await readFile(new URL('../supabase/demo/schema-profile.json',import.meta.url),'utf8'));
+  const names=[...profile.migrations].sort();
+  assert.equal(new Set(names).size,names.length,'Sin versiones duplicadas');
+  const lf=(s)=>s.replaceAll('\r\n','\n');
   assert.deepEqual(Object.keys(assets.migrations), names);
   for (const name of names)
     assert.equal(
-      assets.migrations[name],
-      await readFile(
+      lf(assets.migrations[name]),
+      lf(await readFile(
         new URL("../supabase/migrations/" + name, import.meta.url),
         "utf8",
-      ),
+      )),
     );
   assert.equal(
-    assets.seed,
-    await readFile(
+    lf(assets.seed),
+    lf(await readFile(
       new URL("../supabase/demo/operator-seed.sql", import.meta.url),
       "utf8",
-    ),
+    )),
   );
-  assert.equal(assets.scenarios,(await readFile(new URL("../supabase/demo/operator-scenarios.sql",import.meta.url),"utf8"))+"\n"+(await readFile(new URL("../supabase/demo/stage2a-scenarios.sql",import.meta.url),"utf8")));
-  assert.equal(assets.multirole_seed,await readFile(new URL("../supabase/demo/multirole-seed.sql",import.meta.url),"utf8"));
-  assert.equal(assets.capacity_seed,await readFile(new URL("../supabase/demo/stage2b-capacity-seed.sql",import.meta.url),"utf8"));
+  assert.equal(lf(assets.scenarios),lf((await readFile(new URL("../supabase/demo/operator-scenarios.sql",import.meta.url),"utf8"))+"\n"+(await readFile(new URL("../supabase/demo/stage2a-scenarios.sql",import.meta.url),"utf8"))));
+  assert.equal(lf(assets.multirole_seed),lf(await readFile(new URL("../supabase/demo/multirole-seed.sql",import.meta.url),"utf8")));
+  assert.equal(lf(assets.capacity_seed),lf(await readFile(new URL("../supabase/demo/stage2b-capacity-seed.sql",import.meta.url),"utf8")));
 });
 test("runtime Preview inicia desde el paquete SQL y un directorio temporal, sin Supabase", async () => {
   const saved = {
