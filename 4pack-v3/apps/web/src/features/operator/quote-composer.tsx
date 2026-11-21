@@ -504,6 +504,7 @@ export function QuoteComposer({
           alcance y condiciones antes de enviar.
         </p>
         {preview && <QuoteTerms quote={preview} />}
+        {newDelivery&&!home&&<p>Depósito argentino de retiro: {argentinaDepots.find(d=>d.id===argentinaDepotId)?.city}, {argentinaDepots.find(d=>d.id===argentinaDepotId)?.province}</p>}
         {newDelivery&&<section><h3>Entrega acordada en Argentina</h3><p>Importación: {money(Number(price),"ARS")}</p>{home&&<p>Envío a domicilio: {money(Number(deliveryFee),"ARS")}</p>}<p>{home?"Envío a domicilio":"Solo retiro en el depósito del operador"}</p>{!home&&chinaPlan.destination.delivery_mode==="home"&&<p>No realiza envíos dentro de Argentina. Requiere aceptación expresa del importador.</p>}</section>}
         {chinaPlan&&<section><h3>Recepción en China</h3><p>{warehouses.find(w=>w.id===(form.current?.elements.namedItem("warehouse_id") as HTMLSelectElement|null)?.value)?.alias} · {warehouses.find(w=>w.id===(form.current?.elements.namedItem("warehouse_id") as HTMLSelectElement|null)?.value)?.city}</p><p>{(form.current?.elements.namedItem("receiving_conditions") as HTMLTextAreaElement|null)?.value}</p>{chinaPlan.handoff==="pickup"&&<p>Retiro incluido · {(form.current?.elements.namedItem("pickup_conditions") as HTMLTextAreaElement|null)?.value}</p>}</section>}
         <div className="op-modal-actions">
