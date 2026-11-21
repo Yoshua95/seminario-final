@@ -19,15 +19,19 @@ const cities: Array<Place & { aliases: string[] }> = [
   { name: "Córdoba", lat: -31.4, lon: -64.2, aliases: ["cordoba"] },
   { name: "Miami", lat: 25.8, lon: -80.2, aliases: ["miami"] },
 ];
-export function resolvePlace(text: string): Place | null {
+export function resolvePlace(text?: unknown): Place | null {
+  // Milestones such as "Oferta adjudicada" legitimately have no location.
+  // The map must omit an unknown point rather than crash the home screen.
+  if (typeof text !== "string" || !text.trim()) return null;
   const value = text
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
   return cities.find((c) => c.aliases.some((a) => value.includes(a))) ?? null;
 }
-export function resolveRoute(route?: string) {
-  const parts = route?.split("→") ?? [];
+export function resolveRoute(route?: unknown) {
+  if (typeof route !== "string") return null;
+  const parts = route.split("→");
   if (parts.length !== 2) return null;
   const origin = resolvePlace(parts[0]),
     destination = resolvePlace(parts[1]);

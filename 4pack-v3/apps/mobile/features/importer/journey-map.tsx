@@ -69,7 +69,7 @@ export function JourneyMap({
   lastMilestone,
 }: {
   route?: string;
-  lastMilestone?: { title: string; location: string } | null;
+  lastMilestone?: { title: string; location: string | null } | null;
 }) {
   const [width, setWidth] = useState(320),
     progress = useRef(new Animated.Value(0)).current;

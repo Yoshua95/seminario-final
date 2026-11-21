@@ -12,7 +12,7 @@ import { homeAction } from "../../lib/journey";
 export default function HomeScreen() {
   const [operation, setOperation] = useState<MobileOperation | null>(null),
     [cargo, setCargo] = useState<MobileCargo | null>(null),
-    [last, setLast] = useState<{ title: string; location: string } | null>(
+    [last, setLast] = useState<{ title: string; location: string | null } | null>(
       null,
     ),
     [loading, setLoading] = useState(true),

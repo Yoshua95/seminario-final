@@ -341,7 +341,7 @@ export async function confirmCargoVolume(
   if (result.error) throw result.error;
   return result.data;
 }
-export async function loadLastMilestone(operationId: string) {
+export async function loadLastMilestone(operationId: string): Promise<{title:string;location:string|null}|null> {
   if (!supabase) return null;
   const r = await supabase
     .from("tracking_events")

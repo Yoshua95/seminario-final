@@ -46,7 +46,7 @@ export function HomeView({
   onTrack: () => void;
   cargo?: MobileCargo | null;
   onOffers?: () => void;
-  lastMilestone?: { title: string; location: string } | null;
+  lastMilestone?: { title: string; location: string | null } | null;
 }) {
   const action = homeAction(operation, cargo);
   const current = action.kind === "offers" ? cargo : operation;
