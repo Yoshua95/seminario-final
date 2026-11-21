@@ -1,0 +1,26 @@
+{
+  "kind": "switch",
+  "base": "https://4pack-candidata-mvp.vercel.app",
+  "title": "B25 Cambio domicilio a retiro",
+  "role": "operator",
+  "other": "delivery_operator",
+  "fee": "110000",
+  "days": "8",
+  "home": false,
+  "before": 4,
+  "otherBefore": 9,
+  "cargoId": "337f7fa0-265b-4f1c-9139-33137c522094",
+  "priceFields": "hidden",
+  "homeOption": false,
+  "myOffer": "Shenzhen, Guangdong, China → Retiro en el deposito del operador en Argentina#LC-10026 · B25 Cambio domicilio a retiroARS $ 110.000,008 díasPresentadaVer detalleDetalle de oferta · LC-10026Cerrar ✕Sellada el 20 de nov de 2026, 21:40 · Revisión 1Entrega en ArgentinaSolo retiro en el depósito del operadorDepósito argentino: Buenos Aires, CABAImportación: $ 110.000,00 · Envío a domicilio: $ 0,00 · Total: $ 110.000,00Precio totalARS $ 110.000,00Plazo estimado8 díasVigente hasta23 de nov de 2026, 18:00Alcance y serviciosTransporte internacionalTransporte internacionalIncluyeTransporte internacionalNo incluyeServicios no seleccionadosCondiciones y documentaciónPagoPago de prueba o garantía según la operación; sin liberación por hitos.SeguroSin seguro incluidoResponsabilidadesOperador: servicios cotizados. Importador: datos y documentación de la carga.Documentos requeridosPacking list · Factura comercialExcepciones y observacionesSin excepciones adicionales.Alternativa de entregaTu habilitación permite cotizar retiro; no incluye entrega nacional.Solicitar datos no cambia el precio ni crea una operación. El envío se cotiza en una nueva revisión.Retirar ofertaReemplazar con nueva revisiónRecepción en ChinaTienda B25 DEMO · Shenzhen · 30 kg / 0.75 m³ declaradosDepósito receptorElegí un depósito activoDeposito ficticio B23 · ShenzhenB24 china operator · ShenzhenCondiciones de recepciónEl importador verá el resumen y las condiciones. La dirección completa se habilita al adjudicar.ModalidadElegí una modalidad habilitadaMarítimoAéreoConsolidadoPlazo estimado (días)Servicios incluidosSe precargan los servicios solicitados para los que tu empresa está habilitada. Las otras opciones requieren habilitación en Perfil empresarial.Buscar serviciosTransporte internacionalManipulación en origen · Sin habilitaciónCoordinación aduanera · Sin habilitaciónManipulación en destino · Sin habilitaciónEntrega nacional · Sin habilitaciónAlmacenamiento · Sin habilitaciónSeguro · Sin habilitaciónServicio integral · Sin habilitaciónOtro · Sin habilitación1 seleccionados: Transporte internacionalEntrega en ArgentinaSolicitada: Retiro en el depósito del operador en ArgentinaDepósito de retiro en ArgentinaElegí un depósito activoB24 argentina operator · Buenos Aires, CABAModalidad que ofrecésSolo retiro en el depósito del operadorPodés cotizar retiro ahora y proponer envío como alternativa desde Mis ofertas. El adicional espera el domicilio del importador.Tarifa de importación (ARS)Moneda contractualAlcance del servicioTransporte internacionalPartimos de tus servicios. Ajustá el alcance a esta carga.Vigencia24 horas3 días7 díasSeguro / coberturaSin seguro incluidoSeguro incluido: detallar cobertura en alcanceOtra coberturaDocumentación requeridaPacking list\nFactura comercial+ Packing list+ Factura comercial+ MSDSExclusiones y condicionesIncluyeTransporte internacionalNo incluyeServicios no seleccionadosCondiciones de pagoPago de prueba o garantía según la operación; sin liberación por hitos.ResponsabilidadesOperador: servicios cotizados. Importador: datos y documentación de la carga.Excepciones y observacionesSin excepciones adicionales.La oferta queda sellada al enviar. La coordinación aduanera no equivale a actuar como despachante habilitado.Guardar borradorRevisar ofertaEsto recibirá el importadorPrecio final $ 0,00. Revisá alcance y condiciones antes de enviar.Depósito argentino de retiro: Buenos Aires, CABAEntrega acordada en ArgentinaImportación: $ 110.000,00Solo retiro en el depósito del operadorRecepción en China · Volver a editarEnviar oferta",
+  "after": 3,
+  "otherAfter": 9,
+  "offer": {
+    "id": "40640011-b348-4d36-90e4-2a5860116445",
+    "total_usd": 110000,
+    "payment_currency": "ARS",
+    "estimated_days": 8
+  },
+  "retry": "PASS",
+  "result": "PASS"
+}

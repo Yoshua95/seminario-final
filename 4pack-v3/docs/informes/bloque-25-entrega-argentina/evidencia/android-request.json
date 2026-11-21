@@ -1,0 +1,31 @@
+{
+  "mode": "request",
+  "cargoId": "eba7b61e-1b57-4c99-a78e-dd31f44fdda9",
+  "originalOfferId": "0866d16f-6543-40b2-a441-cc31530a4539",
+  "metro": false,
+  "depotLocality": "PASS",
+  "pendingAcceptDisabled": "PASS",
+  "request": {
+    "id": "0e4758e2-2d06-4573-967e-3f21df695299",
+    "offer_id": "0866d16f-6543-40b2-a441-cc31530a4539",
+    "cargo_id": "eba7b61e-1b57-4c99-a78e-dd31f44fdda9",
+    "operator_id": "c6df0c84-bfab-40e5-aaca-f458e3ec8d9a",
+    "status": "pending_quote",
+    "address": {
+      "city": "Cordoba",
+      "address": "Domicilio ficticio B25 789",
+      "province": "Córdoba",
+      "postal_code": "5000"
+    }
+  },
+  "originalUnchanged": {
+    "status": "submitted",
+    "total_usd": 100000,
+    "payment_currency": "ARS"
+  },
+  "backendAwardBlocked": {
+    "code": "P0001",
+    "message": "Solicitud de envio pendiente: espera la respuesta o cancela para aceptar retiro"
+  },
+  "result": "PASS"
+}

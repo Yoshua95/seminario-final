@@ -1,0 +1,27 @@
+{
+  "kind": "home",
+  "base": "https://4pack-candidata-mvp.vercel.app",
+  "title": "B25 Domicilio CP obligatorio",
+  "role": "delivery_operator",
+  "other": "operator",
+  "fee": "120000",
+  "delivery": "25000",
+  "days": "9",
+  "home": true,
+  "before": 9,
+  "otherBefore": 3,
+  "cargoId": "7cb3ae4c-5ec0-473f-b844-6bd4a0697934",
+  "priceFields": "hidden",
+  "homeOption": true,
+  "myOffer": "Shenzhen, Guangdong, China → Cordoba, Córdoba, Argentina#LC-10024 · B25 Domicilio CP obligatorioARS $ 145.000,009 díasPresentadaVer detalleDetalle de oferta · LC-10024Cerrar ✕Sellada el 20 de nov de 2026, 21:37 · Revisión 1Entrega en ArgentinaEnvío a domicilioImportación: $ 120.000,00 · Envío a domicilio: $ 25.000,00 · Total: $ 145.000,00Precio totalARS $ 145.000,00Plazo estimado9 díasVigente hasta23 de nov de 2026, 18:00Alcance y serviciosTransporte internacional y entrega nacional en el domicilio declarado de Cordoba.Transporte internacionalEntrega nacionalIncluyeTransporte internacionalEntrega nacionalNo incluyeServicios no seleccionadosCondiciones y documentaciónPagoPago de prueba o garantía según la operación; sin liberación por hitos.SeguroSin seguro incluidoResponsabilidadesOperador: servicios cotizados. Importador: datos y documentación de la carga.Documentos requeridosPacking list · Factura comercialExcepciones y observacionesSin excepciones adicionales.Retirar ofertaReemplazar con nueva revisiónRecepción en ChinaProveedor B25 DEMO · Shenzhen · 25.5 kg / 0.65 m³ declaradosDepósito receptorElegí un depósito activoB24 china delivery_operator · ShenzhenCondiciones de recepciónEl importador verá el resumen y las condiciones. La dirección completa se habilita al adjudicar.ModalidadElegí una modalidad habilitadaMarítimoAéreoConsolidadoPlazo estimado (días)Servicios incluidosSe precargan los servicios solicitados para los que tu empresa está habilitada. Las otras opciones requieren habilitación en Perfil empresarial.Buscar serviciosTransporte internacionalManipulación en origen · Sin habilitaciónCoordinación aduanera · Sin habilitaciónManipulación en destino · Sin habilitaciónEntrega nacionalAlmacenamiento · Sin habilitaciónSeguro · Sin habilitaciónServicio integral · Sin habilitaciónOtro · Sin habilitación2 seleccionados: Transporte internacional · Entrega nacionalEntrega en ArgentinaSolicitada: Envío a domicilio · Córdoba, CordobaConsultar domicilio para cotizar envíoDepósito de retiro en ArgentinaElegí un depósito activoB24 argentina delivery_operator · Buenos Aires, CABAModalidad que ofrecésSolo retiro en el depósito del operadorSolo retiro en el depósito del operador. No realiza envíos dentro de Argentina. El importador deberá aceptarlo expresamente.Tarifa de importación (ARS)Moneda contractualAlcance del servicioTransporte internacional y entrega nacional en el domicilio declarado de Cordoba.Partimos de tus servicios. Ajustá el alcance a esta carga.Vigencia24 horas3 días7 díasSeguro / coberturaSin seguro incluidoSeguro incluido: detallar cobertura en alcanceOtra coberturaDocumentación requeridaPacking list\nFactura comercial+ Packing list+ Factura comercial+ MSDSExclusiones y condicionesIncluyeTransporte internacional\nEntrega nacionalNo incluyeServicios no seleccionadosCondiciones de pagoPago de prueba o garantía según la operación; sin liberación por hitos.ResponsabilidadesOperador: servicios cotizados. Importador: datos y documentación de la carga.Excepciones y observacionesSin excepciones adicionales.La oferta queda sellada al enviar. La coordinación aduanera no equivale a actuar como despachante habilitado.Guardar borradorRevisar ofertaEsto recibirá el importadorPrecio final $ 0,00. Revisá alcance y condiciones antes de enviar.Entrega acordada en ArgentinaImportación: $ 120.000,00Solo retiro en el depósito del operadorNo realiza envíos dentro de Argentina. Requiere aceptación expresa del importador.Recepción en China · Volver a editarEnviar oferta",
+  "after": 8,
+  "otherAfter": 3,
+  "offer": {
+    "id": "1f93a6ec-c9c7-4c6a-9717-cce2c39cefca",
+    "total_usd": 145000,
+    "payment_currency": "ARS",
+    "estimated_days": 9
+  },
+  "retry": "PASS",
+  "result": "PASS"
+}

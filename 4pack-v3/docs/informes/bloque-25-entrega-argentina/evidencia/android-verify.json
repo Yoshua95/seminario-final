@@ -1,0 +1,27 @@
+{
+  "mode": "verify",
+  "cargoId": "eba7b61e-1b57-4c99-a78e-dd31f44fdda9",
+  "originalOfferId": "0866d16f-6543-40b2-a441-cc31530a4539",
+  "metro": false,
+  "visible": [
+    "",
+    "OFERTAS PRIVADAS",
+    "Elegí tu propuesta",
+    "B25 Retiro sin domicilio · Shenzhen, Guangdong, China → Retiro en el deposito del operador en Argentina",
+    "Pago de prueba no disponible; la oferta no fue adjudicada",
+    "PROPUESTA 01",
+    "Oferta retirada",
+    "Oferta retirada",
+    "ARS 100.000",
+    "7 días estimados",
+    "Tarifa de importación: ARS 100.000",
+    "Retiro en el depósito del operador",
+    "Depósito argentino: Buenos Aires, CABA",
+    "Recepción en China · B24 china delivery_operator · Shenzhen, Guangdong",
+    "Recepción en China por envío del remitente. Solo datos ficticios B25.",
+    "Dirección completa disponible después de adjudicar.",
+    "Transporte internacional"
+  ],
+  "payment": "BLOCKED: Pago de prueba no disponible; la oferta no fue adjudicada",
+  "result": "PASS"
+}

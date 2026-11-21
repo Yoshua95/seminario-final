@@ -1,0 +1,42 @@
+{
+  "cargoId": "eba7b61e-1b57-4c99-a78e-dd31f44fdda9",
+  "requestId": "0e4758e2-2d06-4573-967e-3f21df695299",
+  "originalOfferId": "0866d16f-6543-40b2-a441-cc31530a4539",
+  "revisedOfferId": "9550ea6d-1a23-4f79-a8e4-1dbc55a2e190",
+  "offers": [
+    {
+      "id": "0866d16f-6543-40b2-a441-cc31530a4539",
+      "status": "withdrawn",
+      "total_usd": 100000,
+      "payment_currency": "ARS",
+      "estimated_days": 7,
+      "revision": 1,
+      "replaces_offer_id": null
+    },
+    {
+      "id": "9550ea6d-1a23-4f79-a8e4-1dbc55a2e190",
+      "status": "submitted",
+      "total_usd": 125000,
+      "payment_currency": "ARS",
+      "estimated_days": 8,
+      "revision": 2,
+      "replaces_offer_id": "0866d16f-6543-40b2-a441-cc31530a4539"
+    }
+  ],
+  "retry": "PASS",
+  "requestStatus": {
+    "status": "quoted",
+    "revised_offer_id": "9550ea6d-1a23-4f79-a8e4-1dbc55a2e190"
+  },
+  "staleRejected": {
+    "code": "P0001",
+    "message": "Esta cotizacion fue reemplazada; actualiza y revisa la nueva modalidad e importe"
+  },
+  "paymentBlock": {
+    "code": "P0001",
+    "message": "Pago de prueba no disponible; la oferta no fue adjudicada"
+  },
+  "reopenEditor": "PASS",
+  "escapeAndFocus": "PASS",
+  "result": "PASS"
+}

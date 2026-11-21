@@ -1,0 +1,14 @@
+{
+    "version":  "3.0.8",
+    "versionCode":  9,
+    "sha256":  "2bae79a32149bee09ce4321362a7a7d857f990399cbe5796a2cec94a77af06d3",
+    "size":  60864876,
+    "bundleBytes":  2093984,
+    "fixtureMarkers":  "ABSENT",
+    "nativeABIs":  [
+                       "lib/arm64-v8a/libexpo-modules-core.so",
+                       "lib/x86_64/libexpo-modules-core.so"
+                   ],
+    "install":  "UPDATE -r user 12",
+    "metro":  "OFF"
+}

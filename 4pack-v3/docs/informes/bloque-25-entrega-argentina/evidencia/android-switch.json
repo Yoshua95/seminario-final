@@ -1,0 +1,25 @@
+{
+  "kind": "switch",
+  "title": "B25 Cambio domicilio a retiro",
+  "originAddress": "深圳市 Futian · Depósito Ñandú, José 12",
+  "requestedDelivery": "pickup",
+  "metro": false,
+  "unicodeInput": "PASS",
+  "decimalInput": "PASS",
+  "addressFieldsHidden": "PASS",
+  "result": "PUBLISHED",
+  "visible": [
+    "",
+    "OFERTAS PRIVADAS",
+    "Elegí tu propuesta",
+    "B25 Cambio domicilio a retiro · Shenzhen, Guangdong, China → Retiro en el deposito del operador en Argentina",
+    "Todavía no recibiste ofertas. Volvé a actualizar en unos minutos.",
+    "Ver datos de mi carga",
+    "",
+    "Aceptar oferta y pagar",
+    "",
+    "La decisión es tuya. Al aceptar se crea una operación y se abre el checkout de prueba. La aprobación se confirma únicamente desde el backend.",
+    "4PACK · Tu logística, en un solo lugar"
+  ],
+  "unicodeCopy": "PASS"
+}

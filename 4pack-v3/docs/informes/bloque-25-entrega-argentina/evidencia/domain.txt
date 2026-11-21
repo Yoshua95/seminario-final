@@ -1,0 +1,24 @@
+
+> 4pack-platform@3.0.0 test:domain
+> tsc -p tests/tsconfig.json && node --test tests/domain.test.mjs tests/operator.test.mjs tests/quotes.test.mjs
+
+✔ detecta términos HAZMAT con mayúsculas y acentos (0.4552ms)
+✔ no marca una carga general como HAZMAT (0.0791ms)
+✔ calcula la comisión estándar del 2,5 % con dos decimales (0.064ms)
+✔ permite una tasa de comisión configurable (0.0537ms)
+✔ sólo operadores aprobados pueden operar (1.193ms)
+✔ oferta válida, duplicada, vencida, bloqueada y con tarifa inválida (0.2668ms)
+✔ ninguna etapa permite saltar de adjudicada a completada (0.3544ms)
+✔ documentos limitan tamaño, MIME y extensión (0.1505ms)
+✔ reputación deriva de puntuaciones registradas (0.1939ms)
+✔ escrow simulado descuenta comisión sin dinero real (0.1692ms)
+✔ cotización completa exige moneda, conceptos, cobertura y responsabilidades (2.3154ms)
+✔ comparación advierte alcances distintos sin confundir precio o moneda (0.323ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82.1241

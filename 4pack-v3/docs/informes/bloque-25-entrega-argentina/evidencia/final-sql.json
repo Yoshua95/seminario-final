@@ -1,0 +1,42 @@
+[
+  {
+    "final_state": {
+      "requests": [
+        {
+          "id": "0e4758e2-2d06-4573-967e-3f21df695299",
+          "status": "quoted",
+          "offer_id": "0866d16f-6543-40b2-a441-cc31530a4539",
+          "revised_offer_id": "9550ea6d-1a23-4f79-a8e4-1dbc55a2e190"
+        }
+      ],
+      "auth_count": 4,
+      "new_tables": [
+        {
+          "rls": true,
+          "name": "cargo_delivery_addresses",
+          "anon_select": false,
+          "authenticated_delete": false,
+          "authenticated_insert": false,
+          "authenticated_update": false
+        },
+        {
+          "rls": true,
+          "name": "offer_delivery_requests",
+          "anon_select": false,
+          "authenticated_delete": false,
+          "authenticated_insert": false,
+          "authenticated_update": false
+        }
+      ],
+      "cargo_count": 13,
+      "offer_count": 13,
+      "migration_count": 1,
+      "operation_count": 0,
+      "checkout_enabled": false,
+      "private_addresses": 1,
+      "anonymous_definers": 0,
+      "old_cargo_fingerprint": "bb0e9ad6295bec5360e4be6c078d9264",
+      "old_offer_fingerprint": "2a4a766c06c93b5b686e37d4099d51a6"
+    }
+  }
+]

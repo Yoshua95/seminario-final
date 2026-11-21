@@ -1,0 +1,20 @@
+{
+  "deployments": [
+    {
+      "domain": "4pack-candidata-mvp.vercel.app",
+      "id": "dpl_En1RX9RfeV3LieVvEgZWn4wA3ThH",
+      "sourceCommit": "e2d8c28bc55c9d1d76badfcd67ea0ff0b0106b9e",
+      "projectId": "prj_97maq4W852s5VTlo4tgASXhOhbfv",
+      "state": "READY"
+    },
+    {
+      "domain": "seminario-final-five.vercel.app",
+      "id": "dpl_HyRbgPCKD2R4bCVUKAhUeYovnGUH",
+      "sourceCommit": "e3ed41606e20df02c96230a202a06ebfd9898918",
+      "projectId": "prj_7dVApQD3cgyrVflBllqW4unrYAFK",
+      "state": "READY"
+    }
+  ],
+  "regression": "PASS",
+  "result": "PASS"
+}

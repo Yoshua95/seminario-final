@@ -1,0 +1,321 @@
+{
+  "date": "2026-11-20 America/Buenos_Aires",
+  "projectRef": "khtfjogqvtjuxhmzkmue",
+  "branch": "codex/mvp-defense-close",
+  "initialSha": "c8d401fc2cba2ddb9a796001c4e6eb99c3a226b3",
+  "codeSha": "e2d8c28bc55c9d1d76badfcd67ea0ff0b0106b9e",
+  "apkSourceSha": "57d4ce2b51834440093c364bea466048c9e1a498",
+  "migration": "supabase/migrations/20261121002355_argentina_delivery_requests.sql",
+  "recordedVersion": "20261121002355",
+  "sqlSha256": "045bc2383744f56aa3ae1ee967b6f67aa58ba53f161904ea0130f4c1e41ca98c",
+  "publication": "Local documentation only; no Git push. Candidate web code deployed with docs excluded.",
+  "apk": {
+    "version": "3.0.8",
+    "versionCode": 9,
+    "sha256": "2bae79a32149bee09ce4321362a7a7d857f990399cbe5796a2cec94a77af06d3",
+    "size": 60864876,
+    "bundleBytes": 2093984,
+    "fixtureMarkers": "ABSENT",
+    "nativeABIs": [
+      "lib/arm64-v8a/libexpo-modules-core.so",
+      "lib/x86_64/libexpo-modules-core.so"
+    ],
+    "install": "UPDATE -r user 12",
+    "metro": "OFF"
+  },
+  "tests": {
+    "domain": 12,
+    "mvp": 45,
+    "payments": 43,
+    "hazmat": 13,
+    "mobileImporter": 4,
+    "mobileVisual": 2,
+    "chinaOriginHistorical": 8,
+    "originDeliveryHistorical": 9,
+    "deliveryNegotiation": 7,
+    "total": 143
+  },
+  "before": {
+    "cargos": 10,
+    "offers": 9,
+    "operations": 0,
+    "auth": 4
+  },
+  "after": {
+    "cargos": 13,
+    "offers": 13,
+    "operations": 0,
+    "auth": 4
+  },
+  "payment": "BLOCKED: settings false, no MP_TEST_* secrets present",
+  "evidence": [
+    {
+      "path": "evidencia/.gitattributes",
+      "sha256": "fdd701284e9a7a4111cf6f21fae8eb3de58c67c32c35903a72df6281f9fe24f9"
+    },
+    {
+      "path": "evidencia/android-assemble.txt",
+      "sha256": "c550b3a839d3bbeeaa877e4d41744c83c234bef4880f50cf30b90473707808a3"
+    },
+    {
+      "path": "evidencia/android-bundle.txt",
+      "sha256": "fa0328070847524223b281fdca5629e121be66d64c3ba4967eda3ce2f7cc110b"
+    },
+    {
+      "path": "evidencia/android-home.json",
+      "sha256": "b91b533f793de46a229854a4dc63ea766cda54db34567537f329b5f8d59ab371"
+    },
+    {
+      "path": "evidencia/android-pickup.json",
+      "sha256": "b6fe556de208e6913e1ee2836163ef9472c32ae5b5fe9cf48a578a0f21b1ec9a"
+    },
+    {
+      "path": "evidencia/android-read-LC-10004.png",
+      "sha256": "c340774f8c7f7c19c5bef49a993cd40f67aa2a383570f899ea30ecc5d3aad42d"
+    },
+    {
+      "path": "evidencia/android-read-LC-10014.png",
+      "sha256": "e8fa57122d221ea0e1de8f2c6a5fba28d270e29292675a4043b980594d4ed8e3"
+    },
+    {
+      "path": "evidencia/android-read-LC-10024.png",
+      "sha256": "a8fa3328319c4432167a93ab5a40c96082686a87d1836b0b9291952356854a0d"
+    },
+    {
+      "path": "evidencia/android-read-LC-10026.png",
+      "sha256": "374dc020cca2b7bb6a7823a102a6d3679c457d7a89d5c9d73e74e6bf09c52f53"
+    },
+    {
+      "path": "evidencia/android-read.json",
+      "sha256": "4e899f06c014ef2c48066488bee69b909868ab06217ac2e8861fff463b5dfda1"
+    },
+    {
+      "path": "evidencia/android-request.json",
+      "sha256": "99488753d305e56ed08dc73d7aa4169804bd65438533fe440515d67275352c46"
+    },
+    {
+      "path": "evidencia/android-switch.json",
+      "sha256": "81466278679dc43e36e3febc0655caf34a3871266c552ef7b1ca3db64a527a18"
+    },
+    {
+      "path": "evidencia/android-verify.json",
+      "sha256": "4c34194eb8faf093a513244e57c09780fbe2422f16998fbe2bc3bfcbed884065"
+    },
+    {
+      "path": "evidencia/api-checks.json",
+      "sha256": "90c6e4c7ccdd9644ad6165bbe418c9ab21116ff971a9eccb0df64d972fefe0cc"
+    },
+    {
+      "path": "evidencia/apk.json",
+      "sha256": "92cf8bbfeb051972c432d03c6c64413712a34587eff9d4e9b95231645abe95a7"
+    },
+    {
+      "path": "evidencia/china-origin.txt",
+      "sha256": "641f8f6a6e3168a6df2f7ed7cff645c3e0f9b181d67e9a78199e8fd994bbeda8"
+    },
+    {
+      "path": "evidencia/coverage-cordoba.png",
+      "sha256": "ea90b40369993fe9661e9ddf5b324e6e9cea1187895ecfb19b14c80d682b43e6"
+    },
+    {
+      "path": "evidencia/coverage.json",
+      "sha256": "5973ce26bd4601ea0a0890ec0a32ae9b906732990f30a780881408aaf1e6a094"
+    },
+    {
+      "path": "evidencia/delivery-negotiation.txt",
+      "sha256": "ec2b549429ef371ba885f12d319b3c616aeaad3bde3efe4b1ef8a53e7b12ae8b"
+    },
+    {
+      "path": "evidencia/delivery-request-pending-android.png",
+      "sha256": "3acf41be8c730281d27a5203f13b09fcc36b31ccc59a8a41f04531a33298d2b5"
+    },
+    {
+      "path": "evidencia/delivery-revised-my-offers-web.png",
+      "sha256": "ac59c9b5086dbe6e4b0625384a170e4631fdda0cc1651c31aa31e41220f056cd"
+    },
+    {
+      "path": "evidencia/delivery-revision-android.png",
+      "sha256": "07c068f2319eb9d2388c06bbcc8954587c41ca2ba81eb3bc9fdd0da08124e338"
+    },
+    {
+      "path": "evidencia/delivery-revision-payment-blocked-android.png",
+      "sha256": "8d33ee200c3b470b1dda6ddd2a1fbc076d44df8c99c1d1d7fe503577b2a392a7"
+    },
+    {
+      "path": "evidencia/delivery-revision-preview-web.png",
+      "sha256": "be10b10f9dc85d6063ef063913142c4d5dd95e915ee001366e10686eb6ffed17"
+    },
+    {
+      "path": "evidencia/domain.txt",
+      "sha256": "f7a325bc70b9ce032548593c76239854293ad1e5de5cd408aff23fb9c2f2e71b"
+    },
+    {
+      "path": "evidencia/final-sql.json",
+      "sha256": "1d670916a6b5fd472ad71cc04aa8d3fbc5942e786a4f5b708d66ad99446219dc"
+    },
+    {
+      "path": "evidencia/final-verification.json",
+      "sha256": "28e849e1c0738c4a1a49cd44876ae7e06c05c7dc1682a6c5f73c0fc6d201c92e"
+    },
+    {
+      "path": "evidencia/hazmat.txt",
+      "sha256": "6344f7762ebf4fd5ee788e69330b76ca84f53b9b808e81bdbc661f140a7379c4"
+    },
+    {
+      "path": "evidencia/home-bandeja-otro.png",
+      "sha256": "8377f9539e395e0f668f20e6bdac65c51c6d3789460ad8b745ab85073475ee90"
+    },
+    {
+      "path": "evidencia/home-bandeja-propia.png",
+      "sha256": "d49e1bf2e4a82c677b93eeb1fe928aa8f345ea556470e599efb64b94caa51e2e"
+    },
+    {
+      "path": "evidencia/home-cp-obligatorio.png",
+      "sha256": "0830ae34095072fc63667c2f9177f5e85a148574bc42b09751c51cbf9cc034a4"
+    },
+    {
+      "path": "evidencia/home-direccion-copiada.png",
+      "sha256": "e6a3c239f28a11799c07c54cd512deedbd1495e96b840bdaead66d4b63302530"
+    },
+    {
+      "path": "evidencia/home-mis-ofertas.png",
+      "sha256": "b412c070d1a3279d7b6a51a0163cad9c2225f89cf126c49a60ade40a08e60373"
+    },
+    {
+      "path": "evidencia/home-oferta-revision.png",
+      "sha256": "8ce5fec6c3c0a33d76143bde0b69c9bececb3b6fbd03bdd466b7f7773c27f356"
+    },
+    {
+      "path": "evidencia/home-origen.png",
+      "sha256": "bc37ed039901c6ec027d8c47a093f6f1a5431ac448eb7d53a090a0c4896d1d5f"
+    },
+    {
+      "path": "evidencia/home-publicada.png",
+      "sha256": "d7d21a72d49e703565ab3928364fb6b36036d3f162e7ef102a97034f93487579"
+    },
+    {
+      "path": "evidencia/home-revision.png",
+      "sha256": "e3dd6f61acb36e13ec3a1a16d9c202577422faeadebf42bb90f757a6d101d078"
+    },
+    {
+      "path": "evidencia/lint.txt",
+      "sha256": "07cfac946460fcf27a7ec95e588830f4044528d661fc17fb44ee99ce5bd76122"
+    },
+    {
+      "path": "evidencia/mvp.txt",
+      "sha256": "85857ab469c3ee9202cc08d254f0b938bf99a9a060688f87e7dbe32629201d57"
+    },
+    {
+      "path": "evidencia/origin-delivery.txt",
+      "sha256": "0344fb34e277012d3207caff2e08329d06de34c668152b039523095d84bb4c44"
+    },
+    {
+      "path": "evidencia/payments.txt",
+      "sha256": "5196a22d828c71e763a58d1bf066d260e6f7b2e5b6b3cebcb4b1e4199a3e04b9"
+    },
+    {
+      "path": "evidencia/pickup-bandeja-otro.png",
+      "sha256": "51ed538ce6b60c9c30d6bf090aa47a395f3f2a37c3370e41c7c7dd3777c4628f"
+    },
+    {
+      "path": "evidencia/pickup-bandeja-propia.png",
+      "sha256": "d49e1bf2e4a82c677b93eeb1fe928aa8f345ea556470e599efb64b94caa51e2e"
+    },
+    {
+      "path": "evidencia/pickup-depot-android.png",
+      "sha256": "12e9b2020fae8c8b649260c4957a3232596c132846af4fd26105661cd5f64e81"
+    },
+    {
+      "path": "evidencia/pickup-direccion-copiada.png",
+      "sha256": "06407ce6747fb690d618203de2859aec10de361c5e2e1e39710475a22cec6df0"
+    },
+    {
+      "path": "evidencia/pickup-mis-ofertas.png",
+      "sha256": "18602de6444928f69548f4cd55548db46a98576335de17d3828cefe5dd3d2a4e"
+    },
+    {
+      "path": "evidencia/pickup-oferta-revision.png",
+      "sha256": "5aea9faad6d8dd20666035635dcc7c9ac0d100e3711d309d3394869253e77088"
+    },
+    {
+      "path": "evidencia/pickup-origen.png",
+      "sha256": "606219f9d2a6e67979dae8727e2e00a2debd6d51e652403777bae7c17f2f757a"
+    },
+    {
+      "path": "evidencia/pickup-publicada.png",
+      "sha256": "5b3fe6f77a9c1e419ac6d4eb97949a1998a291f95c59f2600add4799396a665d"
+    },
+    {
+      "path": "evidencia/pickup-revision.png",
+      "sha256": "53a2f0b20127d76f872953a07ba475b7ec0fd974ddf21c5344d1d0bdb9d5d12a"
+    },
+    {
+      "path": "evidencia/quote-home.json",
+      "sha256": "f8a6a0414b774c2d40e1361079eca15cd3bb87de4d832094fca817d78505f788"
+    },
+    {
+      "path": "evidencia/quote-pickup.json",
+      "sha256": "076a5907b7a73254fbbf9edac63bcea8e2df8454fc6e05fab518cb9cbd7e3136"
+    },
+    {
+      "path": "evidencia/quote-switch.json",
+      "sha256": "d5f81264b62fd111d117679b93aa3b26e90a4a12759ac5eeafdf5f0d53aae838"
+    },
+    {
+      "path": "evidencia/regression-lc10004-web-final.png",
+      "sha256": "c6008657bbdece9f9ceececff66dcdfd98d7306aae118fa644f309d4fa642a19"
+    },
+    {
+      "path": "evidencia/request-received-web.png",
+      "sha256": "42284b56bf85ec1e7aa03acc1135cc483e4c010befbe3d3efed6a146cc03f9df"
+    },
+    {
+      "path": "evidencia/revision-web.json",
+      "sha256": "a1390bac8f0a6fcb2a5a8bff44e178420b8bd91411c93421832d614bb369232b"
+    },
+    {
+      "path": "evidencia/switch-bandeja-otro.png",
+      "sha256": "dd96db4c3f783ca23c821e1df78b9e1dabf6531917a5d5ca24dc303b10484978"
+    },
+    {
+      "path": "evidencia/switch-bandeja-propia.png",
+      "sha256": "8377f9539e395e0f668f20e6bdac65c51c6d3789460ad8b745ab85073475ee90"
+    },
+    {
+      "path": "evidencia/switch-direccion-copiada.png",
+      "sha256": "8ed51a1925ab438eae96e71ff3364c31e7d4bde429e59f0ab0dd3a938f077a77"
+    },
+    {
+      "path": "evidencia/switch-mis-ofertas.png",
+      "sha256": "013412e4c501830b412c4380f6ad8d813729850a65090ca5d218a3d242d15ea2"
+    },
+    {
+      "path": "evidencia/switch-oferta-revision.png",
+      "sha256": "02da80746e849d9711133100769800d078e6c99ab27818853cd584b2fc96389f"
+    },
+    {
+      "path": "evidencia/switch-origen.png",
+      "sha256": "ebe355dfd02994655c783c1d2c24f3538e3ef15ae9f7f5e60a2011d2731c685b"
+    },
+    {
+      "path": "evidencia/switch-publicada.png",
+      "sha256": "a83c111da07e9da87f2b4a1f5ec2eebd6c0b295b19813492dbf24b1767f94072"
+    },
+    {
+      "path": "evidencia/switch-revision.png",
+      "sha256": "a3aa8bb52bedd3eca9053f83ab59cf8ed2438940f72321f6b278deae0f280a9f"
+    },
+    {
+      "path": "evidencia/typecheck.txt",
+      "sha256": "e06111d03ede565953f952c4af5b50e59e89f1a000158b8d91e36bbb17e0c052"
+    },
+    {
+      "path": "evidencia/web-build-final.txt",
+      "sha256": "6207e84968403733adcb27091d3460e22b55a0e7388b7ff8c355a643bec3f514"
+    },
+    {
+      "path": "evidencia/web-build.txt",
+      "sha256": "451ad0032775a25db7ff59a75b931a9b9597025f02d515355165bd7ebbe82049"
+    }
+  ]
+}

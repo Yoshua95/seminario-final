@@ -1,0 +1,26 @@
+{
+  "kind": "pickup",
+  "base": "https://4pack-candidata-mvp.vercel.app",
+  "title": "B25 Retiro sin domicilio",
+  "role": "delivery_operator",
+  "other": "operator",
+  "fee": "100000",
+  "days": "7",
+  "home": false,
+  "before": 9,
+  "otherBefore": 2,
+  "cargoId": "eba7b61e-1b57-4c99-a78e-dd31f44fdda9",
+  "priceFields": "hidden",
+  "homeOption": false,
+  "myOffer": "Shenzhen, Guangdong, China → Retiro en el deposito del operador en Argentina#LC-10022 · B25 Retiro sin domicilioARS $ 100.000,007 díasPresentadaVer detalleDetalle de oferta · LC-10022Cerrar ✕Sellada el 20 de nov de 2026, 21:33 · Revisión 1Entrega en ArgentinaSolo retiro en el depósito del operadorImportación: $ 100.000,00 · Envío a domicilio: $ 0,00 · Total: $ 100.000,00Precio totalARS $ 100.000,00Plazo estimado7 díasVigente hasta23 de nov de 2026, 18:00Alcance y serviciosTransporte internacionalTransporte internacionalIncluyeTransporte internacionalNo incluyeServicios no seleccionadosCondiciones y documentaciónPagoPago de prueba o garantía según la operación; sin liberación por hitos.SeguroSin seguro incluidoResponsabilidadesOperador: servicios cotizados. Importador: datos y documentación de la carga.Documentos requeridosPacking list · Factura comercialExcepciones y observacionesSin excepciones adicionales.Alternativa de entregaProponer envío como alternativaSolicitar datos no cambia el precio ni crea una operación. El envío se cotiza en una nueva revisión.Retirar ofertaReemplazar con nueva revisiónRecepción en ChinaAgente B25 DEMO · Shenzhen · 20.5 kg / 0.45 m³ declaradosDepósito receptorElegí un depósito activoB24 china delivery_operator · ShenzhenCondiciones de recepciónEl importador verá el resumen y las condiciones. La dirección completa se habilita al adjudicar.ModalidadElegí una modalidad habilitadaMarítimoAéreoConsolidadoPlazo estimado (días)Servicios incluidosSe precargan los servicios solicitados para los que tu empresa está habilitada. Las otras opciones requieren habilitación en Perfil empresarial.Buscar serviciosTransporte internacionalManipulación en origen · Sin habilitaciónCoordinación aduanera · Sin habilitaciónManipulación en destino · Sin habilitaciónEntrega nacionalAlmacenamiento · Sin habilitaciónSeguro · Sin habilitaciónServicio integral · Sin habilitaciónOtro · Sin habilitación1 seleccionados: Transporte internacionalEntrega en ArgentinaSolicitada: Retiro en el depósito del operador en ArgentinaDepósito de retiro en ArgentinaElegí un depósito activoB24 argentina delivery_operator · Buenos Aires, CABAModalidad que ofrecésSolo retiro en el depósito del operadorPodés cotizar retiro ahora y proponer envío como alternativa desde Mis ofertas. El adicional espera el domicilio del importador.Tarifa de importación (ARS)Moneda contractualAlcance del servicioTransporte internacionalPartimos de tus servicios. Ajustá el alcance a esta carga.Vigencia24 horas3 días7 díasSeguro / coberturaSin seguro incluidoSeguro incluido: detallar cobertura en alcanceOtra coberturaDocumentación requeridaPacking list\nFactura comercial+ Packing list+ Factura comercial+ MSDSExclusiones y condicionesIncluyeTransporte internacionalNo incluyeServicios no seleccionadosCondiciones de pagoPago de prueba o garantía según la operación; sin liberación por hitos.ResponsabilidadesOperador: servicios cotizados. Importador: datos y documentación de la carga.Excepciones y observacionesSin excepciones adicionales.La oferta queda sellada al enviar. La coordinación aduanera no equivale a actuar como despachante habilitado.Guardar borradorRevisar ofertaEsto recibirá el importadorPrecio final $ 0,00. Revisá alcance y condiciones antes de enviar.Entrega acordada en ArgentinaImportación: $ 100.000,00Solo retiro en el depósito del operadorRecepción en China · Volver a editarEnviar oferta",
+  "after": 8,
+  "otherAfter": 2,
+  "offer": {
+    "id": "0866d16f-6543-40b2-a441-cc31530a4539",
+    "total_usd": 100000,
+    "payment_currency": "ARS",
+    "estimated_days": 7
+  },
+  "retry": "PASS",
+  "result": "PASS"
+}

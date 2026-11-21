@@ -1,0 +1,74 @@
+
+> 4pack-platform@3.0.0 build:web
+> npm run build --workspace=@4pack/web
+
+
+> @4pack/web@3.0.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 106ms
+- Experiments (use with caution):
+  · serverActions
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1316ms
+  Running TypeScript ...
+  Finished TypeScript in 3.2s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/20) ...
+  Generating static pages using 15 workers (5/20)
+  Generating static pages using 15 workers (10/20)
+  Generating static pages using 15 workers (15/20)
+✓ Generating static pages using 15 workers (20/20) in 366ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ○ /acceso
+├ ƒ /admin
+├ ○ /admin/acceso
+├ ƒ /admin/archivos
+├ ○ /admin/capacidad
+├ ƒ /admin/importadores
+├ ƒ /admin/operaciones
+├ ƒ /admin/operadores
+├ ƒ /admin/operadores/comercial
+├ ƒ /admin/perfil
+├ ƒ /admin/reclamos
+├ ƒ /cargas/nueva
+├ ƒ /demo/acceso
+├ ƒ /demo/admin
+├ ○ /demo/admin/capacidad
+├ ƒ /demo/admin/importadores
+├ ƒ /demo/admin/operaciones
+├ ƒ /demo/admin/operadores
+├ ƒ /demo/admin/perfil
+├ ƒ /demo/admin/reclamos
+├ ƒ /demo/documentos/[id]
+├ ƒ /demo/importador/[[...path]]
+├ ƒ /demo/multirole/documentos/[id]
+├ ƒ /demo/operador/[section]/[[...id]]
+├ ƒ /demo/operadores
+├ ƒ /demo/operadores/[id]
+├ ƒ /documentos
+├ ○ /empresa/registro
+├ ƒ /ofertas
+├ ƒ /ofertas/[cargoId]
+├ ƒ /ofertas/nueva
+├ ƒ /operaciones
+├ ƒ /operaciones/[operationId]
+├ ○ /operador
+├ ƒ /operador/[section]/[[...id]]
+├ ƒ /operadores
+├ ƒ /operadores/[id]
+├ ƒ /pagos/retorno
+└ ƒ /perfil
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

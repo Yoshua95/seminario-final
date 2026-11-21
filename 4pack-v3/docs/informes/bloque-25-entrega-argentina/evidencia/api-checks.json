@@ -1,0 +1,49 @@
+{
+  "projectRef": "khtfjogqvtjuxhmzkmue",
+  "cases": [
+    {
+      "id": "eba7b61e-1b57-4c99-a78e-dd31f44fdda9",
+      "publicCode": "LC-10022",
+      "title": "B25 Retiro sin domicilio",
+      "destination": "Retiro en el deposito del operador en Argentina",
+      "planDestination": {
+        "delivery_mode": "pickup"
+      }
+    },
+    {
+      "id": "337f7fa0-265b-4f1c-9139-33137c522094",
+      "publicCode": "LC-10026",
+      "title": "B25 Cambio domicilio a retiro",
+      "destination": "Retiro en el deposito del operador en Argentina",
+      "planDestination": {
+        "delivery_mode": "pickup"
+      }
+    },
+    {
+      "id": "7cb3ae4c-5ec0-473f-b844-6bd4a0697934",
+      "publicCode": "LC-10024",
+      "title": "B25 Domicilio CP obligatorio",
+      "destination": "Cordoba, Córdoba, Argentina",
+      "planDestination": {
+        "city": "Cordoba",
+        "province": "Córdoba",
+        "delivery_mode": "home"
+      }
+    }
+  ],
+  "missingPostal": {
+    "code": "P0001",
+    "message": "Completa un codigo postal valido para la entrega",
+    "noCargoCreated": true
+  },
+  "addressPrivacy": "PASS",
+  "unlicensedHomeRejected": {
+    "code": "P0001",
+    "message": "No puedes ofrecer domicilio para esta direccion: verifica habilitacion, cobertura y confirmacion; puedes cotizar retiro",
+    "noOfferCreated": true
+  },
+  "targetedAddressPrivacy": "PASS",
+  "legacyLC10004": "PASS",
+  "operationCount": 0,
+  "result": "PASS"
+}
