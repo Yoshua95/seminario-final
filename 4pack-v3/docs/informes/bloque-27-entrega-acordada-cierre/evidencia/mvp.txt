@@ -1,0 +1,58 @@
+
+> 4pack-platform@3.0.0 test:mvp
+> node --test tests/mvp-nonfinancial.test.mjs tests/mvp-provider.test.mjs tests/mvp-payment-http.test.mjs tests/operation-work.test.mjs tests/admin-contract-task.test.mjs tests/operator-delivery.test.mjs tests/operator-quote-authorization.test.mjs
+
+✔ sin contrato requiere revisión sin lanzar TypeError (1.2916ms)
+✔ snapshot SQL/JSON nulo requiere revisión sin lanzar TypeError (0.4743ms)
+✔ quote nulo requiere revisión sin lanzar TypeError (0.2464ms)
+✔ términos incompletos requiere revisión sin lanzar TypeError (0.1855ms)
+✔ contrato completo conserva la tarea documental y su responsable (0.9547ms)
+✔ sin contrato preserva las tareas conocidas de entrega, pago, reclamo y cierre (0.5533ms)
+✔ compatibilidad reconoce ciudad y país declarados sin coincidencias parciales (1622.1375ms)
+✔ LC-10004 reconoce país sin coma sin coincidencias parciales (0.8735ms)
+✔ anon no ejecuta APIs definer; authenticated y servicio conservan sus permisos legítimos (6.399ms)
+✔ CUIT exige checksum y la habilitación tiene una sola decisión y alcance (16.7126ms)
+✔ LC-10004 es compatible solo con país, servicio y modalidad autorizados (8.385ms)
+✔ oferta ARS sin capital se publica sin cupo ni reserva monetaria (29.4331ms)
+✔ servicio incompatible se rechaza sin guardar; corregir y repetir guarda una sola oferta (9.4604ms)
+✔ rechaza USD, ruta incompatible y permiso directo para insertar ofertas (10.8719ms)
+✔ retirar es idempotente y una oferta retirada o vencida no se adjudica (20.463ms)
+✔ roles ajenos no deciden habilitaciones ni adjudican, archivos históricos siguen presentes (7.6872ms)
+✔ pago local verificado repetido no duplica; packing list tiene responsable; entrega libera una sola vez (68.3833ms)
+✔ reclamo pausa liberacion aunque importador confirme entrega; resolucion auditada libera y es idempotente (49.3426ms)
+✔ una resolucion de reintegro en prueba no genera saldo disponible ni permite resolver desde otro rol (26.4997ms)
+✔ sesion, propietario y cuerpo estricto se validan antes del proveedor (18.1234ms)
+✔ creacion apagada conserva la preferencia existente sin POST al proveedor (0.8839ms)
+{"event":"mp_mvp_diagnostic","stage":"provider.merchant_orders.123456789","code":"LINKED_TEST_EVIDENCE_MISMATCH","storage_code":null}
+✔ vinculo discordante bloquea la RPC y dos sync correctos conservan un solo pago (9.238ms)
+✔ webhook sin HMAC no consulta; notificacion firmada repetida consulta API y no duplica pago (8.7135ms)
+✔ preferencia registrada, vendedor y orden coinciden; conserva señal proveedor y clasificación separadas (11.9645ms)
+✔ discrepancia bloquea cualquier escritura: vendedor (2.0624ms)
+✔ discrepancia bloquea cualquier escritura: comprador (1.3805ms)
+✔ discrepancia bloquea cualquier escritura: referencia (0.8248ms)
+✔ discrepancia bloquea cualquier escritura: importe (0.7383ms)
+✔ discrepancia bloquea cualquier escritura: moneda (0.599ms)
+✔ discrepancia bloquea cualquier escritura: orden/preferencia (0.6455ms)
+✔ discrepancia bloquea cualquier escritura: test seller (0.7882ms)
+✔ HMAC válido admite reenvío idempotente; firma alterada, ID diferente y firma vieja no autentican (3.0721ms)
+✔ packing list tiene el mismo responsable en Android, operador y admin (0.7778ms)
+✔ entrega sin evidencia no invita a confirmar y el reclamo tiene prioridad (0.1352ms)
+✔ retorno sin confirmacion backend conserva Continuar pago; cierre distingue liberacion (0.1803ms)
+✔ disponible requiere operación completada, garantía liberada y movimiento registrado; nunca suma cobro bruto (1.1748ms)
+✔ USD y operaciones sin cierre no generan disponible ARS (0.1179ms)
+✔ no inventa Aduana a partir de la fase de la operación (0.3957ms)
+✔ documento faltante del importador tiene responsable y acción de chat; revisión pendiente no se da por aprobada (0.2412ms)
+✔ etapa completada y sin tarea queda verde; controversia exige administración (0.1004ms)
+✔ estado pago no verificado no se infiere de una garantía simulada (0.0834ms)
+✔ LC-10004 precarga air y solo el servicio solicitado y autorizado (0.838ms)
+✔ un borrador incompatible no se reescribe silenciosamente y exige quitar el servicio (0.8785ms)
+✔ modalidad incompatible y falta de habilitación fallan de forma recuperable (0.2052ms)
+✔ rechazo real del backend conserva el control y explica cómo corregir o actualizar (0.1818ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2053.9903

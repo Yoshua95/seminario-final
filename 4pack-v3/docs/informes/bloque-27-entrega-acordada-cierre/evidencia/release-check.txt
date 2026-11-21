@@ -1,0 +1,5 @@
+
+> 4pack-platform@3.0.0 check:mobile:release
+> node scripts/check-mobile-visual-release.mjs
+
+Entrega Android: 1 bundles/mapas revisados; fixtures visuales ausentes.

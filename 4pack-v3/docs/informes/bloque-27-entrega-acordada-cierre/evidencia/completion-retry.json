@@ -1,0 +1,24 @@
+{
+  "retryError": null,
+  "confirmations": 1,
+  "ratings": [
+    {
+      "id": "0062fde6-1e9b-4a5f-963a-43e3bd692e8a",
+      "score": 5,
+      "author_id": "18d2b021-5f3d-4a3a-b9f3-84a9bbb4add9"
+    }
+  ],
+  "protection": [
+    {
+      "operation_id": "03df5eb0-78d5-41f9-9617-67d3bab0f7df",
+      "provider_payment_id": "189754176563",
+      "state": "released_test",
+      "amount": 125000,
+      "commission": 3125,
+      "currency": "ARS",
+      "updated_at": "2026-11-21T04:00:00.73837+00:00",
+      "released_at": "2026-11-21T04:00:00.73837+00:00",
+      "decision_id": null
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "metro": false,
+  "cases": [
+    {
+      "code": "LC-10026",
+      "id": "337f7fa0-265b-4f1c-9139-33137c522094",
+      "title": "B25 Cambio domicilio a retiro",
+      "amount": "ARS 110.000",
+      "visible": [
+        "",
+        "OFERTAS PRIVADAS",
+        "Elegí tu propuesta",
+        "B25 Cambio domicilio a retiro · Shenzhen, Guangdong, China → Retiro en el deposito del operador en Argentina",
+        "PROPUESTA 01",
+        "Oferta vigente",
+        "ARS 110.000",
+        "8 días estimados",
+        "Tarifa de importación: ARS 110.000",
+        "Retiro en el depósito del operador",
+        "Depósito argentino: Buenos Aires, CABA",
+        "Recepción en China · B24 china operator · Shenzhen, Guangdong",
+        "Recepción en China por envío del remitente. Solo datos ficticios B25.",
+        "Dirección completa disponible después de adjudicar.",
+        "Transporte internacional",
+        "Ver inclusiones y condiciones",
+        "",
+        "Seleccionar propuesta",
+        "",
+        "Este operador cotiza solo retiro; no está habilitado para entrega nacional."
+      ],
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS"
+}

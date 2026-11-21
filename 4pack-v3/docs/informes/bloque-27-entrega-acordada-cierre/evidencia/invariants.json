@@ -1,0 +1,69 @@
+{
+  "presentationOnly": {
+    "operations": true,
+    "operation_destination_terms": true,
+    "operation_contract_snapshots": true,
+    "mp_test_payments": true,
+    "mp_test_checkouts": true,
+    "payment_guarantees": true,
+    "test_operation_protection": true,
+    "operation_delivery_confirmations": true,
+    "tracking_events": true,
+    "documents": true,
+    "china_operation_coordination": true,
+    "operation_capacity_reservations": true,
+    "cargo_requests": true,
+    "offers": true
+  },
+  "afterDemo": {
+    "agreementUnchanged": true,
+    "contractUnchanged": true,
+    "offerUnchanged": true,
+    "paymentUnchanged": true,
+    "checkoutUnchanged": true
+  },
+  "final": {
+    "operationId": "03df5eb0-78d5-41f9-9617-67d3bab0f7df",
+    "phase": "completed",
+    "mode": "home",
+    "amount": 125000,
+    "currency": "ARS",
+    "paymentId": "189754176563",
+    "paymentStatus": "approved",
+    "protection": {
+      "operation_id": "03df5eb0-78d5-41f9-9617-67d3bab0f7df",
+      "provider_payment_id": "189754176563",
+      "state": "released_test",
+      "amount": 125000,
+      "commission": 3125,
+      "currency": "ARS",
+      "updated_at": "2026-11-21T04:00:00.73837+00:00",
+      "released_at": "2026-11-21T04:00:00.73837+00:00",
+      "decision_id": null
+    },
+    "documents": [
+      {
+        "id": "2a752366-6cf1-48c2-9e1b-5ff89eb94bc6",
+        "type": "Packing list",
+        "name": "B27-packing.pdf",
+        "status": "pending",
+        "uploadedBy": "18d2b021-5f3d-4a3a-b9f3-84a9bbb4add9"
+      },
+      {
+        "id": "4118078d-23b5-4c43-b5b5-a85a922767e3",
+        "type": "Factura comercial",
+        "name": "B27-invoice.pdf",
+        "status": "pending",
+        "uploadedBy": "18d2b021-5f3d-4a3a-b9f3-84a9bbb4add9"
+      },
+      {
+        "id": "6571d350-01e5-4ddf-998a-147b4ea49107",
+        "type": "Constancia de entrega",
+        "name": "B27-delivery.pdf",
+        "status": "pending",
+        "uploadedBy": "c6df0c84-bfab-40e5-aaca-f458e3ec8d9a"
+      }
+    ],
+    "chinaState": "received_in_china"
+  }
+}

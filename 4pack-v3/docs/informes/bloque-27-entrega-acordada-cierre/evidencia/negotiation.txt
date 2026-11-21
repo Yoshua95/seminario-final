@@ -1,0 +1,19 @@
+
+> 4pack-platform@3.0.0 test:delivery-negotiation
+> node --test tests/delivery-negotiation.test.mjs
+
+✔ retiro sin domicilio y cambio desde envio excluyen los cuatro campos; mensajes por campo (1621.8828ms)
+✔ domicilio completo separado del catalogo; solo importador y operador habilitado cotizando pueden leerlo (23.3842ms)
+✔ retiro muestra localidad del deposito y operador sin habilitacion no puede cotizar envio (17.8292ms)
+✔ solicitud Cordoba a operador de CABA no modifica oferta, no genera operacion ni pago y es privada/idempotente (16.3768ms)
+✔ alternativa del operador espera domicilio, luego revision sellada invalida oferta anterior y usa total servidor (41.9865ms)
+✔ cancelar o rechazar permite aceptar retiro original; no se cobra adicional solicitado (43.1307ms)
+✔ historial B24 mantiene plan, contrato y oferta aceptada; funciones privadas no ejecutables anon (3.568ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1911.1065

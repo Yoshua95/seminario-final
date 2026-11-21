@@ -1,0 +1,15 @@
+
+> 4pack-platform@3.0.0 test:delivery:presentation
+> node --test tests/delivery-presentation.test.mjs
+
+✔ OP-1002: acuerdo home prevalece sobre pedido original de retiro sin modificar datos (1.0133ms)
+✔ retiro usa localidad del deposito, no domicilio original del importador (0.1666ms)
+✔ historicos sin acuerdo mantienen ruta exacta; acuerdo incompleto no inventa destino (0.3825ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.5711

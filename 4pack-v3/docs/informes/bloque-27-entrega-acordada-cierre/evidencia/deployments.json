@@ -1,0 +1,18 @@
+[
+  {
+    "kind": "candidate",
+    "domain": "4pack-candidata-mvp.vercel.app",
+    "id": "dpl_HTbfxeUMNGDcYbjnsLenqfrDi9KN",
+    "projectId": "prj_97maq4W852s5VTlo4tgASXhOhbfv",
+    "state": "READY",
+    "sourceCommit": "7bcb9cf5c7cc3758f294d577624645d3dbe13c61"
+  },
+  {
+    "kind": "defense",
+    "domain": "seminario-final-five.vercel.app",
+    "id": "dpl_HyRbgPCKD2R4bCVUKAhUeYovnGUH",
+    "projectId": "prj_7dVApQD3cgyrVflBllqW4unrYAFK",
+    "state": "READY",
+    "sourceCommit": "e3ed41606e20df02c96230a202a06ebfd9898918"
+  }
+]

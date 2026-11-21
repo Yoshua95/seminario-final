@@ -1,0 +1,8 @@
+
+> 4pack-platform@3.0.0 lint
+> npm run lint --workspaces --if-present
+
+
+> @4pack/web@3.0.0 lint
+> eslint .
+

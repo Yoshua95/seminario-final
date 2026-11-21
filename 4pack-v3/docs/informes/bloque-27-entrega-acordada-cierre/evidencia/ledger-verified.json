@@ -1,0 +1,17 @@
+[
+  {
+    "checkout_enabled": false,
+    "checkout_count": 1,
+    "payment_count": 1,
+    "confirmations": 1,
+    "ledger": [
+      {
+        "kind": "release",
+        "amount": 121875,
+        "currency": "ARS",
+        "event_key": "release:03df5eb0-78d5-41f9-9617-67d3bab0f7df"
+      }
+    ],
+    "capacity_reservations": 0
+  }
+]

@@ -1,0 +1,18 @@
+
+> 4pack-platform@3.0.0 test:mobile:journey
+> node --test tests/mobile-journey.test.mjs
+
+✔ mapa aproxima solo ciudades reconocibles y no inventa posiciones (1.0504ms)
+✔ regresión OP-1002: hito Oferta adjudicada con location null no cierra Inicio (0.1965ms)
+✔ mapa descarta datos ausentes o malformados sin inventar ubicaciones (0.2231ms)
+✔ Inicio conserva una acción real sin ruta ni carga (0.6948ms)
+✔ carga pendiente permite comparar; operación activa lleva al seguimiento (0.2504ms)
+✔ categorías incluyen Otro sin alterar ARS ni la moneda del FOB (0.2104ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 535.3356

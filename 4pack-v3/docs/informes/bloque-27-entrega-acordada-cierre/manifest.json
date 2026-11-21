@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-21 America/Buenos_Aires",
+  "branch": "codex/mvp-defense-close",
+  "initialSha": "e05087149d69f6460ffd657eef61d1dad0ecaa70",
+  "codeSha": "7bcb9cf5c7cc3758f294d577624645d3dbe13c61",
+  "candidate": "khtfjogqvtjuxhmzkmue",
+  "operationId": "03df5eb0-78d5-41f9-9617-67d3bab0f7df",
+  "apk": {
+    "version": "3.0.10",
+    "versionCode": 11,
+    "sha256": "2834cb0251cb6eb20eed94c52833890f5cf4a148d2959e32121e4ede24f658e9",
+    "bytes": 60866280,
+    "path": "C:\\Users\\Asus Tuf\\Documents\\4PACK\\4pack-v3\\.4pack-demo\\block27\\4PACK-Candidata-3.0.10.apk"
+  },
+  "tests": {
+    "presentation": 3,
+    "mobileJourney": 6,
+    "originDelivery": 9,
+    "deliveryNegotiation": 7,
+    "mvp": 45,
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "bundle": "PASS",
+    "assemble": "PASS"
+  },
+  "checkout": {
+    "databaseEnabled": false,
+    "functionEnabled": false,
+    "secretVerifiedByDigest": true
+  },
+  "evidence": [
+    {
+      "path": "evidencia/android-final.json",
+      "sha256": "6e23986eb18f405e98d831193cc9a32f1cdd431697f8d4b24e10b104933fea7b"
+    },
+    {
+      "path": "evidencia/android-read-LC-10026.png",
+      "sha256": "f29d3aaa3079f8fec1757ffe035f7a48ca8851df22c4bb8ef0f96e43a32b6c0f"
+    },
+    {
+      "path": "evidencia/android-read.json",
+      "sha256": "a359cd527ba7487824a07b7dde6dd4e45f026c1b451e198fd1ccfbca49c11fae"
+    },
+    {
+      "path": "evidencia/android-verification.json",
+      "sha256": "9fb32bc0f11aa78d9480d97ef111a81376b77108fc5a184e439b0c4e3dca7971"
+    },
+    {
+      "path": "evidencia/approved-home-delivery.png",
+      "sha256": "0d4842ad323390f0e4f59b068dd9f80ad30cf838d01c5838262384c149788d62"
+    },
+    {
+      "path": "evidencia/assemble.txt",
+      "sha256": "d15c86ae678c3264c10915a3b36130866e95884c1ee577f540860d0db881a7c7"
+    },
+    {
+      "path": "evidencia/bundle.txt",
+      "sha256": "331a432392fc9ad8eebb59a6fdd3dd33bbb9846b6fffefea7b0ebbc84adde0e6"
+    },
+    {
+      "path": "evidencia/completion-retry.json",
+      "sha256": "d2ba539880c737e1b6a7665a757c1243c3532b4a66d4a384fc412e675d936074"
+    },
+    {
+      "path": "evidencia/delivery-confirmation-dialog.png",
+      "sha256": "0418d63f4600a7107232f0ebe089a5bc7db696b0e1b7ff7fb17f4a447f45008e"
+    },
+    {
+      "path": "evidencia/delivery-confirmed-android.png",
+      "sha256": "b6ad99e8396cf680d11dba3124a884cc811495a2e4a5f0fa68155818f14260f0"
+    },
+    {
+      "path": "evidencia/deployments.json",
+      "sha256": "a78934710be4901376eb70dad60eb1010b4ecf82a9a1dc4d3e641cc38e494c04"
+    },
+    {
+      "path": "evidencia/home-after-back.png",
+      "sha256": "259331e2c19f04b18f91a564f6d7e759666c464d9d64a95c8861de4a0cb534f4"
+    },
+    {
+      "path": "evidencia/invariants.json",
+      "sha256": "c219f393bfea7ba35ac973cf956b1dc927ab8797baddc08b1f76911d0e2a6dde"
+    },
+    {
+      "path": "evidencia/journey.txt",
+      "sha256": "e5e69106c438ee44ad80a5ba4a07155e58ed895422cd08c03b1ce1a715fa1b20"
+    },
+    {
+      "path": "evidencia/ledger-verified.json",
+      "sha256": "c052caf50e5a4c23e6fbacc7fa0696f5676e5ba186c863fa9ea843f4c29abdc9"
+    },
+    {
+      "path": "evidencia/lint.txt",
+      "sha256": "24de728ed2d6db9cb01a15fe6ee58230ec6e700b9be670675b3131b02b256314"
+    },
+    {
+      "path": "evidencia/milestone-rejected-before-ready.png",
+      "sha256": "c1f579f3cf054ae4a72dfba6a130227eb8216618a59b2dd9c36a91f4440ba5ff"
+    },
+    {
+      "path": "evidencia/mvp.txt",
+      "sha256": "8954c9800b59be545c36feee804e4188d69feee5c9a78bf70999c25dcda16cec"
+    },
+    {
+      "path": "evidencia/negotiation.txt",
+      "sha256": "18678be18820a379f675725bcbe0484570e2d95794ba5d0fe7028b777838e8fa"
+    },
+    {
+      "path": "evidencia/origin-delivery.txt",
+      "sha256": "75594aac9650757442308ef24d2684aee88f33d9a9f25f54c02aeb690f621085"
+    },
+    {
+      "path": "evidencia/presentation.txt",
+      "sha256": "ab5cdfb38aa8a48232304799b52a05e91dbaa0afdc941c6f2665d124de8b8080"
+    },
+    {
+      "path": "evidencia/release-check.txt",
+      "sha256": "7285cf812682713c1ee682e112d2522a58fbab01b5db2080fa12eb06e50d2d43"
+    },
+    {
+      "path": "evidencia/tracking-final-approved.png",
+      "sha256": "231ba0aa2ac7e2f411787d2c9594b8607c1277720c5f16a628a3bc691ab03c61"
+    },
+    {
+      "path": "evidencia/tracking-final-header.png",
+      "sha256": "507a930ec099d4ed3aba6951256f27b413eb1f0c3183678505c09c0e164a9be3"
+    },
+    {
+      "path": "evidencia/tracking-home-agreement.png",
+      "sha256": "5840723ca92b6c0708e9956b8f42bffd65d758c2266a53a641f5242d4877d2a0"
+    },
+    {
+      "path": "evidencia/typecheck.txt",
+      "sha256": "d7c1fc8226fbe53bc2cccd526fe061f1f4b6b8500679c0d0df2989acef743e97"
+    },
+    {
+      "path": "evidencia/web-collections.png",
+      "sha256": "5509f61f1a54cb8af9e1b631bce47139bf4a753da43d4300664653976ecc27e3"
+    },
+    {
+      "path": "evidencia/web-inspect.png",
+      "sha256": "ca8034cd1802d77dffc5851476b16a2f65ccfdf0745f71e6233493b7bb5b5c73"
+    },
+    {
+      "path": "evidencia/web-milestone.png",
+      "sha256": "583aeaf81c33aca05a0f81e617e95d18076f5385a16ed242a4259ec7bb9a0a4d"
+    },
+    {
+      "path": "evidencia/web-receive.png",
+      "sha256": "f2e0c685be0a64f6a40fffe033efc3f0caf79973a9c8d21ec1cfb787642b7819"
+    }
+  ]
+}
