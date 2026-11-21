@@ -27,6 +27,7 @@ import { JourneyMap } from "./journey-map";
 import {ChinaOperationCard} from "./china-operation";
 import {ArgentinaDeliveryCard} from "./argentina-delivery";
 import {AddressCopy} from "./address-copy";
+import {OfferDeliveryRequestCard} from "./offer-delivery-request";
 import { homeAction, categories } from "../../lib/journey";
 export function HomeView({
   operation,
@@ -444,6 +445,7 @@ export function OffersView({
     [details, setDetails] = useState<string | null>(null);
   const [acceptPickupOnly,setAcceptPickupOnly]=useState(false);
   const selectedDestination=offers.find(o=>o.id===selected)?.chinaReceipt?.destination;
+  const selectedOffer=offers.find(o=>o.id===selected);
   const [selectedVolume, setSelectedVolume] = useState<{
     id: string;
     volumeM3: number;
@@ -524,7 +526,7 @@ export function OffersView({
                 {o.currency} {o.amount.toLocaleString("es-AR")}
               </Copy>
               <Copy>{o.days} días estimados</Copy>
-              {o.chinaReceipt?.destination&&<><Copy>Tarifa de importación: ARS {Number(o.chinaReceipt.destination.import_fee).toLocaleString("es-AR")}</Copy>{o.chinaReceipt.destination.agreed_mode==="home"?<Copy>Envío a domicilio en Argentina: ARS {Number(o.chinaReceipt.destination.delivery_fee).toLocaleString("es-AR")}</Copy>:<Copy>Solo retiro en el depósito del operador</Copy>}{o.chinaReceipt.destination.acceptance_required&&<Copy style={{color:colors.yellow}}>No realiza envíos dentro de Argentina</Copy>}</>}
+              {o.chinaReceipt?.destination&&<><Copy>Tarifa de importación: ARS {Number(o.chinaReceipt.destination.import_fee).toLocaleString("es-AR")}</Copy>{o.chinaReceipt.destination.agreed_mode==="home"?<Copy>Envío a domicilio en Argentina: ARS {Number(o.chinaReceipt.destination.delivery_fee).toLocaleString("es-AR")}</Copy>:<><Copy>Retiro en el depósito del operador</Copy><Copy>Depósito argentino: {o.chinaReceipt.destination.pickup_summary?.city}, {o.chinaReceipt.destination.pickup_summary?.province}</Copy></>}{o.chinaReceipt.destination.acceptance_required&&<Copy style={{color:colors.yellow}}>No realiza envíos dentro de Argentina</Copy>}</>}
               {o.chinaReceipt&&<><Copy>Recepción en China · {o.chinaReceipt.warehouse.alias} · {o.chinaReceipt.warehouse.city}, {o.chinaReceipt.warehouse.province}</Copy><Copy>{o.chinaReceipt.receiving_conditions}</Copy>{o.chinaReceipt.pickup_included&&<Copy>Retiro incluido: {o.chinaReceipt.pickup_conditions}</Copy>}<Copy muted>Dirección completa disponible después de adjudicar.</Copy></>}
               <Copy muted>
                 {o.quote?.scope ?? "Consultá los términos de esta propuesta."}
@@ -569,6 +571,8 @@ export function OffersView({
                   onPress={() => {setSelected(o.id);setAcceptPickupOnly(false);}}
                 />
               )}
+              {!operationId&&o.status==='submitted'&&o.chinaReceipt?.destination?.agreed_mode==='pickup'&&<OfferDeliveryRequestCard offerId={o.id} request={o.deliveryRequest} canDelivery={!!o.chinaReceipt.destination.can_offer_delivery} onChanged={onRefresh}/>}
+              {o.deliveryRequest?.status==='quoted'&&<Copy muted>Esta oferta fue reemplazada por una revisión con envío. Revisá el nuevo desglose antes de aceptar.</Copy>}
             </Card>
           </View>
         );
@@ -615,6 +619,8 @@ export function OffersView({
           disabled={
             !selected ||
             busy ||
+            selectedOffer?.status!=='submitted'||selectedOffer?.eligible===false||
+            ['awaiting_address','pending_quote'].includes(selectedOffer?.deliveryRequest?.status??'')||
             offers.find((o) => o.id === selected)?.currency !== "ARS"
             || (!!selectedDestination?.acceptance_required&&!acceptPickupOnly)
           }

@@ -11,6 +11,8 @@ import { QuoteTerms } from "../marketplace/quote-terms";
 import { operatorAction } from "./actions";
 import { localDateTime, money } from "./types";
 import {useRouter} from "next/navigation";
+import {consultDeliveryAddress} from "./delivery-actions";
+import type {ArgentinaAddress,OfferDeliveryRequest} from "@4pack/domain";
 
 export function QuoteComposer({
   demo,
@@ -26,6 +28,7 @@ export function QuoteComposer({
   warehouses=[],
   argentinaDepots=[],
   initialDestination,
+  deliveryRequest,
 }: {
   demo: boolean;
   cargoId: string;
@@ -43,13 +46,16 @@ export function QuoteComposer({
   warehouses?: import("@4pack/domain").ChinaWarehouse[];
   argentinaDepots?:import("@4pack/domain").ArgentinaDepot[];
   initialDestination?:import("@4pack/domain").DestinationSummary;
+  deliveryRequest?:OfferDeliveryRequest;
 }) {
   const router=useRouter();
   const newDelivery=chinaPlan?.version===2;
   const [argentinaDepotId,setArgentinaDepotId]=useState(argentinaDepots.find(d=>d.active&&d.is_default)?.id??argentinaDepots.find(d=>d.active)?.id??"");
-  const [destinationMode,setDestinationMode]=useState<"pickup"|"home">(initialDestination?.agreed_mode??"pickup");
+  const [destinationMode,setDestinationMode]=useState<"pickup"|"home">(deliveryRequest?.status==='pending_quote'?"home":initialDestination?.agreed_mode??"pickup");
+  const [privateAddress,setPrivateAddress]=useState<ArgentinaAddress|undefined>(deliveryRequest?.address??undefined),[consulting,setConsulting]=useState(false);
   const [deliveryFee,setDeliveryFee]=useState(String(initialDestination?.delivery_fee??""));
-  const canHome=chinaPlan?.destination.delivery_mode==="home"&&authorization?.services.includes("domestic_delivery")&&argentinaDepots.find(d=>d.id===argentinaDepotId)?.delivery_provinces.includes(chinaPlan?.destination.province);
+  const deliveryAddress=privateAddress??(chinaPlan?.destination.address?chinaPlan.destination:undefined);
+  const canHome=!!deliveryAddress&&authorization?.services.includes("domestic_delivery")&&argentinaDepots.find(d=>d.id===argentinaDepotId)?.delivery_provinces.includes(deliveryAddress.province??'');
   const home=newDelivery&&destinationMode==="home"&&canHome;
   const [state, action, pending] = useActionState(
     operatorAction.bind(null, demo, "quote"),
@@ -58,7 +64,7 @@ export function QuoteComposer({
   const allowed = authorization ?? (demo ? {modes:["air","sea","consolidated"],services:Object.keys(serviceTaxonomy)} : null);
   const selection = initialQuoteSelection(initial,{mode:requestedMode,services:requestedServices},allowed);
   const [services, setServices] = useState<NormalizedQuote["services"]>(
-      selection.services.filter(s=>s!=="origin_pickup") as NormalizedQuote["services"],
+      [...new Set([...selection.services.filter(s=>s!=="origin_pickup"),...(deliveryRequest?.status==='pending_quote'?["domestic_delivery" as const]:[])])] as NormalizedQuote["services"],
     ),
     [search, setSearch] = useState("");
   const [scope, setScope] = useState(initial.scope ?? selection.services.map(s=>serviceTaxonomy[s as keyof typeof serviceTaxonomy] ?? s).join(". ")),
@@ -109,6 +115,7 @@ export function QuoteComposer({
     feedback.current?.scrollIntoView({block:"center"});
   }, [error,state.message,state.ok]);
   const selectedLabels = services.map((s) => serviceTaxonomy[s]);
+  async function consult(){setConsulting(true);setError('');try{const r=await consultDeliveryAddress(cargoId);if(r.error)setError(r.error);else setPrivateAddress(r.address);}catch{setError('No pudimos consultar el domicilio. Reintentá.');}finally{setConsulting(false);}}
   function selectService(key: NormalizedQuote["services"][number]) {
     const next = services.includes(key)
       ? services.filter((s) => s !== key)
@@ -172,6 +179,7 @@ export function QuoteComposer({
       className="op-form op-quote-editor"
     >
       <input type="hidden" name="cargo_id" value={cargoId} />
+      {deliveryRequest&&<input type="hidden" name="delivery_request_id" value={deliveryRequest.id}/>}
       {chinaPlan&&<fieldset className="op-wide"><legend>Recepción en China</legend>
         <input type="hidden" name="china_origin" value="1"/>
         <p>{chinaPlan.version===2?chinaPlan.sender_name:chinaPlan.kind==="agent"?"Desde agente o depósito":"Envío directo del proveedor"} · {chinaPlan.origin.city||chinaPlan.origin.province} · {chinaPlan.version===2?chinaPlan.measurements.weight_kg+" kg / "+chinaPlan.measurements.volume_m3+" m³ declarados":chinaPlan.measurements.estimated?"Medidas históricas estimadas":"Medidas históricas confirmadas"}</p>
@@ -269,12 +277,15 @@ export function QuoteComposer({
         </p>
       </fieldset>
       {newDelivery&&<fieldset className="op-wide"><legend>Entrega en Argentina</legend>
-       <p>Solicitada: {chinaPlan.destination.delivery_mode==="home"?"Envío a domicilio":"Retiro en el depósito del operador"} · {chinaPlan.destination.province}, {chinaPlan.destination.city}</p>
-       {chinaPlan.destination.delivery_mode==="home"&&<p>Dirección de entrega: {chinaPlan.destination.address}</p>}
+       <p>Solicitada: {deliveryRequest?'Envío a domicilio solicitado para esta oferta':chinaPlan.destination.delivery_mode==="home"?"Envío a domicilio":"Retiro en el depósito del operador en Argentina"}{chinaPlan.destination.delivery_mode==='home'&&<> · {chinaPlan.destination.province}, {chinaPlan.destination.city}</>}</p>
+       {deliveryAddress&&<p>Dirección de entrega: {deliveryAddress.address} · {deliveryAddress.city}, {deliveryAddress.province} · CP {deliveryAddress.postal_code??'histórico sin código postal'}</p>}
+       {!deliveryAddress&&chinaPlan.destination.delivery_mode==='home'&&authorization?.services.includes('domestic_delivery')&&<button type="button" className="op-button secondary" disabled={consulting} onClick={()=>void consult()}>{consulting?'Consultando…':'Consultar domicilio para cotizar envío'}</button>}
        <label>Depósito de retiro en Argentina<select name="argentina_depot_id" required value={argentinaDepotId} onChange={e=>{setArgentinaDepotId(e.target.value);setDestinationMode("pickup");setServices(current=>current.filter(s=>s!=="domestic_delivery"));}}><option value="">Elegí un depósito activo</option>{argentinaDepots.filter(d=>d.active).map(d=><option value={d.id} key={d.id}>{d.alias} · {d.city}, {d.province}</option>)}</select></label>
        {!argentinaDepots.some(d=>d.active)&&<p role="alert">Agregá un depósito de Argentina en Perfil empresarial.</p>}
        <label>Modalidad que ofrecés<select name="destination_mode" value={home?"home":"pickup"} onChange={e=>{const mode=e.target.value as "home"|"pickup";setDestinationMode(mode);setServices(current=>mode==="home"?[...new Set([...current,"domestic_delivery" as NormalizedQuote["services"][number]])]:current.filter(s=>s!=="domestic_delivery"));}}><option value="pickup">Solo retiro en el depósito del operador</option>{canHome&&<option value="home">Envío a domicilio</option>}</select></label>
        {home?<label><input type="checkbox" name="home_address_confirmed" required/> Confirmo que presto entrega para esta dirección y cobertura</label>:chinaPlan.destination.delivery_mode==="home"&&<p>Solo retiro en el depósito del operador. No realiza envíos dentro de Argentina. El importador deberá aceptarlo expresamente.</p>}
+       {privateAddress&&!canHome&&<p role="alert">Tu depósito no declara cobertura para {privateAddress.province}. Verificá Perfil empresarial antes de cotizar el envío.</p>}
+       {chinaPlan.destination.delivery_mode==='pickup'&&!deliveryRequest&&<p>Podés cotizar retiro ahora y proponer envío como alternativa desde Mis ofertas. El adicional espera el domicilio del importador.</p>}
        <input type="hidden" name="origin_version" value="2"/>
       </fieldset>}
       <div className="op-form-grid">
@@ -290,7 +301,7 @@ export function QuoteComposer({
             onChange={(e) => setPrice(e.target.value)}
           />
         </label>
-        {newDelivery&&<>{home?<label>Envío a domicilio en Argentina (ARS)<input name="delivery_fee" type="number" min="0.01" step="0.01" required value={deliveryFee} onChange={e=>setDeliveryFee(e.target.value)}/></label>:<input name="delivery_fee" type="hidden" value="0"/>}<label>Total de la oferta (ARS)<input name="amount" readOnly value={(Number(price||0)+(home?Number(deliveryFee||0):0)).toFixed(2)}/></label></>}
+        {newDelivery&&<>{home?<><label>Envío a domicilio (ARS)<input name="delivery_fee" type="number" min="0.01" step="0.01" required value={deliveryFee} onChange={e=>setDeliveryFee(e.target.value)}/></label><label>Total de la oferta (ARS)<input name="amount" readOnly value={(Number(price||0)+Number(deliveryFee||0)).toFixed(2)}/></label></>:<><input name="delivery_fee" type="hidden" value="0"/><input name="amount" type="hidden" value={Number(price||0).toFixed(2)}/></>}</>}
         <label>
           Moneda contractual
           <input name="currency" value="ARS" readOnly />

@@ -234,6 +234,11 @@ export async function loadCargoDetail(
     .eq("cargo_id", cargoId)
     .order("created_at");
   if (proposals.error) throw proposals.error;
+  if(cargo.origin_plan?.destination_schema===2&&cargo.origin_plan?.destination?.delivery_mode==='home'){
+    const privateAddress=await supabase.from('cargo_delivery_addresses').select('address').eq('cargo_id',cargoId).maybeSingle();
+    if(privateAddress.error)throw Error('No pudimos cargar tu domicilio. Reintentá.');
+    if(privateAddress.data)cargo.origin_plan={...cargo.origin_plan,destination:{...cargo.origin_plan.destination,...privateAddress.data.address}};
+  }
 
   const { data: offer } =
     profile.role === "operator"
@@ -592,7 +597,10 @@ export async function loadImporterOffers(
     if(summaries.error)throw Error("No pudimos consultar las condiciones de recepción.");
     chinaTerms=summaries.data??[];
   }
+  const requests=await supabase!.from('offer_delivery_requests').select('*').eq('cargo_id',cargoId).order('created_at',{ascending:false});
+  if(requests.error)throw Error('No pudimos consultar las solicitudes de envío. Reintentá.');
   return (data ?? []).map((o) => ({
+    deliveryRequest:requests.data?.find(r=>r.offer_id===o.id),
     chinaReceipt:chinaTerms.find(t=>t.offer_id===o.id),
     eligible: backed.get(o.id)?.backed === true,
     backingReason: backed.get(o.id)?.reason ?? "Respaldo no verificado",

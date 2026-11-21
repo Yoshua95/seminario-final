@@ -208,6 +208,7 @@ export type SupportMessage = {
   created_at: string;
 };
 export type Snapshot = {
+  deliveryRequests?:import("@4pack/domain").OfferDeliveryRequest[];
   availableCargoIds?:string[];
   argentinaDepots?:import("@4pack/domain").ArgentinaDepot[];
   destinationTerms?:({offer_id:string}&import("@4pack/domain").DestinationAgreement)[];

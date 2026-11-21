@@ -137,6 +137,9 @@ export const loadSnapshot = cache(async (demo = false): Promise<Snapshot> => {
   if(depots.error||terms.error||agreements.error||inbox.error)throw Error("No pudimos cargar la entrega acordada o la bandeja. Reintentá.");
   snapshot.argentinaDepots=depots.data??[];snapshot.destinationTerms=terms.data??[];snapshot.destinationAgreements=agreements.data??[];
   snapshot.availableCargoIds=(inbox.data??[]).map((r:{cargo_id:string})=>r.cargo_id);
+  const deliveryRequests=await client.from('offer_delivery_requests').select('*').order('created_at',{ascending:false});
+  if(deliveryRequests.error)throw Error('No pudimos cargar las solicitudes privadas de envío. Reintentá.');
+  snapshot.deliveryRequests=deliveryRequests.data??[];
   // Only historical operations need their original reservation for review.
   // New opportunities/offers must load without depending on the retired model.
   if (snapshot.operations.some((op) => op.workflow_version !== "mvp_delivery_v1")) {

@@ -6,6 +6,7 @@ import { Drawer } from "./drawer";
 import { OfferDetail } from "./offer-detail";
 import { QuoteEditor, WithdrawQuote } from "./quote-editor";
 import { ActionForm } from "./forms";
+import {DeliveryRequestPanel} from "./delivery-request-panel";
 
 export function OffersList({
   data,
@@ -160,6 +161,7 @@ export function OffersList({
                           {o.revision}
                         </p>
                         <OfferDetail quote={o.normalized_quote} destination={data.destinationTerms?.find(t=>t.offer_id===o.id)}/>
+                        {!demo&&editable&&o.status==='submitted'&&data.destinationTerms?.find(t=>t.offer_id===o.id)?.agreed_mode==='pickup'&&<DeliveryRequestPanel offerId={o.id} request={data.deliveryRequests?.find(r=>r.offer_id===o.id)} canDelivery={!!data.quoteAuthorization?.services.includes('domestic_delivery')}/>}
                         {editable && (
                           <>
                             {o.status === "submitted" && (
@@ -168,6 +170,7 @@ export function OffersList({
                             <details>
                               <summary>Reemplazar con nueva revisión</summary>
                               <QuoteEditor
+                                deliveryRequest={data.deliveryRequests?.find(r=>r.offer_id===o.id&&r.status==='pending_quote')}
                                 argentinaDepots={data.argentinaDepots}
                                 initialDestination={data.destinationTerms?.find(t=>t.offer_id===o.id)}
                                 warehouses={data.chinaWarehouses}

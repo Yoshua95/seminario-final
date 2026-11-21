@@ -1,5 +1,6 @@
 import { sameQuoteScope, type NormalizedQuote } from "@4pack/domain";
 export type ImporterOffer = {
+  deliveryRequest?:import("@4pack/domain").OfferDeliveryRequest;
   chinaReceipt?: {warehouse:{alias:string;province:string;city:string;district:string};receiving_conditions:string;pickup_included:boolean;pickup_conditions:string;destination?:import("@4pack/domain").DestinationSummary|null};
   eligible?: boolean;
   capitalBacked?: boolean;

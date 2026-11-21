@@ -140,6 +140,7 @@ export async function operatorAction(
         draft_id: String(form.get("draft_id") ?? ""),
         replaces_offer_id: String(form.get("replaces_offer_id") ?? ""),
         offer_id: String(form.get("offer_id") ?? ""),
+        delivery_request_id: String(form.get("delivery_request_id") ?? ""),
       };
       let validUntil = String(form.get("valid_until") ?? "");
       if (validUntil && !/Z$|[+-]\d{2}:\d{2}$/.test(validUntil))

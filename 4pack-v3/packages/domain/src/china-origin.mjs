@@ -12,9 +12,8 @@ export function validateChinaPlan(plan) {
     if(plan.handoff==='pickup')return 'El operador solo recibe en China; no realiza retiro en origen.';
     if(!String(plan.origin?.province??'').trim()&&!String(plan.origin?.city??'').trim())return 'Indicá provincia o localidad de origen.';
     if(!String(plan.origin?.address??'').trim())return 'Completá Dirección de origen.';
-    if(!argentinaProvinces.includes(plan.destination?.province)||!String(plan.destination?.city??'').trim())return 'Elegí provincia y localidad de Argentina.';
     if(!['pickup','home'].includes(plan.destination?.delivery_mode))return 'Elegí retiro en depósito o envío a domicilio.';
-    if(plan.destination.delivery_mode==='home'&&String(plan.destination.address??'').trim().length<5)return 'Completá la dirección de entrega a domicilio.';
+    if(plan.destination.delivery_mode==='home'){const error=validateArgentinaAddress(plan.destination);if(error)return error;}
     try{positiveDeclared(plan.measurements?.weight_kg,2);positiveDeclared(plan.measurements?.volume_m3,3);}catch(e){return e.message;}
     if(!Number.isInteger(plan.measurements?.packages)||plan.measurements.packages<1||plan.measurements.packages>10000)return 'Revisá la cantidad de bultos.';
     return null;
@@ -36,6 +35,16 @@ export function positiveDeclared(value,decimals=3){
  return n;
 }
 export function senderLabel(sender){return ({agent:'Agente o depósito',private_supplier:'Proveedor particular',store:'Tienda o plataforma de compras',other:'Otro remitente'})[sender]??'Remitente';}
+export function validateArgentinaAddress(address){
+ if(!argentinaProvinces.includes(address?.province))return 'Elegí provincia o CABA para la entrega.';
+ if(!String(address?.city??'').trim())return 'Completá la localidad de entrega.';
+ if(String(address?.address??'').trim().length<5)return 'Completá la dirección de entrega (al menos 5 caracteres).';
+ if(!/^[A-Za-z0-9][A-Za-z0-9 -]{2,11}$/.test(String(address?.postal_code??'').trim()))return 'Completá un código postal válido para la entrega.';
+ return null;
+}
+export function destinationPayload(mode,address){
+ return mode==='pickup'?{delivery_mode:'pickup'}:{delivery_mode:'home',province:address.province.trim(),city:address.city.trim(),address:address.address.trim(),postal_code:address.postal_code.trim()};
+}
 export function warehouseAddress(warehouse,reference='') {
   if(!warehouse)return '';
   return [warehouse.recipient,warehouse.phone,warehouse.province,warehouse.city,warehouse.district,warehouse.postal_code,warehouse.address_zh,reference&&'Referencia: '+reference,warehouse.instructions].filter(Boolean).join('\n');

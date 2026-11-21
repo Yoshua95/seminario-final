@@ -1,8 +1,8 @@
 export const argentinaProvinces: string[];
 export type ChinaMeasurements={packages:number;weight_kg:number;length_cm?:number;width_cm?:number;height_cm?:number;estimated?:boolean;volume_m3?:number};
-export type ChinaLocation={province:string;city:string;district?:string;address?:string;delivery_mode?:'pickup'|'home'};
+export type ChinaLocation={province:string;city:string;district?:string;address?:string;postal_code?:string;delivery_mode?:'pickup'|'home'};
 export type SenderType='agent'|'private_supplier'|'store'|'other';
-export type ChinaPlan={version?:2;sender_type?:SenderType;sender_name?:string;kind:'agent'|'supplier';handoff:'agent_sends'|'supplier_sends'|'pickup';agent_name?:string;package_reference?:string;origin:ChinaLocation;destination:ChinaLocation;measurements:ChinaMeasurements};
+export type ChinaPlan={version?:2;destination_schema?:2;sender_type?:SenderType;sender_name?:string;kind:'agent'|'supplier';handoff:'agent_sends'|'supplier_sends'|'pickup';agent_name?:string;package_reference?:string;origin:ChinaLocation;destination:Partial<ChinaLocation>;measurements:ChinaMeasurements};
 export type ChinaWarehouse={id:string;operator_id?:string;alias:string;recipient:string;phone:string;province:string;city:string;district:string;postal_code:string;address_zh:string;instructions:string;active:boolean;is_default:boolean};
 export type ChinaCoordination={operation_id:string;state:'awaiting_dispatch'|'in_transit_to_warehouse'|'received_in_china';origin_plan:ChinaPlan;warehouse_snapshot:ChinaWarehouse;tracking_reference:string|null;measured:ChinaMeasurements|null;dispatched_at:string|null;received_at:string|null};
 export type ChinaRevision={id:string;operation_id:string;status:'proposed'|'accepted'|'rejected';amount_ars:number;estimated_days:number;conditions:string;reason:string;previous_terms:Record<string,unknown>;created_at:string;accepted_at:string|null};
@@ -10,7 +10,11 @@ export function measuredVolume(measurements:Pick<ChinaMeasurements,'packages'|'l
 export function validateChinaPlan(plan:ChinaPlan|null):string|null;
 export function warehouseAddress(warehouse:Partial<ChinaWarehouse>|null,reference?:string):string;
 export type ArgentinaDepot=Omit<ChinaWarehouse,'address_zh'>&{address:string;delivery_provinces:string[]};
-export type DestinationSummary={agreed_mode:'pickup'|'home';import_fee:number;delivery_fee:number;total:number;currency:'ARS';acceptance_required:boolean;condition:string;pickup_summary?:{alias:string;province:string;city:string}};
+export type DestinationSummary={agreed_mode:'pickup'|'home';import_fee:number;delivery_fee:number;total:number;currency:'ARS';acceptance_required:boolean;condition:string;can_offer_delivery?:boolean;request_status?:string|null;pickup_summary?:{alias:string;province:string;city:string}};
 export type DestinationAgreement=DestinationSummary&{pickup_snapshot:ArgentinaDepot;delivery_address:ChinaLocation|null};
 export function positiveDeclared(value:string|number,decimals?:number):number;
 export function senderLabel(sender?:SenderType):string;
+export type ArgentinaAddress={province:string;city:string;address:string;postal_code:string};
+export type OfferDeliveryRequest={id:string;offer_id:string;cargo_id:string;operator_id:string;status:'awaiting_address'|'pending_quote'|'quoted'|'declined'|'cancelled';address:ArgentinaAddress|null;revised_offer_id:string|null;proposed_by:'importer'|'operator'};
+export function validateArgentinaAddress(address?:Partial<ArgentinaAddress>|null):string|null;
+export function destinationPayload(mode:'pickup'|'home',address:ArgentinaAddress):Partial<ChinaLocation>;

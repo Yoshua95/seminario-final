@@ -11,7 +11,9 @@ const ar={alias:'Argentina DEMO',recipient:'Recepción Ñandú',phone:'000000000
 const plan=(sender='agent',delivery='pickup')=>({version:2,sender_type:sender,sender_name:'Remitente ficticio 王 José',kind:sender==='agent'?'agent':'supplier',handoff:sender==='agent'?'agent_sends':'supplier_sends',package_reference:'B24',origin:{province:'Guangdong',city:'SHENZENG',district:'Futian',address:unicode},destination:{province:'CABA',city:'Buenos Aires',delivery_mode:delivery,address:delivery==='home'?'Domicilio ficticio José 456':''},measurements:{packages:2,weight_kg:20.5,volume_m3:0.45}});
 before(async()=>{
  db=await createLocalDatabase();await db.exec('alter table auth.users add column if not exists email_confirmed_at timestamptz default now()');
- const files=(await readdir(new URL('../supabase/migrations/',import.meta.url))).filter(n=>n.endsWith('.sql')&&!Object.hasOwn(assets.migrations,n)).sort();
+ // Historical B24 contract; delivery-negotiation.test creates B24 records before
+ // the next migration and verifies their compatibility with the current schema.
+ const files=(await readdir(new URL('../supabase/migrations/',import.meta.url))).filter(n=>n.endsWith('.sql')&&n<'20261121002355'&&!Object.hasOwn(assets.migrations,n)).sort();
  for(const name of files.filter(n=>n<'20261120220613'))await db.exec(await readFile(new URL('../supabase/migrations/'+name,import.meta.url),'utf8'));
  for(const [actor,tax,services]of[['operator','30712345671',['international_transport']],['competitor','20123456786',['international_transport','domestic_delivery']]]){
   await db.query("update public.operator_profiles set verification_status='pending' where user_id=$1",[users[actor]]);
