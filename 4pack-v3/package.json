@@ -34,7 +34,8 @@
     "check:mobile:release": "node scripts/check-mobile-visual-release.mjs",
     "test:origin-delivery": "node --test tests/origin-destination.test.mjs",
     "test:delivery-negotiation": "node --test tests/delivery-negotiation.test.mjs",
-    "test:mobile:journey": "node --test tests/mobile-journey.test.mjs"
+    "test:mobile:journey": "node --test tests/mobile-journey.test.mjs",
+    "test:delivery:presentation": "node --test tests/delivery-presentation.test.mjs"
   },
   "overrides": {
     "react": "19.1.0",

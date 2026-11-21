@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { View, TouchableOpacity } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { phaseLabels, deriveOperationTask, type TransportMode } from "@4pack/domain";
+import { phaseLabels, deriveOperationTask, operationDeliveryPresentation, type TransportMode } from "@4pack/domain";
 import type {
   MobileOperation,
   MobileOperationDetail,
@@ -701,7 +701,7 @@ export function TrackingView({
     <Page
       title="Seguimiento"
       onRefresh={onRefresh}
-      subtitle={o?.title}
+      subtitle={[o?.title,operationDeliveryPresentation(o?.route,o?.destinationAgreement).modeLabel].filter(Boolean).join(' · ')}
       kicker="MI OPERACIÓN"
       error={error}
       back={onBack}

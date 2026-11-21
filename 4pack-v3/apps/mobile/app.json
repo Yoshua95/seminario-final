@@ -3,13 +3,13 @@
     "name": "4PACK Candidata",
     "slug": "4pack",
     "owner": "yoshua95",
-    "version": "3.0.9",
+    "version": "3.0.10",
     "orientation": "portrait",
     "scheme": "fourpack-candidate",
     "userInterfaceStyle": "automatic",
     "android": {
       "package": "com.yoshuachavez.fourpack.candidate",
-      "versionCode": 10
+      "versionCode": 11
     },
     "plugins": [
       "expo-router"

@@ -6,6 +6,7 @@ import { nextOperationStep, isProviderTest } from "./journey";
 import { CompanyProfile } from "./company-profile";
 import {ChinaOperationPanel} from "./china-panels";
 import {ArgentinaAgreement} from "./argentina-depots";
+import {agreedOperationRoute} from "./delivery-presentation";
 import {senderLabel} from "@4pack/domain";
 
 import { QuoteTerms } from "@/features/marketplace/quote-terms";
@@ -496,7 +497,7 @@ function Operations({
         ← Volver a operaciones
       </Link>
       <PageHeader
-        title={`${cargo?.origin ?? "Origen"} → ${cargo?.destination ?? "Destino"}`}
+        title={agreedOperationRoute(data,operation.id)}
         description={`#${code(operation)} · ${cargo?.title ?? "Operación"}`}
         action={
           <>
@@ -749,7 +750,7 @@ function Operations({
               wide
             >
               <h3>
-                {cargo?.origin} → {cargo?.destination}
+                {agreedOperationRoute(data,operation.id)}
               </h3>
               <QuoteTerms
                 quote={
@@ -1218,7 +1219,7 @@ function History({ data, demo }: { data: Snapshot; demo: boolean }) {
                   </td>
                   <td>
                     <strong>
-                      {cargo?.origin} → {cargo?.destination}
+                      {agreedOperationRoute(data,o.id)}
                     </strong>
                     <small>
                       {cargo?.category} · {modeLabel(offer?.mode ?? null)}

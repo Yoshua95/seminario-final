@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Snapshot } from "./types";
 import { operationWork } from "./workbench-state";
 import { code, money, date } from "./types";
+import {agreedOperationRoute} from "./delivery-presentation";
 export function OperationRow({
   data,
   id,
@@ -28,7 +29,7 @@ export function OperationRow({
       <div>
         <span className="op-caption">#{code(op)}</span>
         <h2>
-          {cargo?.origin} → {cargo?.destination}
+          {agreedOperationRoute(data,op.id)}
         </h2>
         <p>{cargo?.title}</p>
         <strong className="mono">

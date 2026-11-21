@@ -4,6 +4,7 @@ import { money, code, date } from "./types";
 import { Badge, PageHeader, Empty } from "./ui";
 import { isProviderTest } from "./journey";
 import { netCollections } from "./workbench-state";
+import {agreedOperationRoute} from "./delivery-presentation";
 
 export function Collections({ data, demo }: { data: Snapshot; demo: boolean }) {
   const base = demo ? "/demo/operador" : "/operador";
@@ -89,8 +90,7 @@ export function Collections({ data, demo }: { data: Snapshot; demo: boolean }) {
           </thead>
           <tbody>
             {ars.map((o) => {
-              const cargo = data.cargos.find((c) => c.id === o.cargo_id),
-                offer = data.offers.find((f) => f.id === o.accepted_offer_id),
+              const offer = data.offers.find((f) => f.id === o.accepted_offer_id),
                 g = data.guarantees.find((g) => g.operation_id === o.id),
                 payments = (data.payments ?? []).filter(
                   (p) => p.operation_id === o.id,
@@ -105,7 +105,7 @@ export function Collections({ data, demo }: { data: Snapshot; demo: boolean }) {
                   <td>
                     <Link href={`${base}/operaciones/${o.id}`}>#{code(o)}</Link>
                     <small>
-                      {cargo?.origin} → {cargo?.destination}
+                      {agreedOperationRoute(data,o.id)}
                     </small>
                   </td>
                   <td className="op-number">

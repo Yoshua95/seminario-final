@@ -7,6 +7,7 @@ import { publishMobileCargo, type NativeMsds } from "./cargo-publication";
 import type { PublicationAttempt } from "@4pack/domain";
 import {
   requiresHazmatReview,
+  operationDeliveryPresentation,
   assertNewContractCurrency,
   type OperationPhase,
   type CargoStatus,
@@ -194,6 +195,9 @@ export async function loadOperations(): Promise<MobileOperation[]> {
 
   if (error) throw error;
 
+  if(!data?.length)return [];
+  const agreements=await supabase.from('operation_destination_terms').select('operation_id,content').in('operation_id',(data??[]).map(o=>o.id));
+  if(agreements.error)throw Error('No pudimos cargar la entrega acordada de tus operaciones.');
   return ((data ?? []) as unknown as OperationRow[]).map((operation) => {
     const cargo = Array.isArray(operation.cargo_requests)
       ? operation.cargo_requests[0]
@@ -201,9 +205,9 @@ export async function loadOperations(): Promise<MobileOperation[]> {
     return {
       id: operation.id,
       title: cargo?.title ?? "Carga sin título",
-      route: cargo
+      route: operationDeliveryPresentation(cargo
         ? `${cargo.origin} → ${cargo.destination}`
-        : "Ruta no disponible",
+        : "Ruta no disponible",agreements.data?.find(a=>a.operation_id===operation.id)?.content).route,
       phase: operation.phase,
       currency: operation.contract_currency,
       status: operation.status,
@@ -470,7 +474,7 @@ export async function loadOperationDetail(
     paymentStatus,
     id: operation.id,
     title: cargo.title,
-    route: `${cargo.origin} → ${cargo.destination}`,
+    route: operationDeliveryPresentation(`${cargo.origin} → ${cargo.destination}`,extra.destinationAgreement).route,
     phase: operation.phase as OperationPhase,
     currency: operation.contract_currency,
     status: operation.status as CargoStatus,
