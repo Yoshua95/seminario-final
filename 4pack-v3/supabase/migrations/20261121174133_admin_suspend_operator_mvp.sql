@@ -5,7 +5,7 @@ returns uuid language plpgsql security definer set search_path=public as $$
 declare company public.operator_profiles; prior public.administrative_decisions;
         payload jsonb:=jsonb_build_object('verification_status','suspended'); result uuid;
 begin
- if auth.uid() is null or public.current_user_role()<>'admin' then
+ if auth.uid() is null or public.current_user_role() IS DISTINCT FROM 'admin' then
   raise exception 'Acceso administrativo requerido';
  end if;
  if request_key is null or length(trim(coalesce(reason,'')))<5 then

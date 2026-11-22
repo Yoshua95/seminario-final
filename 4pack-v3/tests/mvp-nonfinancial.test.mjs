@@ -183,6 +183,19 @@ test('suspensión exige administrador, motivo y autorización de función',async
  assert.equal((await db.query('select verification_status from public.operator_profiles where user_id=$1',[users.operator])).rows[0].verification_status,'approved');
 });
 
+test('cuenta autenticada sin perfil no puede suspender ni crear una decisión administrativa',async()=>{
+ const account=randomUUID(),key=randomUUID();
+ await db.query('insert into auth.users(id,email) values($1,$2)',[account,`missing-profile-${account}@4pack.demo`]);
+ // Model an existing Auth identity whose application profile is missing.
+ await db.query('delete from public.profiles where id=$1',[account]);
+ assert.equal((await db.query('select count(*)::int n from public.profiles where id=$1',[account])).rows[0].n,0);
+ assert.deepEqual((await q(account,'select auth.uid() id,public.current_user_role() role')).rows[0],{id:account,role:null});
+ const before=(await db.query('select verification_status from public.operator_profiles where user_id=$1',[users.operator])).rows[0];
+ await assert.rejects(q(account,'select public.admin_suspend_operator($1,$2,$3)',[users.operator,'Intento sin perfil QA32',key]),{message:'Acceso administrativo requerido'});
+ assert.deepEqual((await db.query('select verification_status from public.operator_profiles where user_id=$1',[users.operator])).rows[0],before);
+ assert.equal((await db.query('select count(*)::int n from public.administrative_decisions where request_key=$1',[key])).rows[0].n,0);
+});
+
 test('suspender bloquea ofertas/adjudicación, audita una vez y conserva históricos y pagos',async()=>{
  await authorize('competitor');const c=await cargo(),offer=await submit(c,{},'competitor'),key=randomUUID(),reason='Restricción ficticia auditada QA32';
  const counts=async()=>(await db.query('select (select count(*) from public.operations) operations,(select count(*) from public.documents) documents,(select count(*) from public.mp_test_payments) payments,(select count(*) from public.wallet_movements) movements')).rows[0];const before=await counts();
