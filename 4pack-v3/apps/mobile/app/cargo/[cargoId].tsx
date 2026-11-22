@@ -87,7 +87,11 @@ export default function CargoDetailScreen() {
         );
         return;
       }
-      setError(e instanceof Error ? e.message : "No se pudo adjudicar.");
+      const message=e instanceof Error ? e.message : "No se pudo adjudicar.";
+      setError(message);
+      // The action is below the fold. Keep the inline error, but also notify
+      // without requiring a scroll/pull-to-refresh that would clear it.
+      Alert.alert("No se pudo aceptar la oferta",message,[{text:"Entendido"}]);
     } finally {
       setBusy(false);
     }

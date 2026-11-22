@@ -20,8 +20,10 @@ before(async()=>{
  await db.exec(await readFile(new URL('../supabase/migrations/20261120165753_candidate_revoke_anonymous_definer_execution.sql',import.meta.url),'utf8'));
  await db.exec(await readFile(new URL('../supabase/migrations/20261120172155_compatible_route_country_suffix.sql',import.meta.url),'utf8'));
  await db.exec(await readFile(new URL('../supabase/migrations/20261120192152_route_country_whitespace_boundary.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../supabase/migrations/20261121174133_admin_suspend_operator_mvp.sql',import.meta.url),'utf8'));
 });
 after(()=>db?.close());
+
 test('compatibilidad reconoce ciudad y país declarados sin coincidencias parciales',async()=>{
  const row=(await db.query("select public.route_region('Shanghai, China') origin,public.route_region('Buenos Aires, Argentina') destination,public.route_region('Chinatown') deceptive")).rows[0];
  assert.deepEqual(row,{origin:'CN',destination:'AR',deceptive:'chinatown'});
@@ -115,7 +117,7 @@ test('roles ajenos no deciden habilitaciones ni adjudican, archivos históricos 
 });
 async function paid(){
  const c=await cargo(),f=await submit(c),op=(await q('importer','select public.award_offer($1) id',[f])).rows[0].id;
- const intent=(await db.query('select public.claim_mp_test_checkout($1,$2) r',[users.importer,op])).rows[0].r;
+ await db.query('select public.claim_mp_test_checkout($1,$2) r',[users.importer,op]);
  await db.query('select public.save_mp_test_preference($1,$2,$3,$4)',[users.importer,op,'pref-'+randomUUID(),'https://sandbox.mercadopago.com.ar/checkout/v1/redirect?pref_id=test']);
  const registered=(await db.query('select * from public.mp_test_checkouts where operation_id=$1',[op])).rows[0];
  const fixture=fakeRegisteredProvider(registered);
@@ -171,4 +173,28 @@ test('una resolucion de reintegro en prueba no genera saldo disponible ni permit
  await q('admin','select public.admin_resolve_operation_claim($1,$2,$3,$4,$5,$6)',args);
  assert.equal((await db.query('select state from public.test_operation_protection where operation_id=$1',[op])).rows[0].state,'refunded_test');
  assert.equal((await db.query("select count(*)::int n from public.wallet_movements where operation_id=$1 and kind='release'",[op])).rows[0].n,0);
+});
+
+test('suspensión exige administrador, motivo y autorización de función',async()=>{
+ const args=[users.operator,'Motivo ficticio de QA32',randomUUID()];
+ for(const role of ['operator','importer'])await assert.rejects(q(role,'select public.admin_suspend_operator($1,$2,$3)',args),/administrativo/);
+ await assert.rejects(q('admin','select public.admin_suspend_operator($1,$2,$3)',[users.operator,'x',randomUUID()]),/motivo/);
+ await assert.rejects(db.transaction(async tx=>{await tx.exec('set local role anon');return tx.query('select public.admin_suspend_operator($1,$2,$3)',args);}),/permission denied/);
+ assert.equal((await db.query('select verification_status from public.operator_profiles where user_id=$1',[users.operator])).rows[0].verification_status,'approved');
+});
+
+test('suspender bloquea ofertas/adjudicación, audita una vez y conserva históricos y pagos',async()=>{
+ await authorize('competitor');const c=await cargo(),offer=await submit(c,{},'competitor'),key=randomUUID(),reason='Restricción ficticia auditada QA32';
+ const counts=async()=>(await db.query('select (select count(*) from public.operations) operations,(select count(*) from public.documents) documents,(select count(*) from public.mp_test_payments) payments,(select count(*) from public.wallet_movements) movements')).rows[0];const before=await counts();
+ const args=[users.competitor,reason,key],first=(await q('admin','select public.admin_suspend_operator($1,$2,$3) id',args)).rows[0].id;
+ assert.equal((await q('admin','select public.admin_suspend_operator($1,$2,$3) id',args)).rows[0].id,first);
+ await assert.rejects(q('admin','select public.admin_suspend_operator($1,$2,$3)',[users.competitor,'Otro motivo',key]),/reintento/);
+ const row=(await db.query('select verification_status,suspended_at,rejection_reason from public.operator_profiles where user_id=$1',[users.competitor])).rows[0];assert.equal(row.verification_status,'suspended');assert.ok(row.suspended_at);assert.equal(row.rejection_reason,reason);
+ assert.equal((await db.query("select count(*)::int n from public.administrative_decisions where entity_id=$1 and action='operator.suspend'",[users.competitor])).rows[0].n,1);
+ await assert.rejects(q('importer','select public.award_offer($1)',[offer]),/aprobado|suspendido|habilitad/);
+ assert.equal((await q('competitor','select public.operator_compatible($1,$2) ok',[users.competitor,c])).rows[0].ok,false);
+ const another=await cargo();
+ await assert.rejects(submit(another,{},'competitor'),/aprobado|suspendido|habilitad/);
+ assert.equal((await db.query('select count(*)::int n from public.offers where cargo_id=$1',[another])).rows[0].n,0);
+ assert.deepEqual(await counts(),before);
 });

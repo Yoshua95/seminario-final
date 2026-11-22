@@ -12,6 +12,10 @@ export async function adminAction(
     let name = "",
       args: Record<string, unknown> = {};
     switch (t("command")) {
+      case "suspend":
+        name="admin_suspend_operator";
+        args={target_operator:t("id"),reason:t("reason"),request_key:t("request_key")};
+        break;
       case "operator":
         name = "admin_review_company";
         args = {

@@ -390,6 +390,11 @@ export async function AdminWorkspace({
                   </AdminForm>
                 )}
                 <h3>Historial de decisiones</h3>
+                {selected.verification_status==="approved"&&<AdminForm demo={demo} label="Suspender agente">
+                  <Meta command="suspend" id={selected.user_id}/>
+                  <p>La suspensión bloquea oportunidades, nuevas ofertas y adjudicaciones de este agente. Conserva sus operaciones y documentos.</p>
+                  <Reason/>
+                </AdminForm>}
                 {data.decisions
                   .filter((d) => d.entity_id === selected.user_id)
                   .map((d) => (

@@ -22,6 +22,7 @@ export async function adminRpc(
   }
   const actor = await rehearsalSession("admin");
   const allowed: Record<string, string> = {
+    admin_suspend_operator: "select public.admin_suspend_operator($1,$2,$3) data",
     admin_workbench: "select public.admin_workbench() data",
     admin_review_company:
       "select public.admin_review_company($1,$2,$3,$4::jsonb,$5) data",
